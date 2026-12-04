@@ -1,0 +1,371 @@
+/* [AI] Popup thông báo GPS và popup đặt xe thành công (animation vòng xanh lá).
+   Tách từ style.css (dòng 2497–2865). Nạp theo đúng thứ tự trong index.html (thứ tự quyết định kết quả CSS). */
+/* ================== POP-UP THÔNG BÁO ĐẸP (GPS & ĐẶT XE THÀNH CÔNG) ================== */
+.grbModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  animation: grbFadeIn 0.2s ease;
+}
+.grbSuccessCard, .grbModalCard {
+  background: #ffffff;
+  width: 100%;
+  max-width: 390px;
+  border-radius: 24px;
+  padding: 26px 22px 22px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  animation: grbPopUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.grbSuccessCheckWrap {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+}
+.grbSuccessRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #dcebff;
+  animation: grbPulseRing 1.6s infinite;
+}
+.grbSuccessCheck {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0052cc, #0041a8);
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(0, 82, 204, 0.35);
+}
+.grbSuccessBadge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #00419e;
+  background: #ebf3ff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.grbSuccessTitle, .grbModalTitle {
+  font-size: 21px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 6px;
+}
+.grbSuccessSub, .grbModalDesc {
+  font-size: 13.5px;
+  color: #4b5563;
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+.grbSuccessReceipt {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 14px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.grbRecRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+}
+.grbRecText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grbRecDivider {
+  height: 1px;
+  background: #e5e7eb;
+}
+.grbRecPriceRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  color: #4b5563;
+}
+.grbRecPriceRow strong {
+  font-size: 17px;
+  color: #0052cc;
+  font-weight: 800;
+}
+
+.grbModalIconWarn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fef3c7;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  margin: 0 auto 12px;
+}
+.grbModalBtns {
+  display: flex;
+  gap: 10px;
+}
+.grbModalBtnSec, .grbModalBtnPri {
+  flex: 1;
+  padding: 11px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.grbModalBtnSec {
+  background: #f3f4f6;
+  border: none;
+  color: #374151;
+}
+.grbModalBtnPri {
+  background: #0052cc;
+  border: none;
+  color: #ffffff;
+}
+
+#grbMiniToast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 9999;
+}
+#grbMiniToast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@keyframes grbFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes grbPopUp { from { opacity: 0; transform: scale(0.92) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes grbPulseRing { 0% { transform: scale(0.95); opacity: 0.8; } 70% { transform: scale(1.25); opacity: 0; } 100% { transform: scale(0.95); opacity: 0; } }
+
+@media (max-width: 720px) {
+  .grbServiceGrid { grid-template-columns: 1fr; }
+}
+/* ================== POP-UP ĐẶT XE THÀNH CÔNG (ANIMATION VÒNG XANH LÁ) ================== */
+.grbPopOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 99999;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  animation: grbOverlayIn 0.25s ease forwards;
+}
+.grbPopOverlay.is-closing {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.grbPopBox {
+  background: #ffffff;
+  width: 100%;
+  max-width: 390px;
+  border-radius: 26px;
+  padding: 28px 24px 24px;
+  text-align: center;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.26);
+  animation: grbCardSpring 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Sân khấu vòng xoay xanh lá */
+.grbSpinStage {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+}
+.grbSpinSvg {
+  width: 82px;
+  height: 82px;
+  transform: rotate(-90deg);
+}
+.grbSpinTrack {
+  fill: none;
+  stroke: #dcebff;
+  stroke-width: 5.5;
+}
+.grbSpinArc {
+  fill: none;
+  stroke: #0052cc;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-dasharray: 214;
+  stroke-dashoffset: 214;
+  animation: grbCircleSpinDraw 0.75s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.grbCheckBadge {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2b86ff 0%, #0052cc 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 20px rgba(0, 82, 204, 0.35);
+  transform: scale(0);
+  opacity: 0;
+  animation: grbCheckPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) 0.48s forwards;
+}
+.grbCheckBadge svg {
+  width: 28px;
+  height: 28px;
+}
+
+.grbPopCode {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: #00419e;
+  background: #ebf3ff;
+  border: 1px solid #bfdbfe;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.grbPopTitle {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 6px;
+}
+.grbPopDesc {
+  font-size: 13.5px;
+  color: #4b5563;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.grbPopSummary {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 13px 15px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+.grbPopRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1f2937;
+}
+.grbPopDotBlue {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0052cc;
+  box-shadow: 0 0 0 3px #dbeafe;
+  flex-shrink: 0;
+}
+.grbPopDotRed {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #dc2626;
+  box-shadow: 0 0 0 3px #fee2e2;
+  flex-shrink: 0;
+}
+.grbPopAddr {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grbPopDivider {
+  height: 1px;
+  background: #e5e7eb;
+}
+.grbPopFareRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  color: #4b5563;
+}
+.grbPopFareRow strong {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0052cc;
+}
+
+.grbPopBackBtn {
+  width: 100%;
+  background: #0052cc;
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 13px 18px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 82, 204, 0.28);
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+.grbPopBackBtn:hover {
+  background: #0041a8;
+  transform: translateY(-1px);
+}
+
+@keyframes grbOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes grbCardSpring {
+  from { opacity: 0; transform: scale(0.88) translateY(16px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes grbCircleSpinDraw {
+  0% { stroke-dashoffset: 214; transform: rotate(0deg); transform-origin: 40px 40px; }
+  100% { stroke-dashoffset: 0; transform: rotate(360deg); transform-origin: 40px 40px; }
+}
+@keyframes grbCheckPop {
+  0% { opacity: 0; transform: scale(0); }
+  100% { opacity: 1; transform: scale(1); }
+}

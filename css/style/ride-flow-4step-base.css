@@ -1,0 +1,287 @@
+/* [AI] Ẩn form đặt xe cũ; khung #rideFlow 4 bước (.gf*): home, tìm kiếm, ghim bản đồ, báo giá.
+   Tách từ style.css (dòng 1060–1344). Nạp theo đúng thứ tự trong index.html (thứ tự quyết định kết quả CSS). */
+/* Ẩn form đặt xe cũ khi dùng giao diện 4 bước */
+#ride #rideMapUI,
+#ride #rideLegacy { display: none !important; }
+
+/* 1. Ẩn giao diện đặt xe cũ bên trong tab #ride để không bị đè dưới #rideFlow */
+#ride > .rideBack,
+#ride > h2,
+#ride > .sub,
+#ride .ridePanel {
+  display: none !important;
+}
+
+/* 2. Khung chính #rideFlow mặc định cho bước 1 (home) và bước 2 (search) */
+#rideFlow {
+  position: relative;
+  z-index: 20;
+  min-height: calc(100vh - 64px);
+  background: #fff;
+}
+
+/* 3. Khi sang bước 3 (pin) hoặc bước 4 (quote): làm trong suốt #rideFlow để lộ bản đồ bên dưới */
+#ride.is-map-mode #rideFlow {
+  background: transparent;
+  pointer-events: none; /* Cho phép kéo/zoom bản đồ xuyên qua vùng trống */
+}
+
+/* Cho phép bấm vào các thanh công cụ & bottom sheet ở bước 3 và 4 */
+#ride.is-map-mode .gfTopBar,
+#ride.is-map-mode .gfQuoteTop,
+#ride.is-map-mode .gfSheet,
+#ride.is-map-mode .gfQuoteSheet {
+  pointer-events: auto;
+}
+
+/* 4. Đưa bản đồ #mapCol làm nền cố định toàn màn hình ở bước 3 và 4 */
+#ride .rideLayout {
+  display: block;
+}
+
+#ride #mapCol {
+  display: none;
+}
+
+#ride.is-map-mode #mapCol {
+  display: block;
+  position: fixed;
+  top: 64px; /* Chiều cao header */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  border-radius: 0;
+  border: none;
+}
+
+#ride.is-map-mode #map {
+  height: 100% !important;
+}
+/* ================= LUỒNG ĐẶT XE 4 BƯỚC (.gf*) ================= */
+#rideFlowBox {
+  position: relative;
+  min-height: calc(100vh - 110px);
+  background: #f8fafc;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+#rideFlowBox.isMap {
+  height: calc(100vh - 96px);
+}
+
+/* Bước 1: Home Đặt xe */
+.gfHomeWrap { display: flex; flex-direction: column; gap: 14px; padding-bottom: 24px; }
+.gfHomeHero {
+  background: linear-gradient(135deg, #0052cc 0%, #0041a8 100%);
+  color: #fff;
+  padding: 18px 16px 26px;
+  border-radius: 0 0 22px 22px;
+  position: relative;
+}
+.gfHomeBack {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.gfHomeTitle { font-size: 22px; font-weight: 800; }
+.gfHomeSub { font-size: 13px; opacity: 0.92; margin-top: 2px; }
+.gfHomeSearchBar {
+  margin-top: 16px;
+  background: #fff;
+  color: #1f2937;
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  cursor: pointer;
+}
+.gfHomePlaceholder { flex: 1; font-weight: 600; font-size: 14px; color: #374151; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gfNowChip {
+  background: #ebf3ff;
+  color: #0052cc;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gfHomeBody { padding: 0 14px; display: flex; flex-direction: column; gap: 14px; }
+.gfQuickRow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gfQuickCard {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.gfQuickCard:hover { border-color: #0052cc; }
+.gfQuickIco { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
+.gfQuickTitle { font-size: 13.5px; font-weight: 700; color: #0f172a; }
+.gfQuickSub { font-size: 11.5px; color: #6b7280; margin-top: 2px; }
+.gfSecHead { font-size: 13px; font-weight: 700; color: #4b5563; margin-top: 4px; }
+.gfHomeList { background: #fff; border-radius: 14px; border: 1px solid #e5e7eb; overflow: hidden; }
+.gfHomeItem { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #f3f4f6; cursor: pointer; }
+.gfHomeItem:last-child { border-bottom: none; }
+.gfHomeItem:hover { background: #f8fafc; }
+
+/* Bước 2: Tìm kiếm điểm đón/đến */
+.gfSrchTop { background: #fff; padding: 12px 14px 0; border-bottom: 1px solid #e5e7eb; }
+.gfSrchRow1 { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.gfBack { background: #f3f4f6; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+.gfModeSeg { display: inline-flex; background: #f3f4f6; padding: 3px; border-radius: 999px; gap: 2px; }
+.gfSegBtn { border: none; background: transparent; padding: 5px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #4b5563; cursor: pointer; }
+.gfSegBtn.active { background: #0052cc; color: #fff; }
+.gfSchedBar { display: flex; align-items: center; gap: 8px; background: #ebf3ff; padding: 8px 10px; border-radius: 10px; margin-bottom: 10px; font-size: 12.5px; color: #00419e; }
+.gfSchedIn { flex: 1; border: 1px solid #bfdbfe; border-radius: 8px; padding: 4px 8px; font-size: 12.5px; }
+
+.gfInputsWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 8px 10px;
+}
+.gfLineConn { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.gfDotOrig { width: 10px; height: 10px; border-radius: 50%; background: #0052cc; border: 2px solid #dbeafe; flex-shrink: 0; }
+.gfVLine { width: 2px; height: 22px; background: #d1d5db; }
+.gfDotDest { width: 10px; height: 10px; border-radius: 50%; background: #dc2626; border: 2px solid #fee2e2; flex-shrink: 0; }
+.gfInputCol { flex: 1; display: flex; flex-direction: column; }
+.gfInRow { display: flex; align-items: center; padding: 4px 6px; border-radius: 8px; }
+.gfInRow.isFocus { background: #fff; box-shadow: 0 0 0 1.5px #0052cc; }
+.gfIn { flex: 1; border: none; background: transparent; outline: none; font-size: 13.5px; color: #0f172a; padding: 4px 0; }
+.gfInDivider { height: 1px; background: #e2e8f0; margin: 4px 0; }
+.gfClrBtn { border: none; background: #e2e8f0; color: #4b5563; width: 20px; height: 20px; border-radius: 50%; font-size: 11px; cursor: pointer; }
+.gfSwapBtn { border: 1px solid #e2e8f0; background: #fff; width: 32px; height: 32px; border-radius: 10px; cursor: pointer; font-size: 15px; }
+
+.gfSubTabs { display: flex; gap: 16px; margin-top: 10px; }
+.gfSubTab { border: none; background: transparent; padding: 8px 2px; font-size: 13px; font-weight: 600; color: #6b7280; border-bottom: 2px solid transparent; cursor: pointer; }
+.gfSubTab.active { color: #0052cc; border-bottom-color: #0052cc; }
+
+.gfSugList { flex: 1; overflow-y: auto; background: #fff; padding-bottom: 68px; }
+.gfSugRow { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #f3f4f6; cursor: pointer; }
+.gfSugRow:hover { background: #f8fafc; }
+.gfPinDark { width: 32px; height: 32px; border-radius: 50%; background: #f3f4f6; display: grid; place-items: center; font-size: 14px; flex-shrink: 0; }
+.gfSugTxt { flex: 1; min-width: 0; }
+.gfSugName { font-size: 13.5px; font-weight: 700; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gfSugAddr { font-size: 12px; color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.gfSugDist { font-size: 12px; color: #6b7280; font-weight: 600; }
+.gfEmptySug { padding: 28px 16px; text-align: center; color: #6b7280; font-size: 13px; }
+
+.gfFloatMapWrap { position: sticky; bottom: 12px; display: flex; justify-content: center; pointer-events: none; padding: 8px; }
+.gfFloatMapBtn {
+  pointer-events: auto;
+  background: #111827;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  cursor: pointer;
+}
+
+/* Bước 3 & 4: Ghim bản đồ & Báo giá */
+.gfPinTopBar {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.gfBackCircle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.gfPinBadge, .gfRoutePill {
+  background: #fff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 48px);
+  cursor: pointer;
+}
+.gfRouteTxt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
+.gfMapViewport { flex: 1; min-height: 240px; width: 100%; background: #e5e7eb; }
+.gfMapQuote { min-height: 200px; }
+
+.gfPinSheet, .gfQuoteSheet {
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  padding: 10px 16px 18px;
+  box-shadow: 0 -6px 24px rgba(0,0,0,0.12);
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gfSheetHandle { width: 38px; height: 4px; border-radius: 999px; background: #d1d5db; margin: 0 auto 2px; }
+.gfPinTitle { font-size: 15px; font-weight: 800; color: #111827; }
+.gfPinCard { display: flex; align-items: center; gap: 12px; background: #f8fafc; border: 1px solid #e5e7eb; padding: 12px; border-radius: 12px; }
+
+.gfQuoteMeta { display: flex; justify-content: space-between; font-size: 12.5px; color: #4b5563; }
+.gfSvcList { display: flex; flex-direction: column; gap: 8px; max-height: 190px; overflow-y: auto; }
+.gfSvcRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.gfSvcRow.active { border-color: #0052cc; background: #ebf3ff; }
+.gfSvcIco { font-size: 24px; }
+.gfSvcInfo { flex: 1; }
+.gfSvcName { font-size: 14px; font-weight: 700; color: #0f172a; }
+.gfSvcEta { font-size: 12px; font-weight: 500; color: #0052cc; }
+.gfSvcDesc { font-size: 12px; color: #6b7280; }
+.gfSvcPrice { font-size: 14.5px; font-weight: 800; color: #0f172a; }
+
+.gfPayRow { display: flex; gap: 8px; }
+.gfPaySel, .gfPromoIn { flex: 1; border: 1px solid #d1d5db; border-radius: 10px; padding: 8px 10px; font-size: 13px; background: #fff; }
+.gfPrimaryBtn {
+  width: 100%;
+  background: #0052cc;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 16px;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.gfPrimaryBtn:hover { background: #0041a8; }

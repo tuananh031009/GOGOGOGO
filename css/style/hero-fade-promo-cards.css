@@ -1,0 +1,73 @@
+/* [AI] 1) Carousel hero: chỉ fade (mờ dần), không trượt, không chấm/mũi tên.
+        2) Hàng quảng cáo "Đặt ngay" (thẻ chỉ có ảnh, vuốt ngang mượt).
+        3) Thẻ "Quảng Cáo Cửa Hàng": ảnh món tiêu biểu thay logo.
+   Nạp SAU food-hub.css trong index.html. */
+
+/* ---------- 1. HERO: fade in / fade out ---------- */
+#hero .heroNav, #hero .heroDots { display: none !important; }
+#hero .heroIn > * { transition: opacity .35s ease !important; transform: none !important; }
+#hero .heroIn.swap > * { opacity: 0 !important; transform: none !important; }
+
+/* ---------- 2. "ĐẶT NGAY" ---------- */
+.gnAds { margin: 22px 0 6px; }
+.gnAdsHead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.gnAdsHead h2 { margin: 0; font-size: clamp(20px, 3vw, 26px); font-weight: 800; letter-spacing: -.02em; }
+.gnAdsMore {
+  width: 28px; height: 28px; border-radius: 50%; border: 0; background: #9ca3af; color: #fff;
+  font-size: 18px; line-height: 1; display: grid; place-items: center; cursor: pointer; padding: 0 0 2px;
+}
+.gnAdsMore:hover { background: #6b7280; }
+
+.gnAdsRail {
+  display: flex; gap: 14px; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  scrollbar-width: none; padding: 2px 2px 6px; margin: 0 -2px;
+  cursor: grab;
+}
+.gnAdsRail::-webkit-scrollbar { display: none; }
+.gnAdsRail.is-drag { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; user-select: none; }
+.gnAdsRail.is-drag .gnAd { pointer-events: none; }
+
+.gnAd {
+  flex: 0 0 auto; width: clamp(268px, 84vw, 380px); scroll-snap-align: start;
+  display: flex; flex-direction: column; gap: 3px; text-align: left;
+  background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.gnAdArt {
+  position: relative; display: block; width: 100%; aspect-ratio: 2 / 1; overflow: hidden;
+  border-radius: 18px; background: #072a5e; isolation: isolate;
+  box-shadow: 0 4px 14px rgba(7, 42, 94, .16);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.gnAd:hover .gnAdArt { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(7, 42, 94, .24); }
+.gnAd:active .gnAdArt { transform: scale(.985); }
+.gnAdArt > img.gnAdPhoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; z-index: -2; }
+.gnAdArt.custom > img.gnAdPhoto { z-index: 0; }
+
+/* Ảnh tự tạo (khi chưa có images/promo/<id>.jpg): ảnh món + lớp xanh đậm + chữ ưu đãi */
+.gnAdShade { position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(100deg, rgba(7, 24, 54, .92) 0%, rgba(7, 24, 54, .72) 46%, rgba(7, 24, 54, .1) 100%); }
+.gnAdCopy { position: absolute; left: 16px; top: 14px; right: 40%; display: flex; flex-direction: column; gap: 6px; color: #fff; }
+.gnAdChip { align-self: flex-start; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  background: #0052cc; color: #fff; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gnAdBig { font-size: clamp(20px, 5.4vw, 28px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; text-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
+.gnAdFoot { position: absolute; left: 14px; bottom: 11px; display: flex; align-items: center; gap: 8px; color: #fff;
+  font-weight: 800; font-size: 14px; letter-spacing: -.01em; }
+.gnAdFoot i { width: 1px; height: 16px; background: rgba(255, 255, 255, .6); display: block; }
+.gnAdFoot em { font-style: normal; font-size: 12.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; color: #fff; background: var(--c, #e11d48); }
+
+.gnAdTitle { margin-top: 8px; font-size: 16px; font-weight: 800; line-height: 1.3; color: #111827;
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.gnAdSub { font-size: 13.5px; color: #6b7280; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gnAdSub b { font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { .gnAdsRail { scroll-behavior: auto; } .gnAdArt { transition: none; } }
+
+/* ---------- 3. "QUẢNG CÁO CỬA HÀNG": ảnh món thay logo ---------- */
+#storeGrid .gnDishImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+#storeGrid .gStore:hover .gnDishImg { transform: scale(1.05); }
+#storeGrid .gnBrandStore .gPic { overflow: hidden; background: #eef2f0; }
+#storeGrid .gnBrandStore .gName { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+#storeGrid .gnBrandStore .gMeta { gap: 8px; white-space: nowrap; }
+#storeGrid .gnBrandStore .gnR { color: #0f172a; font-weight: 600; }

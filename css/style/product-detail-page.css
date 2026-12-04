@@ -1,0 +1,470 @@
+/* [AI] Làm sáng giao diện chung, thẻ sản phẩm, trang chi tiết #productDetailPage, lưới Ưu đãi/Gợi ý, responsive.
+   Tách từ style.css (dòng 1345–1812). Nạp theo đúng thứ tự trong index.html (thứ tự quyết định kết quả CSS). */
+/* ================== TỐI ƯU GIAO DIỆN TOÀN TRANG & TRANG CHI TIẾT SẢN PHẨM ================== */
+
+/* 1. Làm sáng & thoáng giao diện chung */
+body {
+  background: #f8fafc !important;
+  color: #1f2937;
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 1180px !important;
+  margin: 0 auto;
+  padding-top: 18px;
+  padding-bottom: 40px;
+}
+
+/* Làm các thẻ sản phẩm ngoài trang chủ rõ nét, có chiều sâu & dễ bấm vào xem chi tiết */
+#food .card, #food .foodCard, #food .itemCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+#food .card:hover, #food .foodCard:hover, #food .itemCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(16, 24, 40, 0.08);
+  border-color: #0052cc;
+}
+#food .card img, #food .foodCard img, #food .itemCard img {
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+#food .card:hover img, #food .foodCard:hover img {
+  transform: scale(1.03);
+}
+#food .card h3, #food .card .title, #food .foodCard .name {
+  cursor: pointer;
+}
+#food .card h3:hover, #food .card .title:hover, #food .foodCard .name:hover {
+  color: #0052cc;
+}
+
+/* Sửa lỗi mượt mà cho khung Carousel */
+.carousel, .bannerWrap, .heroSlider {
+  overflow: hidden !important;
+  border-radius: 18px;
+}
+.carouselTrack, .bannerTrack, .heroTrack {
+  display: flex !important;
+  will-change: transform;
+}
+.carouselTrack > *, .bannerTrack > *, .heroTrack > * {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+}
+
+/* 2. Trang Chi tiết sản phẩm riêng (#productDetailPage) */
+.gnDetailPage {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.gnDetailPage[hidden] {
+  display: none !important;
+}
+
+.gnDetTopNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.gnDetBackBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #111827;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.gnDetBackBtn:hover {
+  border-color: #0052cc;
+  color: #0052cc;
+  background: #ebf3ff;
+}
+.gnDetBreadcrumb {
+  font-size: 13px;
+  color: #6b7280;
+}
+.gnDetBreadcrumb b {
+  color: #111827;
+}
+
+/* Hàng ngang trên cùng: Ảnh bên trái + Tên & thông tin bên phải */
+.gnDetHeroCard {
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 28px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+  align-items: center;
+}
+.gnDetImgCol {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #f3f4f6;
+}
+.gnDetMainImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gnDetBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #e11d48;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(225, 29, 72, 0.28);
+}
+
+.gnDetInfoCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gnDetShopTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0052cc;
+  background: #ebf3ff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  width: fit-content;
+}
+.gnDetTitle {
+  font-size: 26px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+  line-height: 1.25;
+}
+.gnDetMetaRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13.5px;
+  color: #4b5563;
+}
+.gnDetStar {
+  font-weight: 700;
+  color: #d97706;
+}
+.gnDetFast {
+  color: #0052cc;
+  font-weight: 600;
+}
+.gnDetDesc {
+  font-size: 14.5px;
+  color: #4b5563;
+  margin: 2px 0;
+  line-height: 1.6;
+}
+
+.gnDetPriceBox {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  background: #f8fafc;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px dashed #cbd5e1;
+}
+.gnDetPrice {
+  font-size: 26px;
+  font-weight: 800;
+  color: #0052cc;
+}
+.gnDetOldPrice {
+  font-size: 15px;
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+.gnDetSaveTag {
+  font-size: 12px;
+  font-weight: 700;
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.gnDetNoteBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gnDetNoteBox label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+}
+.gnDetNoteBox input {
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  outline: none;
+}
+.gnDetNoteBox input:focus {
+  border-color: #0052cc;
+  box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.14);
+}
+
+.gnDetActionRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+.gnQtyControl {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #d1d5db;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+}
+.gnQtyControl button {
+  width: 40px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  cursor: pointer;
+}
+.gnQtyControl button:hover {
+  background: #f3f4f6;
+}
+.gnQtyControl span {
+  min-width: 36px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 15px;
+}
+.gnDetAddBtn {
+  flex: 1;
+  height: 46px;
+  background: #0052cc;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 82, 204, 0.25);
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+.gnDetAddBtn:hover {
+  background: #0041a8;
+  transform: translateY(-1px);
+}
+
+/* Các khối Section bên dưới: Ưu đãi hôm nay & Gợi ý dành cho bạn */
+.gnDetSection {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 20px 22px;
+}
+.gnDetSecHeader {
+  margin-bottom: 16px;
+}
+.gnDetSecTitle {
+  font-size: 19px;
+  font-weight: 800;
+  color: #111827;
+  margin: 0;
+}
+.gnDetSecSub {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 4px 0 0;
+}
+
+/* Grid Ưu đãi hôm nay */
+.gnPromoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.gnPromoCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(135deg, #fff1f2 0%, #ffffff 100%);
+  border: 1.5px dashed #fda4af;
+  border-radius: 14px;
+  padding: 14px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.gnPromoCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(225, 29, 72, 0.12);
+}
+.gnPromoTag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #9f1239;
+  background: #ffe4e6;
+  padding: 2px 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+.gnPromoTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.gnPromoSub {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+.gnPromoRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.gnPromoCode {
+  font-family: monospace;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #9f1239;
+  background: #ffffff;
+  border: 1px solid #fecdd3;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.gnPromoCopyBtn {
+  background: #e11d48;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Grid Gợi ý dành cho bạn */
+.gnSugGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.gnSugCard {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.gnSugCard:hover {
+  transform: translateY(-3px);
+  border-color: #0052cc;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.07);
+}
+.gnSugImgWrap {
+  aspect-ratio: 16 / 11;
+  background: #f3f4f6;
+  overflow: hidden;
+}
+.gnSugImgWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.gnSugBody {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.gnSugName {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #111827;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gnSugShop {
+  font-size: 12px;
+  color: #6b7280;
+}
+.gnSugFoot {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.gnSugPrice {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0052cc;
+}
+.gnSugViewBtn {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0052cc;
+}
+
+/* Responsive trên điện thoại / máy tính bảng */
+@media (max-width: 960px) {
+  .gnDetHeroCard { grid-template-columns: 1fr; }
+  .gnPromoGrid { grid-template-columns: 1fr; }
+  .gnSugGrid { grid-template-columns: repeat(2, 1fr); }
+}
+/* Dọn sạch các lớp phủ/pseudo-element gây hình chữ nhật dính trên carousel */
+.carousel::before, .carousel::after,
+.bannerWrap::before, .bannerWrap::after,
+.heroSlider::before, .heroSlider::after,
+.carouselTrack::before, .carouselTrack::after {
+  display: none !important;
+  content: none !important;
+}
+.carouselTrack > *, .bannerTrack > *, .heroTrack > * {
+  margin: 0 !important;
+  border-radius: 0 !important;
+}

@@ -1,0 +1,686 @@
+/* [AI] Giao diện đặt xe chuẩn Grab: thẻ tìm kiếm nổi, bước tìm lộ trình + GPS, bản đồ và báo giá.
+   Tách từ style.css (dòng 1813–2496). Nạp theo đúng thứ tự trong index.html (thứ tự quyết định kết quả CSS). */
+/* ================== GIAO DIỆN ĐẶT XE CHUẨN GRAB & POP-UP ĐẸP ================== */
+.grbWrap {
+  background: #f8fafc;
+  min-height: calc(100vh - 110px);
+  border-radius: 20px;
+  overflow: hidden;
+  padding-bottom: 28px;
+}
+
+.grbHero {
+  background: linear-gradient(135deg, #0052cc 0%, #0041a8 100%);
+  padding: 18px 20px 26px;
+  border-radius: 0 0 26px 26px;
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 82, 204, 0.22);
+}
+.grbHeroTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.grbIconBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.grbGpsPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(6px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  max-width: calc(100% - 52px);
+}
+.grbPulseDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #60a5fa;
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.35);
+  flex-shrink: 0;
+}
+.grbGpsText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.grbGpsAction {
+  background: #ffffff;
+  color: #0052cc;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.grbHeroText {
+  margin: 16px 0 14px;
+}
+.grbHeroTitle {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+}
+.grbHeroSub {
+  font-size: 13.5px;
+  opacity: 0.92;
+  margin: 4px 0 0;
+}
+
+/* Thẻ tìm kiếm nổi */
+.grbSearchCard {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+  color: #111827;
+}
+.grbSearchMain {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f3f4f6;
+  padding: 11px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.grbPinRed {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #dc2626;
+  box-shadow: 0 0 0 3px #fee2e2;
+  flex-shrink: 0;
+}
+.grbDotBlue {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #0052cc;
+  box-shadow: 0 0 0 3px #dbeafe;
+  flex-shrink: 0;
+}
+.grbDotRed {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #dc2626;
+  box-shadow: 0 0 0 3px #fee2e2;
+  flex-shrink: 0;
+}
+.grbSearchPlaceholder {
+  flex: 1;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #374151;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grbTimeChip {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #111827;
+  cursor: pointer;
+}
+.grbSavedChips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 10px;
+  padding-bottom: 2px;
+}
+.grbChipItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.grbChipItem:hover {
+  border-color: #0052cc;
+  background: #ebf3ff;
+}
+.grbChipGps {
+  background: #ebf3ff;
+  border-color: #bfdbfe;
+  color: #00419e;
+}
+
+.grbBody {
+  padding: 18px 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.grbServiceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.grbSvcCard {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.grbSvcCard:hover {
+  transform: translateY(-2px);
+  border-color: #0052cc;
+}
+.grbSvcIconBox {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.grbSvcCardTitle {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #111827;
+}
+.grbSvcCardSub {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.grbSecTitle {
+  font-size: 14px;
+  font-weight: 800;
+  color: #374151;
+}
+.grbPlaceList, .grbSugList {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+}
+.grbPlaceRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 1px solid #f3f4f6;
+  cursor: pointer;
+}
+.grbPlaceRow:last-child {
+  border-bottom: none;
+}
+.grbPlaceRow:hover {
+  background: #f9fafb;
+}
+.grbPlaceIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f3f4f6;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.grbPlaceInfo {
+  flex: 1;
+  min-width: 0;
+}
+.grbPlaceName {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111827;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grbPlaceAddr {
+  font-size: 12.5px;
+  color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+.grbArrow {
+  color: #9ca3af;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* Bước 2: Tìm kiếm lộ trình & GPS banner */
+.grbSrchHeader {
+  background: #ffffff;
+  padding: 14px 16px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+.grbSrchTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.grbBackBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #f3f4f6;
+  font-size: 18px;
+  cursor: pointer;
+}
+.grbSrchHeading {
+  font-size: 16px;
+  font-weight: 800;
+  color: #111827;
+}
+.grbModeSeg {
+  display: inline-flex;
+  background: #f3f4f6;
+  padding: 3px;
+  border-radius: 999px;
+}
+.grbSegBtn {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4b5563;
+  cursor: pointer;
+}
+.grbSegBtn.active {
+  background: #0052cc;
+  color: #ffffff;
+}
+.grbSchedBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ebf3ff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #00419e;
+}
+.grbSchedIn {
+  flex: 1;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.grbRouteBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 8px 12px;
+}
+.grbRouteLine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.grbLineDash {
+  width: 2px;
+  height: 24px;
+  background: #cbd5e1;
+}
+.grbRouteInputs {
+  flex: 1;
+}
+.grbInputWrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 10px;
+}
+.grbInputWrap.isFocus {
+  background: #ffffff;
+  box-shadow: 0 0 0 1.5px #0052cc;
+}
+.grbInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  color: #111827;
+  min-width: 0;
+}
+.grbGpsMiniBtn {
+  background: #ebf3ff;
+  color: #0052cc;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.grbGpsMiniBtn:hover {
+  background: #dcebff;
+}
+.grbClrBtn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: #e5e7eb;
+  color: #4b5563;
+  font-size: 11px;
+  place-items: center;
+  cursor: pointer;
+}
+.grbInputSep {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 4px 0;
+}
+.grbSwapBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.grbCurrentLocBanner {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #ebf3ff 0%, #f4f8ff 100%);
+  border: 1px solid #93c5fd;
+  border-radius: 14px;
+  padding: 11px 14px;
+  cursor: pointer;
+}
+.grbCurrentLocBanner:hover {
+  background: #dcebff;
+}
+.grbLocRadar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #0052cc;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.grbLocText {
+  flex: 1;
+}
+.grbLocTitle {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #072a5e;
+}
+.grbLocSub {
+  font-size: 12px;
+  color: #00419e;
+}
+.grbLocAction {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0052cc;
+}
+
+.grbTabs {
+  display: flex;
+  gap: 18px;
+  margin-top: 10px;
+}
+.grbTab {
+  border: none;
+  background: transparent;
+  padding: 9px 2px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #6b7280;
+  border-bottom: 2.5px solid transparent;
+  cursor: pointer;
+}
+.grbTab.active {
+  color: #0052cc;
+  border-bottom-color: #0052cc;
+}
+.grbEmpty {
+  padding: 28px 16px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 13.5px;
+}
+.grbFloatBar {
+  position: sticky;
+  bottom: 14px;
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+  pointer-events: none;
+}
+.grbMapBtn {
+  pointer-events: auto;
+  background: #111827;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+
+/* Bước 3 & 4: Bản đồ & Báo giá */
+.grbMapTopBar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.grbCircleBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  font-size: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.grbMapPill, .grbRouteSummaryPill {
+  background: #ffffff;
+  padding: 9px 16px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.grbEllipsis {
+  max-width: 130px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grbMapArea {
+  flex: 1;
+  min-height: 260px;
+  width: 100%;
+  background: #e5e7eb;
+}
+.grbMapQuote {
+  min-height: 220px;
+}
+.grbBottomSheet {
+  background: #ffffff;
+  border-radius: 24px 24px 0 0;
+  padding: 10px 18px 20px;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.12);
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.grbHandle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: #d1d5db;
+  margin: 0 auto;
+}
+.grbSheetTitle {
+  font-size: 16px;
+  font-weight: 800;
+  color: #111827;
+}
+.grbPinSummary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+.grbQuoteTopInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #4b5563;
+}
+.grbTimeBadge {
+  background: #ebf3ff;
+  color: #00419e;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.grbVehicleList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.grbVehCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.grbVehCard.active {
+  border-color: #0052cc;
+  background: #ebf3ff;
+}
+.grbVehIcon {
+  font-size: 26px;
+}
+.grbVehBody {
+  flex: 1;
+}
+.grbVehName {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #111827;
+}
+.grbVehEta {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0052cc;
+}
+.grbVehDesc {
+  font-size: 12px;
+  color: #6b7280;
+}
+.grbVehPrice {
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+}
+.grbPayStrip {
+  display: flex;
+  gap: 10px;
+}
+.grbSelect, .grbPromoInput {
+  flex: 1;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 13px;
+  background: #ffffff;
+}
+.grbPrimaryBtn {
+  width: 100%;
+  background: #0052cc;
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 82, 204, 0.28);
+}
+.grbPrimaryBtn:hover {
+  background: #0041a8;
+}
+

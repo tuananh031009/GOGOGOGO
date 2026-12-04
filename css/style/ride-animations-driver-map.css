@@ -1,0 +1,312 @@
+/* [AI] Animation nút/thẻ/chip trang đặt xe, ripple, bản đồ tài xế di chuyển đón và trả khách.
+   Tách từ style.css (dòng 2866–3175). Nạp theo đúng thứ tự trong index.html (thứ tự quyết định kết quả CSS). */
+/* ================== ANIMATION HIỆN ĐẠI CHO MỌI NÚT TRANG ĐẶT XE ================== */
+/* 1. Khung chuyển cảnh mượt khi đổi bước trong trang đặt xe */
+#rideFlowBox > div {
+  animation: grbViewSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes grbViewSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. Nút chính (Đặt xe / Xác nhận vị trí): Vệt sáng lướt qua + nhún đàn hồi */
+.grbPrimaryBtn, .grbPopBackBtn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, background 0.2s ease !important;
+}
+.grbPrimaryBtn::after, .grbPopBackBtn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: skewX(-22deg);
+  animation: grbBtnShimmer 3.2s infinite ease-in-out;
+  pointer-events: none;
+}
+.grbPrimaryBtn:hover, .grbPopBackBtn:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 12px 26px rgba(0, 82, 204, 0.36) !important;
+}
+.grbPrimaryBtn:active, .grbPopBackBtn:active {
+  transform: translateY(1px) scale(0.97) !important;
+  box-shadow: 0 4px 12px rgba(0, 82, 204, 0.25) !important;
+}
+@keyframes grbBtnShimmer {
+  0%, 55% { left: -120%; }
+  100% { left: 160%; }
+}
+
+/* 3. Nút Định vị GPS & Radar sóng lan tỏa */
+.grbGpsPill, .grbCurrentLocBanner, .grbGpsMiniBtn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease !important;
+}
+.grbGpsPill:hover, .grbCurrentLocBanner:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 20px rgba(0, 82, 204, 0.16);
+}
+.grbGpsPill:active, .grbCurrentLocBanner:active, .grbGpsMiniBtn:active {
+  transform: scale(0.96);
+}
+.grbPulseDot {
+  animation: grbRadarBeacon 1.8s infinite ease-out;
+}
+.grbLocRadar {
+  animation: grbRadarPulseBox 2s infinite ease-in-out;
+}
+.grbGpsMiniBtn:hover {
+  transform: scale(1.04);
+  box-shadow: 0 4px 12px rgba(0, 82, 204, 0.18);
+}
+@keyframes grbRadarBeacon {
+  0% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.75); }
+  70% { box-shadow: 0 0 0 9px rgba(96, 165, 250, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0); }
+}
+@keyframes grbRadarPulseBox {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 82, 204, 0.35); }
+  50% { transform: scale(1.07); box-shadow: 0 0 0 8px rgba(0, 82, 204, 0); }
+}
+
+/* 4. Thẻ chọn Dịch vụ (GoBike / GoCar / Đặt lịch) & Thẻ chọn Xe */
+.grbSvcCard, .grbVehCard {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.22s ease, background 0.2s ease !important;
+}
+.grbSvcCard:hover, .grbVehCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+.grbSvcCard:active, .grbVehCard:active {
+  transform: scale(0.98);
+}
+.grbSvcCard:hover .grbSvcIconBox,
+.grbVehCard:hover .grbVehIcon,
+.grbVehCard.active .grbVehIcon {
+  animation: grbVehicleBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.grbVehCard.active {
+  box-shadow: 0 8px 20px rgba(0, 82, 204, 0.14);
+}
+@keyframes grbVehicleBounce {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.18) rotate(-8deg); }
+  70% { transform: scale(1.08) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* 5. Nút Đảo chiều điểm đón/đến: Xoay 180 độ mượt mà */
+.grbSwapBtn {
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}
+.grbSwapBtn:hover {
+  transform: rotate(180deg) scale(1.08);
+  border-color: #0052cc;
+  color: #0052cc;
+  background: #ebf3ff;
+}
+.grbSwapBtn:active {
+  transform: rotate(180deg) scale(0.92);
+}
+
+/* 6. Nút Quay lại, nút Tròn trên bản đồ, Chip địa điểm & Tab */
+.grbIconBtn, .grbBackBtn, .grbCircleBtn {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, box-shadow 0.2s ease !important;
+}
+.grbIconBtn:hover, .grbBackBtn:hover {
+  transform: translateX(-3px) scale(1.06);
+}
+.grbCircleBtn:hover {
+  transform: scale(1.09);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+.grbIconBtn:active, .grbBackBtn:active, .grbCircleBtn:active {
+  transform: scale(0.92);
+}
+
+.grbChipItem, .grbTimeChip, .grbSegBtn, .grbMapBtn {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.grbChipItem:hover, .grbTimeChip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.07);
+}
+.grbChipItem:active, .grbTimeChip:active, .grbSegBtn:active {
+  transform: scale(0.95);
+}
+.grbMapBtn:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: #0052cc;
+  box-shadow: 0 10px 24px rgba(0, 82, 204, 0.32);
+}
+.grbMapBtn:active {
+  transform: scale(0.96);
+}
+
+/* 7. Hàng gợi ý địa điểm: Trượt nhẹ sang phải khi di chuột */
+.grbPlaceRow {
+  transition: background 0.18s ease, padding-left 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.grbPlaceRow:hover {
+  padding-left: 21px;
+  background: #ebf3ff;
+}
+.grbPlaceRow:hover .grbArrow {
+  transform: translateX(4px);
+  color: #0052cc;
+}
+.grbArrow {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+/* 8. Hiệu ứng gợn sóng (Ripple) khi click vào mọi nút */
+.grbRippleWave {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: scale(0);
+  animation: grbRippleExpand 0.55s ease-out forwards;
+  pointer-events: none;
+}
+.grbRippleWave.is-dark {
+  background: rgba(0, 82, 204, 0.18);
+}
+@keyframes grbRippleExpand {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+/* ================== ANIMATION BẢN ĐỒ TÀI XẾ DI CHUYỂN ĐÓN & TRẢ KHÁCH ================== */
+.gnLiveMapCard {
+  position: relative;
+  height: 156px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ebf3ff 0%, #e0ecff 100%);
+  border: 1px solid #bfdbfe;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+/* Lưới đường phố mô phỏng */
+.gnLiveMapGrid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.75) 2px, transparent 2px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.75) 2px, transparent 2px);
+  background-size: 38px 38px;
+  opacity: 0.85;
+}
+.gnLiveMapSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.gnRouteApproach {
+  fill: none;
+  stroke: #3b82f6;
+  stroke-width: 3;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+  animation: gnDashFlow 1.2s linear infinite;
+}
+.gnRouteMainBg {
+  fill: none;
+  stroke: #cbd5e1;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.gnRouteMainActive {
+  fill: none;
+  stroke: #0052cc;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s linear;
+}
+@keyframes gnDashFlow {
+  to { stroke-dashoffset: -24; }
+}
+
+/* Điểm mốc trên bản đồ */
+.gnMapPin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 3;
+  pointer-events: none;
+}
+.gnMapPinDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+.gnMapPinTag {
+  margin-top: 3px;
+  background: rgba(17, 24, 39, 0.85);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Icon xe tài xế di chuyển mượt */
+.gnDriverMarker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #0052cc;
+  box-shadow: 0 6px 16px rgba(0, 82, 204, 0.38);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  z-index: 5;
+  transition: left 0.35s linear, top 0.35s linear;
+}
+.gnDriverMarker::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 82, 204, 0.45);
+  animation: gnDriverPulse 1.5s infinite ease-out;
+}
+@keyframes gnDriverPulse {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.gnLiveMapBadge {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+  border: 1px solid #bfdbfe;
+  color: #00419e;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  z-index: 6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}

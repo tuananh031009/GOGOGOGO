@@ -1,0 +1,201 @@
+/* [AI] Sửa lỗi che nút thanh toán/đặt xe trên điện thoại, xóa viền trắng carousel/banner, bản đồ đặt xe full màn hình.
+   Tách từ style.css (dòng 3391–3589). Nạp theo đúng thứ tự trong index.html (thứ tự quyết định kết quả CSS). */
+/* ================== SỬA LỖI CHE NÚT THANH TOÁN & ĐẶT XE TRÊN ĐIỆN THOẠI ================== */
+@media (max-width: 900px) {
+  /* 1. Đưa ngăn kéo giỏ hàng (#drawerWrap) nổi cao hơn hẳn thanh menu đáy */
+  #drawerWrap,
+  .drawerWrap,
+  .drawer {
+    z-index: 10050 !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+  }
+
+  /* 2. Giữ phần chân giỏ hàng (Tổng cộng + Nút Đặt hàng COD) luôn nổi gọn và đủ chỗ hiển thị */
+  #drawerWrap .drawerFoot,
+  .drawerFoot {
+    position: sticky !important;
+    bottom: 0 !important;
+    background: #ffffff !important;
+    z-index: 10 !important;
+    padding-top: 10px !important;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 -6px 18px rgba(15, 23, 42, 0.08) !important;
+  }
+
+  /* 3. Thu gọn nhẹ chiều cao bản đồ trong giỏ hàng trên màn hình nhỏ để không chiếm hết chỗ */
+  #drawerWrap #cartMap,
+  #drawerWrap .leaflet-container {
+    height: 135px !important;
+    min-height: 135px !important;
+  }
+
+  /* 4. Chừa khoảng trống đáy đủ lớn cho trang Đặt xe (#ride) và các trang chính để không bị thanh menu đáy che nút */
+  #ride,
+  #food,
+  #orders,
+  #account,
+  main {
+    padding-bottom: calc(115px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* 5. Đảm bảo nút Đặt xe / Thanh toán luôn nằm trên vùng an toàn */
+  #bookRideBtn,
+  #checkoutBtn,
+  .rideBookBtn,
+  .checkoutBtn {
+    margin-bottom: 16px !important;
+    position: relative !important;
+    z-index: 5 !important;
+  }
+}
+/* ================== XÓA TRIỆT ĐỂ HÌNH VUÔNG VIỀN TRẮNG TRÊN CAROUSEL ================== */
+.carousel,
+.carousel *,
+#heroCarousel,
+#heroCarousel *,
+.bannerCarousel,
+.bannerCarousel *,
+.gnCarousel,
+.gnCarousel *,
+[class*="carousel" i],
+[class*="carousel" i] *,
+[class*="slider" i],
+[class*="slider" i] * {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Tắt luôn viền focus-visible và box-shadow viền trắng của thẻ slide / ảnh / nút bên trong */
+[class*="carousel" i] *:focus,
+[class*="carousel" i] *:focus-visible,
+[class*="slider" i] *:focus,
+[class*="slider" i] *:focus-visible {
+  outline: 0 !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+[class*="carousel" i] img,
+[class*="slider" i] img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border: none !important;
+  background: transparent !important;
+}
+/* ================== XÓA SẠCH KHUNG VIỀN TRẮNG Ở GIỮA BANNER HERO ================== */
+.hero,
+.hero *,
+#hero,
+#hero *,
+.heroBanner,
+.heroBanner *,
+.bannerWrap,
+.bannerWrap *,
+.gnHero,
+.gnHero *,
+section:first-of-type > div > div {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Riêng 2 nút mũi tên trái/phải (< >) vẫn giữ bo góc đẹp */
+.hero button,
+#hero button,
+.heroBanner button,
+.bannerWrap button,
+.gnHero button {
+  border: none !important;
+  outline: none !important;
+}
+/* ================== BẢN ĐỒ ĐẶT XE FULL MÀN HÌNH TRÊN ĐIỆN THOẠI ================== */
+@media (max-width: 900px) {
+  /* 1. Trang đặt xe (#ride) chiếm trọn màn hình */
+  #ride:not([hidden]) {
+    position: relative !important;
+    min-height: 100dvh !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+  }
+
+  /* 2. Bản đồ đặt xe cố định full 100% màn hình làm nền */
+  #ride #rideMap,
+  #ride .rideMap,
+  #ride .leaflet-container:not(#cartMap) {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+    z-index: 1 !important;
+  }
+
+  /* 3. Đưa các khung nhập điểm đón/đến và bảng chọn xe nổi lên trên mặt bản đồ */
+  #ride > *:not(#rideMap):not(.rideMap):not(.leaflet-container) {
+    position: relative !important;
+    z-index: 10 !important;
+  }
+
+  /* 4. Thu gọn phần chọn xe / đặt xe thành tấm thẻ nổi gọn gàng ở nửa dưới để lộ rõ bản đồ phía trên */
+  #ride .rideCard,
+  #ride .ridePanel,
+  #ride .rideBox,
+  #ride form {
+    background: rgba(255, 255, 255, 0.96) !important;
+    backdrop-filter: blur(8px) !important;
+    border-radius: 22px 22px 0 0 !important;
+    margin-top: 44dvh !important;
+    padding: 16px 16px calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.16) !important;
+  }
+
+  /* Đẩy nút +/- zoom của Leaflet xuống vị trí dễ nhìn, không bị che bởi header */
+  #ride .leaflet-top.leaflet-left {
+    top: 74px !important;
+  }
+}
+/* ================== XÓA SẠCH THANH TRẮNG ĐỤC GIỮA BANNER TRÊN ĐIỆN THOẠI ================== */
+#hero .heroIn,
+#hero .heroIn *,
+#hero #heroTitle,
+#hero #heroText,
+#hero #heroCta,
+.hero .heroIn,
+.hero .heroIn * {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Giữ lại màu nền xanh cho nút CTA nếu có bên trong banner */
+#hero .heroBtn {
+  background: #0052cc !important;
+  background-color: #0052cc !important;
+  color: #ffffff !important;
+}
+
+/* Đảm bảo chữ tiêu đề banner trên điện thoại hiển thị màu trắng rõ nét trên nền ảnh */
+@media (max-width: 900px) {
+  #hero .heroIn {
+    padding: 12px 16px !important;
+    width: 100% !important;
+  }
+  #hero #heroTitle {
+    color: #ffffff !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55) !important;
+  }
+  #hero #heroText {
+    color: rgba(255, 255, 255, 0.92) !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5) !important;
+  }
+}

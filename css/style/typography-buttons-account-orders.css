@@ -1,0 +1,296 @@
+/* [AI] Chữ, khoảng cách, nút bấm (CTA), focus bàn phím, hero carousel, tài khoản, thanh toán COD, trang đơn hàng, Leaflet.
+   Tách từ style.css (dòng 353–646). Nạp theo đúng thứ tự trong index.html (thứ tự quyết định kết quả CSS). */
+/* ==========================================================================
+   [AI] NÂNG CẤP TRANG CHỦ v2 – chữ, khoảng cách, nút bấm.
+   Khối này nằm CUỐI file để ghi đè an toàn; xóa cả khối là về lại bản cũ.
+   Không đụng tới ảnh, video hay đường dẫn media.
+   ========================================================================== */
+:root{
+  --head:#0f172a;            /* màu tiêu đề: đậm hơn --ink để tăng tương phản */
+  --cta:#0052cc;             /* nút chính: chữ trắng đạt tương phản ~7.0:1 */
+  --cta-d:#0041a8;
+  --btn-r:12px;              /* độ bo nút */
+  --sec-gap:96px;            /* khoảng cách giữa các section lớn */
+}
+
+/* ---------- 1) CHỮ ---------- */
+.hero h1{
+  letter-spacing:-.02em; line-height:1.15; font-weight:800;
+  text-shadow:0 2px 24px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.3);
+}
+.hero::after{background:linear-gradient(90deg,rgba(7,24,54,.86) 0%,rgba(7,24,54,.52) 55%,rgba(7,24,54,.22) 100%)}  /* lớp phủ đậm hơn một chút cho chữ dễ đọc */
+h2{color:var(--head); font-size:clamp(24px,2.4vw,30px); font-weight:800; letter-spacing:-.02em; line-height:1.25}
+.box h2{font-size:22px; letter-spacing:-.01em}
+.sub{color:#4b5563}
+.more{color:var(--cta); font-weight:700}
+.more:hover{text-decoration:underline; text-underline-offset:4px}
+
+/* ---------- 2) KHOẢNG CÁCH ---------- */
+.secHead{margin:var(--sec-gap) 0 24px}
+.secHead + .sub{margin-top:-12px; margin-bottom:20px}
+main > section > .wrap > .secHead:first-of-type{margin-top:72px}   /* "Danh mục món ăn" ngay dưới hàng ô nhanh */
+section.wrap > h2{margin-top:56px; margin-bottom:20px}             /* Đặt xe / Đơn hàng */
+.rail{gap:24px; padding:6px 2px 12px}
+.grid,.storeGrid{gap:24px}
+.loadMore{margin-top:48px}
+.faq{margin-bottom:var(--sec-gap)}
+.wrap{padding-left:24px; padding-right:24px}
+
+/* ---------- 3) NÚT BẤM (CTA) ---------- */
+.btn,.loginBtn,.cartBtn,.loadMore,.btn.ghost{border-radius:var(--btn-r)}
+.seg{border-radius:calc(var(--btn-r) + 2px)}
+.seg button{border-radius:var(--btn-r)}
+.next,.qty button,.heart{border-radius:var(--btn-r)}
+
+/* Nút chính: đậm, rõ, có bóng; hover nổi lên, bấm thì lún xuống */
+.btn:not(.ghost):not(.danger):not(:disabled),.loginBtn{
+  background:var(--cta); color:#fff; font-weight:700; letter-spacing:.005em;
+  box-shadow:0 1px 2px rgba(0,40,110,.25), 0 6px 14px -6px rgba(0,82,204,.55);
+  transition:background .18s, transform .18s, box-shadow .18s;
+}
+.btn:not(.ghost):not(.danger):not(:disabled):hover,.loginBtn:hover{
+  background:var(--cta-d); transform:translateY(-2px);
+  box-shadow:0 2px 4px rgba(0,40,110,.3), 0 12px 22px -8px rgba(0,82,204,.65);
+}
+.btn:not(:disabled):active,.loginBtn:active{transform:translateY(0) scale(.98); box-shadow:0 1px 2px rgba(0,40,110,.3)}
+.btn:disabled{box-shadow:none}
+
+/* Nút phụ: viền rõ hơn, hover đổi sang tông thương hiệu */
+.btn.ghost{border:1.5px solid #6b7280; color:var(--head); font-weight:700; transition:background .18s,border-color .18s,transform .18s}
+.btn.ghost:hover{background:var(--mint); border-color:var(--cta); color:var(--cta-d); transform:translateY(-1px)}
+
+/* Nút giỏ hàng và "Xem thêm": tông xanh dịu chữ đậm, hover rõ */
+.cartBtn,.loadMore{color:#003b96; font-weight:700; transition:background .18s, transform .18s}
+.cartBtn:hover,.loadMore:hover{background:#dcebff; transform:translateY(-1px)}
+
+/* Trạng thái bàn phím: vòng focus 2 lớp, nhìn rõ trên cả nền sáng lẫn nền tối */
+.btn:focus-visible,.loginBtn:focus-visible,.cartBtn:focus-visible,.loadMore:focus-visible{
+  outline:none; box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--cta);
+}
+
+@media (max-width:760px){
+  :root{--sec-gap:64px}
+  .wrap{padding-left:16px; padding-right:16px}
+  .secHead{margin-top:var(--sec-gap)}
+  section.wrap > h2{margin-top:40px}
+  .rail{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn,.loginBtn,.cartBtn,.loadMore{transition:none}
+  .btn:hover,.loginBtn:hover,.cartBtn:hover,.loadMore:hover{transform:none}
+}
+
+/* ==========================================================================
+   [AI] SỬA GIAO DIỆN ĐIỆN THOẠI v3 (≤700px). Chỉ chỉnh cỡ chữ, bố cục, khoảng cách;
+   không đụng tới ảnh, video hay đường dẫn media. Xóa cả khối này để quay về bản trước.
+   ========================================================================== */
+.fl{padding:0}                                   /* nút <button> trong chân trang bị lệch lề so với link <a> */
+@media(max-width:700px){
+  :root{--sec-gap:56px}
+
+  /* Header gọn: logo – Đơn hàng – giỏ – Đăng nhập nằm cùng một hàng */
+  .bar{padding:10px 16px 12px;gap:8px 6px}
+  .logo{font-size:22px;letter-spacing:-.04em}
+  .textBtn{padding:6px 2px;font-size:13px}
+  .cartBtn{height:38px;min-width:48px;padding:0 8px;gap:6px}
+  .loginBtn{height:38px;padding:0 12px;font-size:13px;max-width:none;min-width:0}
+  .seg button{padding:8px 10px}
+  .search{height:42px}
+  .loc{padding:2px 0}
+
+  /* Hero: bớt khoảng trống, chữ không tràn */
+  .hero{--hh:clamp(360px,54vh,440px)}
+  .heroIn{padding-top:28px;padding-bottom:84px}
+  .hero h1{font-size:clamp(28px,8.6vw,36px);letter-spacing:-.02em;line-height:1.15;margin:4px 0 12px}
+  .codes{font-size:14px;line-height:1.6}
+
+  /* Hàng ô nhanh: 1 hàng cuộn ngang thay cho lưới 4+3 bị lẻ */
+  .quick{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;
+    margin:-30px -16px 0;padding:6px 16px 14px}
+  .quick::-webkit-scrollbar{display:none}
+  .qk{flex:0 0 78px;scroll-snap-align:start;font-size:12.5px;padding:10px 4px}
+  .qIcon{width:48px;height:48px}
+
+  /* Tiêu đề & khoảng cách */
+  h2{font-size:22px}
+  .secHead{margin:var(--sec-gap) 0 16px}
+  .secHead + .sub{margin-top:-6px;margin-bottom:16px;font-size:14px}
+  main > section > .wrap > .secHead:first-of-type{margin-top:36px}
+  section.wrap > h2{margin-top:32px}
+
+  /* Hàng cuộn ngang: tràn sát mép màn hình, bỏ nút mũi tên (đã vuốt được) */
+  .rail{margin:0 -16px;padding:4px 16px 12px;gap:14px;scroll-snap-type:x proximity}
+  .rail > *{scroll-snap-align:start}
+  .next{display:none}
+  .rail .card{flex-basis:220px}
+  .store{flex-basis:150px}
+
+  /* Bộ lọc: lưới 2 cột đều nhau */
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .filters select{width:100%;min-width:0;padding:10px 8px}
+  .filters .chk{grid-column:1/-1}
+
+  /* Lưới món & quán: 2 cột thay vì 1 cột khổng lồ */
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .storeGrid{grid-template-columns:1fr 1fr;gap:20px 12px}
+  .grid .pic{height:112px}
+  .grid .info{padding:10px;gap:3px}
+  .grid .info b{font-size:14px;line-height:1.3}
+  .grid .info small{font-size:12px;line-height:1.35}
+  .grid .info small:last-of-type{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .grid .price{font-size:16px;margin-top:2px}
+  .grid .btn.sm{padding:8px 6px;font-size:13px}
+  .promo{font-size:12px;padding:2px 8px}
+  .heart{width:30px;height:30px}
+  .loadMore{margin-top:36px;width:100%;max-width:340px}
+
+  /* FAQ */
+  .faq{margin-bottom:var(--sec-gap)}
+
+  /* Chân trang */
+  .ftCols{gap:20px 16px}
+  .ftCols h3{margin-bottom:12px;font-size:15px}
+  .ftCols li{margin-bottom:0}
+  .fl{padding:7px 0;font-size:14px}
+  .cities{gap:4px 0}
+  .cities span{border:0;padding:0 14px 0 0}
+  .ftDarkIn{gap:20px}
+  .badges{gap:12px;flex-wrap:wrap}
+}
+@media(max-width:360px){
+  .logo{font-size:20px}
+  .textBtn{font-size:12px}
+  .loginBtn{padding:0 9px;font-size:12px}
+  .cartBtn{min-width:44px;padding:0 6px}
+  .grid .btn.sm{font-size:12px}
+}
+@media(max-width:700px){.quick,.rail{scroll-padding-inline:16px}}
+.store{padding:0}                                  /* <button> mặc định có lề 6px làm thẻ quán lệch so với thẻ khác */
+@media(max-width:700px){.filters select:nth-of-type(3){grid-column:1/-1}}
+
+.chip{font-size:13px;padding:3px 8px;border-radius:4px}
+.smeta,.info small{color:#566070}
+
+/* ==========================================================================
+   [AI] v4: carousel hero · trang tài khoản · COD · trang đơn hàng mới
+   ========================================================================== */
+
+/* ---------- HERO CAROUSEL ---------- */
+.hslide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;background:linear-gradient(135deg,#071836 0%,#072a5e 60%,#0052cc 100%)}
+.hslide.tone1{background:linear-gradient(135deg,#0a1f33 0%,#0b5d63 60%,#17b5a0 100%)}
+.hslide.tone2{background:linear-gradient(135deg,#2b1408 0%,#8a3b0f 60%,#f08a24 100%)}
+.hslide.tone3{background:linear-gradient(135deg,#1a1033 0%,#4a2a86 60%,#9b6bf0 100%)}
+.hslide.on{opacity:1}
+.hslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.heroIn > *{transition:opacity .25s ease,transform .25s ease}
+.heroIn.swap > *{opacity:0;transform:translateY(10px)}
+.heroCta{margin-top:22px}
+.hero .heroBtn.btn:not(.ghost):not(.danger):not(:disabled){background:#fff;color:var(--cta-d);height:50px;padding:0 30px;font-size:16px;box-shadow:0 10px 28px -10px rgba(0,0,0,.55)}
+.hero .heroBtn.btn:not(.ghost):not(.danger):not(:disabled):hover{background:#ebf3ff;color:var(--cta-d)}
+.heroNav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.38);color:#fff;font-size:28px;line-height:1;display:grid;place-items:center;backdrop-filter:blur(6px);transition:background .18s,transform .18s;z-index:2}
+.heroNav:hover{background:rgba(0,0,0,.65);transform:translateY(-50%) scale(1.06)}
+.heroNav.prev{left:18px}.heroNav.nxt{right:18px}
+.heroNav[hidden]{display:none}
+.heroDots{z-index:2}
+
+/* ---------- NÚT ĐĂNG NHẬP → TÀI KHOẢN ---------- */
+.loginBtn{display:inline-flex;align-items:center;gap:8px}
+.avatar{display:grid;place-items:center;flex:none;border-radius:50%;background:linear-gradient(135deg,#0041a8,#2b86ff);color:#fff;font-weight:800}
+.avatar.sm{width:26px;height:26px;font-size:13px;background:#fff;color:var(--cta)}
+.uname{overflow:hidden;text-overflow:ellipsis;min-width:0}
+
+/* ---------- TRANG TÀI KHOẢN ---------- */
+#account{padding-bottom:var(--sec-gap)}
+.acctGrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.acctCard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 8px 30px -18px rgba(7,24,54,.35)}
+.acctCard h3{margin:0 0 16px;font-size:18px;letter-spacing:-.01em}
+.acMe{grid-column:1/-1;display:flex;gap:24px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#ebf3ff,#fff)}
+.acMe .avatar{width:72px;height:72px;font-size:30px;box-shadow:0 10px 24px -10px rgba(0,82,204,.6)}
+.acWho{flex:1 1 200px;min-width:0}
+.acWho h3{margin:0 0 4px;font-size:22px;overflow:hidden;text-overflow:ellipsis}
+.acWho p{margin:0;color:var(--muted)}
+.acStats{display:flex;gap:12px;flex-wrap:wrap}
+.acStats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:104px;text-align:center}
+.acStats b{display:block;font-size:18px}.acStats span{font-size:12px;color:var(--muted)}
+.acMe .acts{display:flex;gap:10px;flex-wrap:wrap;width:100%;margin:0}
+.acField{display:grid;gap:6px;margin-bottom:14px;font-weight:600;font-size:14px;color:var(--head)}
+.acField input{height:46px;padding:0 14px;border:1px solid #c9d1d8;border-radius:12px;font:inherit;font-weight:500;background:#fff}
+.acField input:focus{outline:none;border-color:var(--cta);box-shadow:0 0 0 3px rgba(0,82,204,.18)}
+.acField input:disabled{background:#f3f5f7;color:#6b7280}
+#acPwCard.off{opacity:.7}
+
+/* ---------- THANH TOÁN COD ---------- */
+.codBox{display:flex;gap:12px;align-items:center;margin:14px 0;padding:14px;border:1.5px solid var(--cta);background:#ebf3ff;border-radius:14px}
+.codIcon{font-size:26px;line-height:1}
+.codBox b{display:block;color:var(--head)}.codBox small{color:#44505c;line-height:1.45}
+
+/* ---------- ĐẶT XE: gợi ý ---------- */
+.rideTip{margin:0 0 12px;padding:10px 12px;background:#ebf3ff;border-radius:10px;font-size:13px;line-height:1.5;color:#1e3a5f}
+
+/* ---------- TRANG ĐƠN HÀNG ---------- */
+.ordStats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 20px}
+.ordStats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 6px 20px -16px rgba(7,24,54,.5)}
+.ordStats b{display:block;font-size:22px;letter-spacing:-.02em;color:var(--head)}
+.ordStats span{font-size:13px;color:var(--muted)}
+#orderList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:20px;align-items:start}
+.ordCard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 34px -22px rgba(7,24,54,.55);display:flex;flex-direction:column;gap:14px}
+.ordCard.cancelled{opacity:.72}
+.ordCard header{display:flex;align-items:center;gap:12px;font-weight:400}
+.oIcon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#ebf3ff;flex:none}
+.oIcon.ride{background:#e8f0ff}
+.oHead{flex:1;min-width:0}.oHead b{display:block;font-size:16px;color:var(--head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oHead small{color:var(--muted)}
+.tag{white-space:nowrap}
+.tag.live{background:#fff1f2;color:#be123c}
+.track{display:flex;list-style:none;margin:2px 0 0;padding:0}
+.track li{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;font-size:11.5px;color:#7b8794;text-align:center;line-height:1.25}
+.track li::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:#e2e8ee;z-index:0}
+.track li:first-child::before{display:none}
+.track li i{position:relative;z-index:1;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:#e2e8ee;color:#6b7785}
+.track li.done i{background:var(--cta);color:#fff}.track li.done::before,.track li.now::before{background:var(--cta)}
+.track li.now i{background:#fff;color:var(--cta);box-shadow:0 0 0 3px var(--cta)}
+.track li.now,.track li.done{color:var(--head);font-weight:600}
+.oCancel{margin:0;padding:10px 12px;background:#fee2e2;color:var(--red);border-radius:10px;font-size:14px}
+.oStore{margin:0;font-size:14px;color:#44505c}
+.oLines{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.oLines li{display:flex;align-items:center;gap:12px}
+.oLines .thumb{width:52px;height:52px;border-radius:10px;flex:none}
+.oiName{flex:1;min-width:0}.oiName b{display:block;font-size:14.5px}.oiName small{color:var(--muted)}
+.oRoute{display:grid;gap:10px;position:relative}
+.oRoute div{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.oRoute i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#fff;flex:none}
+.oRoute .rA{background:var(--cta)}.oRoute .rB{background:#dc2626}
+.oInfo{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0;padding:12px 14px;background:#f6f8fa;border-radius:12px}
+.oInfo div{min-width:0}.oInfo dt{font-size:12px;color:var(--muted)}.oInfo dd{margin:2px 0 0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.oSum{display:grid;gap:6px;font-size:14px;border-top:1px dashed #cfd6dd;padding-top:12px}
+.oSum div{display:flex;justify-content:space-between;color:#44505c}
+.oSum .disc{color:var(--cta)}
+.oSum .tot{font-size:17px;color:var(--head);padding-top:6px}.oSum .tot b{font-size:20px}
+.ordCard .acts{display:flex;gap:10px;flex-wrap:wrap;margin:0}
+.ordEmpty{grid-column:1/-1;text-align:center;padding:48px 16px;border:1.5px dashed #cfd6dd;border-radius:18px}
+.ordEmpty span{font-size:44px}.ordEmpty p{margin:8px 0 16px;color:#44505c}
+
+@media(max-width:900px){.acctGrid{grid-template-columns:1fr}.ordStats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+  .heroNav{display:none}
+  .hero .heroBtn.btn:not(.ghost):not(.danger):not(:disabled){height:46px;padding:0 24px;font-size:15px}
+  .heroCta{margin-top:16px}
+  .acctCard{padding:18px}.acMe{gap:16px}.acMe .avatar{width:60px;height:60px;font-size:26px}
+  .acStats{width:100%}.acStats div{flex:1;min-width:0;padding:8px 6px}
+  .ordStats{gap:10px}.ordStats div{padding:12px}
+  #orderList{grid-template-columns:1fr;gap:16px}
+  .ordCard{padding:16px;border-radius:16px}
+  .track li{font-size:10px}.track li i{width:24px;height:24px;font-size:11px}.track li::before{top:11px}
+  .oInfo{grid-template-columns:1fr}
+  .filters select{min-width:0}
+}
+.acctCard .msg{margin:0 0 12px}.acctCard .msg:empty{display:none}
+.acctCard .note{margin:0 0 14px}
+@media(max-width:700px){#orders .filters .btn.ghost{grid-column:1/-1}}
+
+/* ---------- OpenStreetMap (Leaflet) ---------- */
+.mapCol{isolation:isolate}#map{z-index:0}
+.osmPin{background:none;border:0}
+.osmPin .pin{margin:0}
+.leaflet-container{font-family:inherit}
+
