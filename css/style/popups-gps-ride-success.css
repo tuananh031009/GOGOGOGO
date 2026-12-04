@@ -115,14 +115,21 @@
 }
 
 .grbModalIconWarn {
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  background: #fef3c7;
+  background: #ebf3ff;
+  border: 1.5px solid #bfdbfe;
   display: grid;
   place-items: center;
   font-size: 26px;
   margin: 0 auto 12px;
+}
+.grbModalIconWarn img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
 }
 .grbModalBtns {
   display: flex;

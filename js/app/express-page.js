@@ -2,6 +2,7 @@
 // Tách từ app.js (dòng 5771–6517). Nạp theo đúng thứ tự trong index.html.
 (function installGoExpressPage() {
   const { _esc, _money, ensureLeaflet, reverseGeocode, calcDistanceKm, PRESET_PLACES, SERVICES, ADDONS, getActiveUser } = window.__gnExpress;
+  const _ico = (src, alt = '', sz = 20) => `<img src="${src}" alt="${_esc(alt)}" referrerpolicy="no-referrer" style="width:${sz}px;height:${sz}px;object-fit:contain;display:inline-block;vertical-align:middle;flex-shrink:0;">`;
 
   window.openExpressPage = function () {
     const curUser = getActiveUser();
@@ -357,7 +358,7 @@
             <div style="display:flex;align-items:center;gap:12px;">
               <button type="button" class="gexIconBtn" id="gexCloseBtn" title="Đóng">←</button>
               <div>
-                <div style="font-size:17px;font-weight:800;">📦 GoNow Express — Giao hàng siêu tốc</div>
+                <div style="font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;">${_ico('images/quick/express.png?v=2', 'GoNow Express', 24)}<span>GoNow Express — Giao hàng siêu tốc</span></div>
                 <div style="font-size:12.5px;opacity:.9;">Chạm bản đồ để ghim điểm • Định vị GPS • Chụp ảnh đối chiếu</div>
               </div>
             </div>
@@ -371,7 +372,7 @@
             <div style="display:flex;flex-direction:column;gap:16px;">
               <div class="gexCard">
                 <h3 class="gexSecTitle">
-                  <span>🗺️ Bản đồ lộ trình tương tác</span>
+                  <span style="display:inline-flex;align-items:center;gap:7px;">${_ico('images/quick/6.png?v=2', 'Bản đồ', 22)}<span>Bản đồ lộ trình tương tác</span></span>
                   <span style="font-size:12px;color:#0052cc;font-weight:700;">Bấm lên bản đồ để ghim</span>
                 </h3>
 
@@ -381,11 +382,11 @@
 
                   <div class="gexMapControlsTop">
                     <div class="gexPinSwitch">
-                      <button type="button" class="gexPinModeBtn ${state.pinMode === 'pickup' ? 'activePick' : ''}" id="gexModePick">📦 Chạm ghim Lấy hàng</button>
-                      <button type="button" class="gexPinModeBtn ${state.pinMode === 'dropoff' ? 'activeDrop' : ''}" id="gexModeDrop">🏁 Chạm ghim Giao hàng</button>
+                      <button type="button" class="gexPinModeBtn ${state.pinMode === 'pickup' ? 'activePick' : ''}" id="gexModePick">Chạm ghim Lấy hàng</button>
+                      <button type="button" class="gexPinModeBtn ${state.pinMode === 'dropoff' ? 'activeDrop' : ''}" id="gexModeDrop">Chạm ghim Giao hàng</button>
                     </div>
                     <button type="button" class="gexGpsBtn" id="gexLocateMeBtn" title="Lấy tọa độ GPS hiện tại của tôi">
-                      📍 Vị trí của tôi
+                      ${_ico('images/icons/gps.png', 'GPS', 16)} Vị trí của tôi
                     </button>
                   </div>
 
@@ -406,7 +407,7 @@
                     <div class="gexAddrSlot" id="gexPickSlot">
                       <div style="display:flex;justify-content:space-between;align-items:center;">
                         <span style="font-size:11.5px;font-weight:700;color:#0052cc;">ĐIỂM NHẬN HÀNG (NGƯỜI GỬI)</span>
-                        <span id="gexQuickGpsPick" style="font-size:11.5px;font-weight:800;color:#0052cc;text-decoration:underline;">📍 Dùng vị trí hiện tại</span>
+                        <span id="gexQuickGpsPick" style="font-size:11.5px;font-weight:800;color:#0052cc;text-decoration:underline;display:inline-flex;align-items:center;gap:4px;">${_ico('images/icons/gps.png', 'GPS', 14)} Dùng vị trí hiện tại</span>
                       </div>
                       <div style="font-weight:800;font-size:14px;color:#0f172a;margin:2px 0;">${_esc(state.pickup.addr)}</div>
                       <div style="font-size:12.5px;color:#475569;">${_esc(state.pickup.name)} • ${_esc(state.pickup.phone)}</div>
@@ -436,7 +437,7 @@
               <!-- CHI TIẾT ĐƠN HÀNG & BẮT BUỘC CHỤP ẢNH -->
               <div class="gexCard">
                 <h3 class="gexSecTitle">
-                  <span>📦 Chi tiết đơn hàng giao</span>
+                  <span style="display:inline-flex;align-items:center;gap:7px;">${_ico('images/quick/express.png?v=2', 'Đơn hàng', 22)}<span>Chi tiết đơn hàng giao</span></span>
                   <span style="font-size:12px;color:${hasPhoto ? '#0052cc' : '#dc2626'};font-weight:700;">
                     ${hasPhoto ? '✓ Đã có ảnh kiện hàng' : '* Bắt buộc chọn ảnh'}
                   </span>
@@ -446,8 +447,8 @@
                 <div class="gexPhotoDrop ${hasPhoto ? 'hasImg' : ''}" id="gexPhotoDrop">
                   ${hasPhoto
                     ? `<img src="${state.pkg.photo}" class="gexPhotoPreview" alt="Ảnh đơn hàng cần giao">
-                       <div style="font-size:13px;font-weight:800;color:#0052cc;">📷 Đã đính kèm ảnh đơn hàng (Bấm để đổi ảnh khác)</div>`
-                    : `<div style="font-size:30px;margin-bottom:4px;">📸</div>
+                       <div style="font-size:13px;font-weight:800;color:#0052cc;display:inline-flex;align-items:center;gap:6px;">${_ico('images/icons/camera.png', 'Ảnh', 18)} Đã đính kèm ảnh đơn hàng (Bấm để đổi ảnh khác)</div>`
+                    : `<div style="margin-bottom:6px;">${_ico('images/icons/camera.png', 'Chụp ảnh kiện hàng', 48)}</div>
                        <div style="font-size:14px;font-weight:800;color:#0f172a;">Chụp ảnh hoặc tải ảnh đơn hàng cần giao *</div>
                        <div style="font-size:12.5px;color:#64748b;margin-top:3px;">Bắt buộc có ảnh để tài xế đối chiếu khi nhận & giao hàng</div>`}
                 </div>
@@ -477,11 +478,11 @@
             <!-- CỘT PHẢI: CHỌN GÓI GIAO + DỊCH VỤ BỔ SUNG + TỔNG TIỀN -->
             <div style="display:flex;flex-direction:column;gap:16px;">
               <div class="gexCard">
-                <h3 class="gexSecTitle">🚚 Chọn gói giao hàng</h3>
+                <h3 class="gexSecTitle"><span style="display:inline-flex;align-items:center;gap:7px;">${_ico('images/icons/truck.png', 'Gói giao hàng', 22)}<span>Chọn gói giao hàng</span></span></h3>
                 <div class="gexSvcGrid">
                   ${SERVICES.map(s => `
                     <div class="gexSvcItem ${state.serviceId === s.id ? 'active' : ''}" data-svc="${s.id}">
-                      <div class="gexSvcIco">${s.icon}</div>
+                      <div class="gexSvcIco">${_ico(s.icon, s.name, 30)}</div>
                       <div style="flex:1;">
                         <div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:#0f172a;">
                           <span>${_esc(s.name)}</span>
@@ -537,7 +538,7 @@
                 </div>
 
                 <button type="button" class="gexPrimaryBtn" id="gexSubmitOrder">
-                  📦 Đặt giao hàng ngay • ${_money(final)}
+                  Đặt giao hàng ngay • ${_money(final)}
                 </button>
               </div>
             </div>
@@ -672,7 +673,7 @@
           <div style="margin-bottom:14px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
               <label style="font-size:13px;font-weight:700;">Địa chỉ chi tiết *</label>
-              <button type="button" id="mGpsFill" style="border:none;background:#ebf3ff;color:#0052cc;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;cursor:pointer;">📍 Lấy vị trí GPS của tôi</button>
+              <button type="button" id="mGpsFill" style="border:none;background:#ebf3ff;color:#0052cc;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;">${_ico('images/icons/gps.png', 'GPS', 14)} Lấy vị trí GPS của tôi</button>
             </div>
             <input class="gexInput" id="mAddr" value="${_esc(cur.addr)}" placeholder="Nhập số nhà, tên đường, phường, quận...">
             <div class="gexChipRow">

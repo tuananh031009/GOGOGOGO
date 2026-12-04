@@ -23,27 +23,42 @@
   gap: 12px;
 }
 .grbIconBtn {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: none;
   background: rgba(255, 255, 255, 0.2);
   color: #ffffff;
   font-size: 18px;
+  font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
+  display: grid;
+  place-items: center;
 }
 .grbGpsPill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(6px);
-  padding: 7px 14px;
+  background: rgba(7, 42, 94, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  padding: 6px 8px 6px 12px;
   border-radius: 999px;
   font-size: 13px;
   cursor: pointer;
-  max-width: calc(100% - 52px);
+  max-width: calc(100% - 54px);
+  min-height: 38px;
+}
+.grbGpsPillIco {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+.grbGpsPillIco.is-spin {
+  animation: grbSpinSlow 1.1s linear infinite;
 }
 .grbPulseDot {
   width: 9px;
@@ -58,15 +73,17 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: 600;
+  color: #ffffff;
 }
 .grbGpsAction {
   background: #ffffff;
   color: #0052cc;
   font-size: 11.5px;
   font-weight: 800;
-  padding: 2px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .grbHeroText {
@@ -76,6 +93,7 @@
   font-size: 24px;
   font-weight: 800;
   margin: 0;
+  letter-spacing: -0.02em;
 }
 .grbHeroSub {
   font-size: 13.5px;
@@ -99,6 +117,7 @@
   padding: 11px 14px;
   border-radius: 12px;
   cursor: pointer;
+  min-height: 46px;
 }
 .grbPinRed {
   width: 11px;
@@ -126,6 +145,7 @@
 }
 .grbSearchPlaceholder {
   flex: 1;
+  min-width: 0;
   font-size: 14.5px;
   font-weight: 700;
   color: #374151;
@@ -137,11 +157,13 @@
   background: #ffffff;
   border: 1px solid #d1d5db;
   border-radius: 999px;
-  padding: 5px 11px;
+  padding: 6px 12px;
   font-size: 12px;
   font-weight: 700;
   color: #111827;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .grbSavedChips {
   display: flex;
@@ -149,6 +171,10 @@
   overflow-x: auto;
   margin-top: 10px;
   padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.grbSavedChips::-webkit-scrollbar {
+  display: none;
 }
 .grbChipItem {
   display: inline-flex;
@@ -157,12 +183,14 @@
   background: #f9fafb;
   border: 1px solid #e5e7eb;
   border-radius: 999px;
-  padding: 6px 12px;
+  padding: 7px 12px;
   font-size: 12.5px;
   font-weight: 600;
   color: #374151;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
+  min-height: 36px;
 }
 .grbChipItem:hover {
   border-color: #0052cc;
@@ -172,6 +200,13 @@
   background: #ebf3ff;
   border-color: #bfdbfe;
   color: #00419e;
+}
+.grbChipIcon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
 }
 
 .grbBody {
@@ -209,6 +244,12 @@
   font-size: 22px;
   flex-shrink: 0;
 }
+.grbSvcIconBox img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
 .grbSvcCardTitle {
   font-size: 14.5px;
   font-weight: 800;
@@ -224,7 +265,7 @@
   font-weight: 800;
   color: #374151;
 }
-.grbPlaceList, .grbSugList {
+.grbPlaceList {
   background: #ffffff;
   border-radius: 16px;
   border: 1px solid #e5e7eb;
@@ -235,24 +276,32 @@
   align-items: center;
   gap: 12px;
   padding: 13px 16px;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f1f5f9;
   cursor: pointer;
+  min-height: 58px;
 }
 .grbPlaceRow:last-child {
   border-bottom: none;
 }
 .grbPlaceRow:hover {
-  background: #f9fafb;
+  background: #f8fafc;
 }
 .grbPlaceIcon {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: #f3f4f6;
+  background: #ebf3ff;
+  border: 1px solid #dbeafe;
   display: grid;
   place-items: center;
   font-size: 15px;
   flex-shrink: 0;
+}
+.grbPlaceIcon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
 }
 .grbPlaceInfo {
   flex: 1;
@@ -261,171 +310,267 @@
 .grbPlaceName {
   font-size: 14px;
   font-weight: 700;
-  color: #111827;
+  color: #0f172a;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .grbPlaceAddr {
   font-size: 12.5px;
-  color: #6b7280;
+  color: #64748b;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   margin-top: 2px;
 }
+.grbPlaceDist {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 .grbArrow {
-  color: #9ca3af;
+  color: #94a3b8;
   font-size: 18px;
   font-weight: 700;
 }
 
-/* Bước 2: Tìm kiếm lộ trình & GPS banner */
+/* Bước 2: Tìm kiếm lộ trình & GPS chuẩn Grab */
+.grbSearchShell {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 110px);
+  background: #f8fafc;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
 .grbSrchHeader {
   background: #ffffff;
-  padding: 14px 16px 0;
-  border-bottom: 1px solid #e5e7eb;
+  padding: 14px 18px 0;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 15;
 }
 .grbSrchTopRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 .grbBackBtn {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  border: none;
-  background: #f3f4f6;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
   font-size: 18px;
+  font-weight: 700;
   cursor: pointer;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
 }
 .grbSrchHeading {
+  flex: 1;
+  min-width: 0;
   font-size: 16px;
   font-weight: 800;
-  color: #111827;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .grbModeSeg {
   display: inline-flex;
-  background: #f3f4f6;
+  background: #f1f5f9;
   padding: 3px;
   border-radius: 999px;
+  flex-shrink: 0;
 }
 .grbSegBtn {
   border: none;
   background: transparent;
-  padding: 5px 12px;
+  padding: 6px 12px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  color: #4b5563;
+  color: #475569;
   cursor: pointer;
+  white-space: nowrap;
+  min-height: 32px;
 }
 .grbSegBtn.active {
   background: #0052cc;
   color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 82, 204, 0.25);
+}
+.grbSchedCard {
+  background: #f0f6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 .grbSchedBar {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #ebf3ff;
-  padding: 8px 12px;
-  border-radius: 10px;
-  margin-bottom: 10px;
   font-size: 13px;
+  font-weight: 700;
   color: #00419e;
+  flex-wrap: wrap;
 }
 .grbSchedIn {
   flex: 1;
+  min-width: 150px;
+  border: 1px solid #93c5fd;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  outline: none;
+}
+.grbSchedIn:focus {
+  border-color: #0052cc;
+  box-shadow: 0 0 0 2px rgba(0, 82, 204, 0.14);
+}
+.grbSchedPresets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.grbSchedPresetBtn {
   border: 1px solid #bfdbfe;
+  background: #ffffff;
+  color: #0052cc;
   border-radius: 8px;
-  padding: 4px 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.grbSchedPresetBtn:hover {
+  background: #dcebff;
 }
 
 .grbRouteBox {
   display: flex;
   align-items: center;
-  gap: 10px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  gap: 12px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
   border-radius: 16px;
-  padding: 8px 12px;
+  padding: 10px 12px;
 }
 .grbRouteLine {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  flex-shrink: 0;
 }
 .grbLineDash {
   width: 2px;
-  height: 24px;
-  background: #cbd5e1;
+  height: 28px;
+  background: repeating-linear-gradient(to bottom, #94a3b8 0 4px, transparent 4px 8px);
 }
 .grbRouteInputs {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 .grbInputWrap {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 8px;
-  border-radius: 10px;
+  padding: 6px 10px;
+  border-radius: 11px;
+  min-height: 44px;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
 }
 .grbInputWrap.isFocus {
   background: #ffffff;
-  box-shadow: 0 0 0 1.5px #0052cc;
+  box-shadow: 0 0 0 1.5px #0052cc, 0 4px 12px rgba(0, 82, 204, 0.08);
 }
 .grbInput {
   flex: 1;
+  min-width: 0;
   border: none;
   background: transparent;
   outline: none;
   font-size: 14px;
-  color: #111827;
-  min-width: 0;
+  font-weight: 600;
+  color: #0f172a;
 }
-.grbGpsMiniBtn {
-  background: #ebf3ff;
-  color: #0052cc;
-  border: 1px solid #bfdbfe;
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 11.5px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
+.grbInput::placeholder {
+  color: #64748b;
+  font-weight: 500;
 }
-.grbGpsMiniBtn:hover {
-  background: #dcebff;
-}
-.grbClrBtn {
-  width: 20px;
-  height: 20px;
+.grbGpsIconBtn {
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: none;
-  background: #e5e7eb;
-  color: #4b5563;
-  font-size: 11px;
+  border: 1px solid #bfdbfe;
+  background: #ebf3ff;
+  display: grid;
   place-items: center;
   cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.grbGpsIconBtn:hover {
+  background: #dcebff;
+  transform: scale(1.05);
+}
+.grbGpsIconBtn img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}
+.grbClrBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 .grbInputSep {
   height: 1px;
-  background: #e5e7eb;
-  margin: 4px 0;
+  background: #e2e8f0;
+  margin: 5px 4px;
 }
 .grbSwapBtn {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
   background: #ffffff;
+  color: #334155;
   cursor: pointer;
   font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
 }
 
 .grbCurrentLocBanner {
@@ -433,88 +578,156 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  background: linear-gradient(135deg, #ebf3ff 0%, #f4f8ff 100%);
-  border: 1px solid #93c5fd;
+  background: linear-gradient(135deg, #ebf3ff 0%, #f5f9ff 100%);
+  border: 1px solid #bfdbfe;
   border-radius: 14px;
   padding: 11px 14px;
   cursor: pointer;
+  min-height: 62px;
 }
 .grbCurrentLocBanner:hover {
-  background: #dcebff;
+  background: #e0ecff;
+  border-color: #93c5fd;
 }
 .grbLocRadar {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: #0052cc;
-  color: #ffffff;
+  background: #ffffff;
+  border: 1.5px solid #bfdbfe;
+  color: #0052cc;
   display: grid;
   place-items: center;
-  font-size: 18px;
   flex-shrink: 0;
+}
+.grbLocRadar img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+}
+.grbLocRadar.is-loading img {
+  animation: grbSpinSlow 1.1s linear infinite;
 }
 .grbLocText {
   flex: 1;
+  min-width: 0;
 }
 .grbLocTitle {
   font-size: 13.5px;
   font-weight: 800;
   color: #072a5e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .grbLocSub {
   font-size: 12px;
   color: #00419e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
 }
 .grbLocAction {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
   color: #0052cc;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .grbTabs {
   display: flex;
-  gap: 18px;
+  gap: 20px;
   margin-top: 10px;
 }
 .grbTab {
   border: none;
   background: transparent;
-  padding: 9px 2px;
+  padding: 11px 4px;
   font-size: 13.5px;
   font-weight: 700;
-  color: #6b7280;
+  color: #64748b;
   border-bottom: 2.5px solid transparent;
   cursor: pointer;
+  min-height: 42px;
 }
 .grbTab.active {
   color: #0052cc;
   border-bottom-color: #0052cc;
 }
+
+.grbSugScroll {
+  flex: 1;
+  padding: 14px 16px 86px;
+  overflow-y: auto;
+}
+.grbSugList {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+}
 .grbEmpty {
-  padding: 28px 16px;
+  padding: 30px 18px;
   text-align: center;
-  color: #6b7280;
+  color: #64748b;
   font-size: 13.5px;
 }
 .grbFloatBar {
   position: sticky;
-  bottom: 14px;
+  bottom: 0;
+  z-index: 12;
   display: flex;
   justify-content: center;
-  padding: 10px;
+  padding: 12px 16px 16px;
+  background: linear-gradient(to top, #f8fafc 70%, rgba(248, 250, 252, 0));
   pointer-events: none;
 }
 .grbMapBtn {
   pointer-events: auto;
-  background: #111827;
+  background: #0f172a;
   color: #ffffff;
   border: none;
   border-radius: 999px;
-  padding: 11px 20px;
+  padding: 12px 22px;
+  min-height: 46px;
   font-size: 13.5px;
   font-weight: 700;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.24);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.grbMapBtn img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+}
+
+@keyframes grbSpinSlow {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 640px) {
+  .grbSearchShell {
+    min-height: calc(100dvh - 82px);
+    border-radius: 0;
+    border: none;
+  }
+  .grbSrchHeader {
+    padding: 12px 14px 0;
+  }
+  .grbSugScroll {
+    padding: 12px 12px 84px;
+  }
+  .grbRouteBox {
+    padding: 8px 10px;
+    gap: 8px;
+  }
 }
 
 /* Bước 3 & 4: Bản đồ & Báo giá */
@@ -523,37 +736,77 @@
   top: 14px;
   left: 14px;
   right: 14px;
-  z-index: 500;
+  z-index: 600;
   display: flex;
   align-items: center;
   gap: 10px;
+  pointer-events: none;
+}
+.grbMapTopBar > * {
+  pointer-events: auto;
 }
 .grbCircleBtn {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  border: none;
+  border: 1px solid rgba(226, 232, 240, 0.9);
   background: #ffffff;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  color: #0f172a;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
   font-size: 18px;
+  font-weight: 700;
   cursor: pointer;
   flex-shrink: 0;
+  display: grid;
+  place-items: center;
 }
-.grbMapPill, .grbRouteSummaryPill {
-  background: #ffffff;
-  padding: 9px 16px;
+.grbCircleBtn img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+.grbMapPill {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  padding: 10px 14px;
   border-radius: 999px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
   font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  min-height: 42px;
+}
+.grbRouteSummaryPill {
+  flex: 1;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  padding: 9px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+  font-size: 13px;
   font-weight: 700;
-  color: #111827;
+  color: #0f172a;
   display: flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
+  min-height: 42px;
+  overflow: hidden;
 }
 .grbEllipsis {
-  max-width: 130px;
+  flex: 1;
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -563,10 +816,84 @@
   min-height: 260px;
   width: 100%;
   background: #e5e7eb;
+  position: relative;
 }
 .grbMapQuote {
   min-height: 220px;
 }
+.grbMapGpsFab {
+  position: absolute;
+  right: 14px;
+  top: calc(66px + env(safe-area-inset-top, 0px));
+  z-index: 620;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.grbMapGpsFab:hover {
+  transform: scale(1.06);
+  border-color: #0052cc;
+}
+.grbMapGpsFab img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+.grbMapGpsFab.is-loading img {
+  animation: grbSpinSlow 1.1s linear infinite;
+}
+.grbMapHintPill {
+  position: absolute;
+  left: 14px;
+  top: calc(71px + env(safe-area-inset-top, 0px));
+  z-index: 615;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  pointer-events: none;
+  max-width: calc(100% - 88px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.grbCustomPin {
+  width: 34px;
+  height: 34px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 3px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.35);
+  display: grid;
+  place-items: center;
+}
+.grbCustomPin.is-pickup {
+  background: #0052cc;
+}
+.grbCustomPin.is-dropoff {
+  background: #dc2626;
+}
+.grbCustomPin::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
 .grbBottomSheet {
   background: #ffffff;
   border-radius: 24px 24px 0 0;
@@ -587,16 +914,31 @@
 .grbSheetTitle {
   font-size: 16px;
   font-weight: 800;
-  color: #111827;
+  color: #0f172a;
 }
 .grbPinSummary {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  padding: 12px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 13px 14px;
   border-radius: 14px;
+}
+.grbPinEditBtn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0052cc;
+  border-radius: 10px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.grbPinEditBtn:hover {
+  background: #ebf3ff;
+  border-color: #93c5fd;
 }
 .grbQuoteTopInfo {
   display: flex;
@@ -632,7 +974,21 @@
   background: #ebf3ff;
 }
 .grbVehIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #ebf3ff;
+  border: 1px solid #dbeafe;
+  display: grid;
+  place-items: center;
   font-size: 26px;
+  flex-shrink: 0;
+}
+.grbVehIcon img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  display: block;
 }
 .grbVehBody {
   flex: 1;
@@ -683,4 +1039,92 @@
 .grbPrimaryBtn:hover {
   background: #0041a8;
 }
+.grbPrimaryBtn:disabled,
+.grbPrimaryBtn.is-disabled {
+  background: #94a3b8;
+  color: #f8fafc;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.grbPrimaryBtn:disabled:hover,
+.grbPrimaryBtn.is-disabled:hover {
+  background: #94a3b8;
+}
+
+/* Grab-style Ride Anti-Spam Banners */
+.gnGuardBanner {
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  border: 1px solid #bfdbfe;
+  background: #ebf3ff;
+  color: #1e3a8a;
+}
+.gnGuardBanner.is-warn {
+  background: #fffbeb;
+  border-color: #fde68a;
+  color: #92400e;
+}
+.gnGuardBanner.is-danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+.gnGuardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.gnGuardTitle {
+  font-weight: 800;
+  font-size: 13.5px;
+}
+.gnGuardBadge {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #00419e;
+}
+.gnGuardCountdown {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  color: inherit;
+}
+.gnGuardBody {
+  font-weight: 600;
+}
+.gnGuardHint {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.88;
+}
+.gnGuardBtn {
+  align-self: flex-start;
+  background: #0052cc;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 13px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.gnGuardBtn:hover {
+  background: #0041a8;
+}
+
 

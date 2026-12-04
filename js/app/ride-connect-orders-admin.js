@@ -94,12 +94,34 @@
     const pk = rf.pickup || { name: 'Vị trí hiện tại của bạn', address: 'TP. Hồ Chí Minh', lat: 10.7769, lng: 106.7009 };
     const df = rf.dropoff || { name: 'Điểm đến đã chọn', address: 'TP. Hồ Chí Minh', lat: 10.7820, lng: 106.7050 };
 
-    // Chặn đặt khi điểm đón/đến trùng nhau hoặc quãng đường dưới mức tối thiểu
-    const rideErr = typeof window.rfRideCheck === 'function' ? window.rfRideCheck(pk, df) : '';
-    if (rideErr) {
-      if (typeof toast === 'function') toast(rideErr);
-      if (window.rideFlow) { window.rideFlow.step = 'quote'; if (typeof window.renderRideFlow === 'function') window.renderRideFlow(); }
-      return;
+    const rg = window.gnRideGuard;
+    if (rg) {
+      if (!rg.acquireSubmitLock()) {
+        if (typeof toast === 'function') toast('Đang xử lý yêu cầu đặt xe, vui lòng không bấm liên tục.');
+        return;
+      }
+      const res = rg.checkBooking({
+        pickup: pk,
+        dropoff: df,
+        when: rf.when || 'now',
+        schedTime: rf.schedTime || '',
+        skipSubmitLock: true
+      });
+      if (!res.ok) {
+        rg.releaseSubmitLock();
+        if (typeof toast === 'function') toast(res.message);
+        if (window.rideFlow && window.rideFlow.step !== 'quote') window.rideFlow.step = 'quote';
+        if (typeof window.renderRideFlow === 'function') window.renderRideFlow();
+        return;
+      }
+    } else {
+      // Chặn đặt khi điểm đón/đến trùng nhau hoặc quãng đường dưới mức tối thiểu
+      const rideErr = typeof window.rfRideCheck === 'function' ? window.rfRideCheck(pk, df) : '';
+      if (rideErr) {
+        if (typeof toast === 'function') toast(rideErr);
+        if (window.rideFlow) { window.rideFlow.step = 'quote'; if (typeof window.renderRideFlow === 'function') window.renderRideFlow(); }
+        return;
+      }
     }
 
     const now = Date.now();
@@ -127,6 +149,7 @@
       }
     } catch {}
 
+    const deviceId = rg ? rg.getDeviceId() : ((typeof guardDeviceId === 'function' && guardDeviceId()) || '');
     const payLabels = {
       cash: 'Trả tiền mặt cho tài xế',
       wallet: 'Ví điện tử GoPay',
@@ -155,6 +178,9 @@
       upd: now,
       customer: customerLabel,
       uid: uid,
+      deviceId: deviceId,
+      when: rf.when || 'now',
+      ...(rf.when === 'later' && rf.schedTime ? { schedTime: rf.schedTime } : {}),
       pickup: pk,
       dropoff: df,
       service: svcName
@@ -183,6 +209,8 @@
     } else {
       localStorage.setItem('gonow_orders', JSON.stringify(list));
     }
+
+    if (rg) rg.onRideBooked(rideOrder);
 
     // Cập nhật lại giao diện Đơn hàng / Hoạt động của khách ngay lập tức
     if (typeof renderOrders === 'function') { try { renderOrders(); } catch {} }

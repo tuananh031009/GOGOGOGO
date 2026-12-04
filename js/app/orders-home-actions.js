@@ -7,6 +7,17 @@ window.guardCheck = function (kind, payload = {}) {
   if (kind === "food") {
     if (!Array.isArray(payload.items) || !payload.items.length) return "Giỏ hàng đang trống.";
     if ((Number(payload.total) || 0) <= 0) return "Giá trị đơn hàng không hợp lệ.";
+    return "";
+  }
+  if (kind === "ride" && window.gnRideGuard && typeof window.gnRideGuard.checkBooking === "function") {
+    const res = window.gnRideGuard.checkBooking({
+      pickup: payload.pickup || (typeof trip !== "undefined" ? trip.fromLoc : null),
+      dropoff: payload.dropoff || (typeof trip !== "undefined" ? trip.toLoc : null),
+      when: payload.when || ((typeof trip !== "undefined" && trip.sched) ? "later" : "now"),
+      sched: payload.sched || (typeof trip !== "undefined" ? trip.sched : 0),
+      skipSubmitLock: true
+    });
+    return res && !res.ok ? res.message : "";
   }
   return "";
 };
@@ -134,8 +145,15 @@ function renderOrders() {
 
 function updateOrder(id, fn) {
   orders = load("gonow_orders", orders);
-  const o = orders.find(x => x.id === id);
-  if (o) { fn(o); o.upd = Date.now(); save("gonow_orders", orders); renderOrders(); }
+  const o = orders.find(x => String(x.id) === String(id));
+  if (o) {
+    fn(o);
+    o.upd = Date.now();
+    save("gonow_orders", orders);
+    if (typeof window.renderOrders === "function") window.renderOrders();
+    else renderOrders();
+    if (typeof window.renderRideFlow === "function") { try { window.renderRideFlow(); } catch {} }
+  }
 }
 
 // Ảnh danh mục: ưu tiên images/cat/<tên-không-dấu>.jpg (vd mon-nuoc.jpg), nếu chưa có thì dùng số thứ tự cũ 1.jpg, 2.jpg...
@@ -145,7 +163,7 @@ const catPic = (c, i) => `<span class="catImg"><img src="images/cat/${slug(c)}.j
 // ---- TRANG CHỦ: lời chào, ô nhanh, danh mục, ưu đãi ----
 function renderHome() {
 $("#quick").innerHTML = QUICK.map(([label, act, id], i) =>
-  `<button class="qk" data-act="${act}" data-id="${id}"><span class="qIcon"><img src="images/quick/${i + 1}.png" alt="${label}"></span><span>${label}</span></button>`
+  `<button class="qk" data-act="${act}" data-id="${id}"><span class="qIcon"><img src="images/quick/${i + 1}.png?v=2" alt="${label}" referrerpolicy="no-referrer"></span><span>${label}</span></button>`
 ).join(""); // ... giữ nguyên phần còn lại của renderHome()
   const cats = [...new Set(FOODS.map(f => f.cat))];
   $("#cats").innerHTML = cats.map((c, i) => `<button class="cat" data-act="pickCat" data-id="${c}">
@@ -238,8 +256,28 @@ const actions = {
     openModal("ride");
   },
   applyV: applyVoucher, confirm: confirmOrder,
-  cancel: id => askConfirm({ icon: "warn", danger: true, title: "Hủy đơn này?", text: `Đơn ${id} sẽ bị hủy và không thể khôi phục.`, yes: "Hủy đơn", no: "Giữ đơn" })
-    .then(ok => { if (ok) updateOrder(id, o => { o.cancelled = true; const w = guardCancel(o); if (w) setTimeout(() => toast(w), 400); }); }),
+  cancel: id => {
+    const curList = load("gonow_orders", typeof orders !== "undefined" ? orders : []);
+    const target = Array.isArray(curList) ? curList.find(x => String(x.id) === String(id)) : null;
+    const isAssignedRide = target && target.type === "ride" && Number(target.status || 0) >= 1;
+    const warnText = isAssignedRide
+      ? `Tài xế đã nhận chuyến ${id}. Hủy chuyến lúc này có thể trừ điểm uy tín và tạm khóa đặt xe nếu hủy nhiều lần.`
+      : `Đơn ${id} sẽ bị hủy và không thể khôi phục.`;
+    return askConfirm({ icon: "warn", danger: true, title: "Hủy đơn này?", text: warnText, yes: "Hủy đơn", no: "Giữ đơn" })
+      .then(ok => {
+        if (!ok) return;
+        updateOrder(id, o => {
+          o.cancelled = true;
+          o.cancelledAt = Date.now();
+          const w1 = typeof guardCancel === "function" ? guardCancel(o) : "";
+          const w2 = (window.gnRideGuard && typeof window.gnRideGuard.onRideCancelled === "function")
+            ? window.gnRideGuard.onRideCancelled(o)
+            : "";
+          const msg = w2 || w1;
+          if (msg) setTimeout(() => toast(msg), 350);
+        });
+      });
+  },
   resetDemo: () => askConfirm({ icon: "trash", danger: true, title: "Xóa dữ liệu demo?", text: "Giỏ hàng, món yêu thích và lịch sử đơn sẽ bị xóa khỏi trình duyệt này.", yes: "Xóa dữ liệu", no: "Giữ lại" })
     .then(ok => {
       if (!ok) return;

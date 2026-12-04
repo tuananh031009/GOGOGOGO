@@ -4,6 +4,7 @@
   const _$ = (id) => document.getElementById(id);
   const _esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const _fmt = (n) => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+  const _ico = (src, alt = '', cls = '') => `<img src="${src}" alt="${_esc(alt)}"${cls ? ` class="${cls}"` : ''} referrerpolicy="no-referrer">`;
 
   /* --------------------------------------------------------------------------
      3. ĐẶT XE CHUẨN GRAB: GPS VỊ TRÍ HIỆN TẠI + POP-UP THÔNG BÁO ĐẸP
@@ -50,6 +51,12 @@
   function _renderHome(box) {
     const list = rf.saved.concat(rf.recents).slice(0, 5);
     const curPkName = rf.pickup ? rf.pickup.name : 'Chưa xác định vị trí đón';
+    const homeGuard = (window.gnRideGuard && typeof window.gnRideGuard.getBannerCheck === 'function')
+      ? window.gnRideGuard.getBannerCheck('home', rf)
+      : null;
+    const homeBannerHtml = (homeGuard && !homeGuard.ok && window.gnRideGuard.renderBannerHtml)
+      ? window.gnRideGuard.renderBannerHtml(homeGuard)
+      : '';
 
     box.innerHTML = `
       <div class="grbWrap">
@@ -57,9 +64,9 @@
           <div class="grbHeroTop">
             <button class="grbIconBtn" type="button" onclick="goFoodTab()" title="Quay lại">←</button>
             <div class="grbGpsPill" onclick="rfRequestCurrentGPS(true)">
-              <span class="grbPulseDot"></span>
+              ${_ico('images/icons/gps.png', 'GPS', 'grbGpsPillIco' + (rf.gpsLoading ? ' is-spin' : ''))}
               <span class="grbGpsText">${rf.gpsLoading ? 'Đang định vị GPS...' : _esc(curPkName)}</span>
-              <span class="grbGpsAction">Định vị</span>
+              <span class="grbGpsAction">${rf.gpsLoading ? 'Đang dò' : 'Định vị'}</span>
             </div>
           </div>
 
@@ -80,35 +87,36 @@
             <div class="grbSavedChips">
               ${rf.saved.map((s, idx) => `
                 <button type="button" class="grbChipItem" onclick="rfPickQuick(${idx})">
-                  <span>${idx === 0 ? '🏠' : '💼'}</span> ${_esc(s.name)}
+                  ${_ico(idx === 0 ? 'images/icons/home_pin.png' : 'images/icons/work_pin.png', s.name, 'grbChipIcon')} ${_esc(s.name)}
                 </button>
               `).join('')}
               <button type="button" class="grbChipItem grbChipGps" onclick="rfRequestCurrentGPS(true)">
-                <span>🎯</span> Vị trí của tôi
+                ${_ico('images/icons/gps.png', 'GPS', 'grbChipIcon')} Vị trí của tôi
               </button>
             </div>
           </div>
         </div>
 
         <div class="grbBody">
+          ${homeBannerHtml}
           <!-- Thẻ dịch vụ nổi bật -->
           <div class="grbServiceGrid">
             <div class="grbSvcCard" onclick="rfOpenSearch(false)">
-              <div class="grbSvcIconBox" style="background:#ebf3ff;color:#0052cc;">🛵</div>
+              <div class="grbSvcIconBox" style="background:#ebf3ff;color:#0052cc;border:1px solid #dbeafe;">${_ico('images/quick/2.png?v=2', 'GoBike')}</div>
               <div class="grbSvcMeta">
                 <div class="grbSvcCardTitle">GoBike</div>
                 <div class="grbSvcCardSub">Nhanh & Tiết kiệm</div>
               </div>
             </div>
             <div class="grbSvcCard" onclick="rfOpenSearch(false)">
-              <div class="grbSvcIconBox" style="background:#ebf3ff;color:#0052cc;">🚗</div>
+              <div class="grbSvcIconBox" style="background:#ebf3ff;color:#0052cc;border:1px solid #dbeafe;">${_ico('images/quick/3.png?v=2', 'GoCar 4-7 chỗ')}</div>
               <div class="grbSvcMeta">
                 <div class="grbSvcCardTitle">GoCar 4-7 chỗ</div>
                 <div class="grbSvcCardSub">Thoải mái, mát lạnh</div>
               </div>
             </div>
             <div class="grbSvcCard" onclick="rfOpenSearch(true)">
-              <div class="grbSvcIconBox" style="background:#fef3c7;color:#d97706;">📅</div>
+              <div class="grbSvcIconBox" style="background:#ebf3ff;color:#0052cc;border:1px solid #dbeafe;">${_ico('images/icons/schedule.png', 'Đặt lịch trước')}</div>
               <div class="grbSvcMeta">
                 <div class="grbSvcCardTitle">Đặt lịch trước</div>
                 <div class="grbSvcCardSub">Chủ động giờ đón</div>
@@ -120,7 +128,7 @@
           <div class="grbPlaceList">
             ${list.map((p, i) => `
               <div class="grbPlaceRow" onclick="rfPickQuick(${i})">
-                <div class="grbPlaceIcon">📍</div>
+                <div class="grbPlaceIcon">${_ico('images/quick/6.png?v=2', 'Địa điểm')}</div>
                 <div class="grbPlaceInfo">
                   <div class="grbPlaceName">${_esc(p.name)}</div>
                   <div class="grbPlaceAddr">${_esc(p.address)}</div>
@@ -132,74 +140,92 @@
         </div>
       </div>
     `;
+    if (window.gnRideGuard && typeof window.gnRideGuard.bindLiveTimers === 'function') {
+      window.gnRideGuard.bindLiveTimers();
+    }
   }
 
   /* BƯỚC 2: NHẬP ĐIỂM ĐÓN / ĐIỂM ĐẾN + NÚT XÁC ĐỊNH VỊ TRÍ HIỆN TẠI */
   function _renderSearch(box) {
     const pkVal = rf.pickup ? (rf.pickup.name || '') : '';
     const dfVal = rf.dropoff ? (rf.dropoff.name || '') : '';
+    const gpsSubText = rf.gpsLoading
+      ? 'Đang lấy tọa độ và địa chỉ chính xác từ thiết bị...'
+      : (rf.pickup && rf.pickup.isGps && rf.pickup.address
+          ? `Đã định vị: ${rf.pickup.address}`
+          : 'Tự động định vị GPS làm điểm đón chính xác');
 
     box.innerHTML = `
-      <div class="grbSrchHeader">
-        <div class="grbSrchTopRow">
-          <button class="grbBackBtn" type="button" onclick="rfStepBack()">←</button>
-          <span class="grbSrchHeading">Chọn lộ trình chuyến đi</span>
-          <div class="grbModeSeg">
-            <button type="button" class="grbSegBtn ${rf.when === 'now' ? 'active' : ''}" onclick="rfSetWhen('now')">Bây giờ</button>
-            <button type="button" class="grbSegBtn ${rf.when === 'later' ? 'active' : ''}" onclick="rfSetWhen('later')">Đặt trước</button>
-          </div>
-        </div>
-
-        ${rf.when === 'later' ? `
-          <div class="grbSchedBar">
-            <span>🕒 Thời gian đón dự kiến:</span>
-            <input type="text" class="grbSchedIn" value="${_esc(rf.schedTime || '15:30 Hôm nay')}" onchange="rideFlow.schedTime=this.value">
-          </div>
-        ` : ''}
-
-        <div class="grbRouteBox">
-          <div class="grbRouteLine">
-            <span class="grbDotBlue"></span>
-            <span class="grbLineDash"></span>
-            <span class="grbDotRed"></span>
-          </div>
-          <div class="grbRouteInputs">
-            <div id="gfRowPickup" class="grbInputWrap ${rf.focus === 'pickup' ? 'isFocus' : ''}">
-              <input id="gfInputPickup" class="grbInput" type="text" autocomplete="off" value="${_esc(pkVal)}" placeholder="Nhập điểm đón của bạn..." onfocus="rfFocusInput('pickup')" oninput="rfOnType('pickup', this.value)">
-              <button type="button" class="grbGpsMiniBtn" title="Lấy vị trí hiện tại của bạn" onclick="rfRequestCurrentGPS(false)">
-                🎯 Vị trí hiện tại
-              </button>
-              <button id="gfClrPickup" type="button" class="grbClrBtn" style="display:${pkVal ? 'inline-grid' : 'none'}" onclick="rfClearPt('pickup')">✕</button>
-            </div>
-            <div class="grbInputSep"></div>
-            <div id="gfRowDropoff" class="grbInputWrap ${rf.focus === 'dropoff' ? 'isFocus' : ''}">
-              <input id="gfInputDropoff" class="grbInput" type="text" autocomplete="off" value="${_esc(dfVal)}" placeholder="Bạn muốn đến đâu?" onfocus="rfFocusInput('dropoff')" oninput="rfOnType('dropoff', this.value)">
-              <button id="gfClrDropoff" type="button" class="grbClrBtn" style="display:${dfVal ? 'inline-grid' : 'none'}" onclick="rfClearPt('dropoff')">✕</button>
+      <div class="grbSearchShell">
+        <div class="grbSrchHeader">
+          <div class="grbSrchTopRow">
+            <button class="grbBackBtn" type="button" onclick="rfStepBack()" title="Quay lại">←</button>
+            <span class="grbSrchHeading">Chọn lộ trình</span>
+            <div class="grbModeSeg">
+              <button type="button" class="grbSegBtn ${rf.when === 'now' ? 'active' : ''}" onclick="rfSetWhen('now')">Bây giờ</button>
+              <button type="button" class="grbSegBtn ${rf.when === 'later' ? 'active' : ''}" onclick="rfSetWhen('later')">Đặt trước</button>
             </div>
           </div>
-          <button type="button" class="grbSwapBtn" title="Đổi điểm đón & điểm đến" onclick="rfSwapPts()">⇅</button>
-        </div>
 
-        <!-- Nút xác định vị trí hiện tại nổi bật -->
-        <div class="grbCurrentLocBanner" onclick="rfRequestCurrentGPS(false)">
-          <div class="grbLocRadar">🎯</div>
-          <div class="grbLocText">
-            <div class="grbLocTitle">${rf.gpsLoading ? 'Đang dò tín hiệu GPS trên thiết bị...' : 'Sử dụng vị trí hiện tại của bạn'}</div>
-            <div class="grbLocSub">Tự động định vị GPS làm điểm đón chính xác</div>
+          ${rf.when === 'later' ? `
+            <div class="grbSchedCard">
+              <div class="grbSchedBar">
+                <span>🕒 Giờ đón dự kiến:</span>
+                <input id="gfSchedInput" type="text" class="grbSchedIn" value="${_esc(rf.schedTime || '15:30 Hôm nay')}" onchange="rideFlow.schedTime=this.value">
+              </div>
+              <div class="grbSchedPresets">
+                <button type="button" class="grbSchedPresetBtn" onclick="rfSetSchedPreset('30m')">+30 phút</button>
+                <button type="button" class="grbSchedPresetBtn" onclick="rfSetSchedPreset('60m')">+1 giờ</button>
+                <button type="button" class="grbSchedPresetBtn" onclick="rfSetSchedPreset('tmr8')">08:00 Ngày mai</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="grbRouteBox">
+            <div class="grbRouteLine">
+              <span class="grbDotBlue"></span>
+              <span class="grbLineDash"></span>
+              <span class="grbDotRed"></span>
+            </div>
+            <div class="grbRouteInputs">
+              <div id="gfRowPickup" class="grbInputWrap ${rf.focus === 'pickup' ? 'isFocus' : ''}">
+                <input id="gfInputPickup" class="grbInput" type="text" autocomplete="off" value="${_esc(pkVal)}" placeholder="Nhập điểm đón của bạn..." onfocus="rfFocusInput('pickup')" oninput="rfOnType('pickup', this.value)">
+                <button type="button" class="grbGpsIconBtn" title="Dùng vị trí hiện tại (GPS)" onclick="rfRequestCurrentGPS(false)">
+                  ${_ico('images/icons/gps.png', 'GPS')}
+                </button>
+                <button id="gfClrPickup" type="button" class="grbClrBtn" style="display:${pkVal ? 'inline-grid' : 'none'}" onclick="rfClearPt('pickup')" title="Xóa điểm đón">✕</button>
+              </div>
+              <div class="grbInputSep"></div>
+              <div id="gfRowDropoff" class="grbInputWrap ${rf.focus === 'dropoff' ? 'isFocus' : ''}">
+                <input id="gfInputDropoff" class="grbInput" type="text" autocomplete="off" value="${_esc(dfVal)}" placeholder="Bạn muốn đến đâu?" onfocus="rfFocusInput('dropoff')" oninput="rfOnType('dropoff', this.value)">
+                <button id="gfClrDropoff" type="button" class="grbClrBtn" style="display:${dfVal ? 'inline-grid' : 'none'}" onclick="rfClearPt('dropoff')" title="Xóa điểm đến">✕</button>
+              </div>
+            </div>
+            <button type="button" class="grbSwapBtn" title="Đổi điểm đón & điểm đến" onclick="rfSwapPts()">⇅</button>
           </div>
-          <span class="grbLocAction">Xác định ›</span>
+
+          <div class="grbCurrentLocBanner" onclick="rfRequestCurrentGPS(false)">
+            <div class="grbLocRadar ${rf.gpsLoading ? 'is-loading' : ''}">${_ico('images/icons/gps.png', 'Định vị GPS')}</div>
+            <div class="grbLocText">
+              <div class="grbLocTitle">${rf.gpsLoading ? 'Đang dò tín hiệu GPS...' : 'Sử dụng vị trí hiện tại'}</div>
+              <div class="grbLocSub">${_esc(gpsSubText)}</div>
+            </div>
+            <span class="grbLocAction">${rf.gpsLoading ? 'Đang dò...' : 'Định vị ›'}</span>
+          </div>
+
+          <div class="grbTabs">
+            <button type="button" class="grbTab ${rf.subTab === 'recent' ? 'active' : ''}" onclick="rideFlow.subTab='recent'; renderRideFlow()">Gần đây</button>
+            <button type="button" class="grbTab ${rf.subTab === 'saved' ? 'active' : ''}" onclick="rideFlow.subTab='saved'; renderRideFlow()">Đã lưu</button>
+          </div>
         </div>
 
-        <div class="grbTabs">
-          <button type="button" class="grbTab ${rf.subTab === 'recent' ? 'active' : ''}" onclick="rideFlow.subTab='recent'; renderRideFlow()">Gần đây</button>
-          <button type="button" class="grbTab ${rf.subTab === 'saved' ? 'active' : ''}" onclick="rideFlow.subTab='saved'; renderRideFlow()">Đã lưu</button>
+        <div class="grbSugScroll">
+          <div id="gfSugListContainer" class="grbSugList"></div>
         </div>
-      </div>
 
-      <div id="gfSugListContainer" class="grbSugList"></div>
-
-      <div class="grbFloatBar">
-        <button type="button" class="grbMapBtn" onclick="rfOpenPin()">🗺️ Chọn điểm trên bản đồ</button>
+        <div class="grbFloatBar">
+          <button type="button" class="grbMapBtn" onclick="rfOpenPin()">${_ico('images/quick/6.png?v=2', 'Bản đồ')} Chọn điểm trên bản đồ</button>
+        </div>
       </div>
     `;
 
@@ -210,7 +236,7 @@
       if (targetInp) {
         targetInp.focus();
         const len = targetInp.value.length;
-        targetInp.setSelectionRange(len, len);
+        try { targetInp.setSelectionRange(len, len); } catch {}
       }
     }, 10);
   }
@@ -222,45 +248,84 @@
     const pool = rf.subTab === 'saved' ? rf.saved : rf.recents;
     const q = (rf.query || '').trim().toLowerCase();
     const filtered = q ? pool.filter(x => (x.name + ' ' + x.address).toLowerCase().includes(q)) : pool;
+    const origin = rf.pickup && rf.pickup.lat != null ? rf.pickup : { lat: CENTER[0], lng: CENTER[1] };
 
     let customHtml = '';
     if (q.length >= 2) {
       customHtml = `
         <div class="grbPlaceRow" style="background:#ebf3ff;" onclick="rfUseTypedAddress()">
-          <div class="grbPlaceIcon" style="background:#0052cc;color:#fff;">✓</div>
+          <div class="grbPlaceIcon" style="background:#0052cc;border-color:#0052cc;color:#fff;">✓</div>
           <div class="grbPlaceInfo">
             <div class="grbPlaceName">Chọn địa chỉ: "${_esc(rf.query.trim())}"</div>
             <div class="grbPlaceAddr">Sử dụng địa chỉ bạn vừa nhập</div>
           </div>
+          <span class="grbArrow">›</span>
         </div>
       `;
     }
 
     container.innerHTML = customHtml + (filtered.length ? filtered.map((p) => {
       const realIdx = pool.indexOf(p);
+      const km = p.lat != null ? _calcKm(origin, p) : null;
       return `
         <div class="grbPlaceRow" onclick="rfSelectSug(${realIdx})">
-          <div class="grbPlaceIcon">📍</div>
+          <div class="grbPlaceIcon">${_ico('images/quick/6.png?v=2', 'Địa điểm')}</div>
           <div class="grbPlaceInfo">
             <div class="grbPlaceName">${_esc(p.name)}</div>
             <div class="grbPlaceAddr">${_esc(p.address)}</div>
           </div>
+          ${km !== null ? `<span class="grbPlaceDist">${km.toFixed(1)} km</span>` : '<span class="grbArrow">›</span>'}
         </div>
       `;
     }).join('') : (!customHtml ? `<div class="grbEmpty">Nhập tên đường, địa điểm hoặc bấm "Chọn điểm trên bản đồ" bên dưới.</div>` : ''));
   }
 
+  let _pinMapCtx = null;
+  let _pinGeoSeq = 0;
+
+  async function _reverseGeocode(lat, lng) {
+    try {
+      const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=vi`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.display_name) {
+          const parts = data.display_name.split(',').map(s => s.trim()).filter(Boolean);
+          return {
+            name: parts.slice(0, 2).join(', ') || 'Vị trí đã ghim',
+            address: parts.slice(0, 4).join(', ')
+          };
+        }
+      }
+    } catch {}
+    return {
+      name: 'Vị trí đã ghim trên bản đồ',
+      address: `Tọa độ: ${lat.toFixed(5)}, ${lng.toFixed(5)}`
+    };
+  }
+
   /* BƯỚC 3: GHIM BẢN ĐỒ */
   function _renderPin(box) {
     const isPk = rf.pinTarget === 'pickup';
-    const pt = rf.pinPoint || { lat: CENTER[0], lng: CENTER[1], name: 'Vị trí đã ghim', address: 'Chạm vào bản đồ để đặt ghim' };
+    const pt = rf.pinPoint || { lat: CENTER[0], lng: CENTER[1], name: 'Vị trí đã ghim', address: 'Chạm hoặc kéo ghim trên bản đồ' };
     box.innerHTML = `
       <div class="grbMapTopBar">
-        <button type="button" class="grbCircleBtn" onclick="rfStepBack()">←</button>
-        <div class="grbMapPill">${isPk ? 'Ghim điểm đón trên bản đồ' : 'Ghim điểm đến trên bản đồ'}</div>
-        <button type="button" class="grbCircleBtn" title="Về vị trí của tôi" onclick="rfRequestCurrentGPS(false)">🎯</button>
+        <button type="button" class="grbCircleBtn" title="Quay lại" onclick="rfStepBack()">←</button>
+        <div class="grbMapPill" onclick="rideFlow.step='search'; renderRideFlow()">
+          <span class="${isPk ? 'grbDotBlue' : 'grbDotRed'}"></span>
+          <span class="grbEllipsis">${isPk ? 'Ghim điểm đón' : 'Ghim điểm đến'}</span>
+        </div>
+        <button type="button" class="grbCircleBtn" title="Tìm kiếm địa chỉ" onclick="rideFlow.step='search'; renderRideFlow()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
       </div>
+
+      <div class="grbMapHintPill">Chạm bản đồ hoặc kéo ghim để chọn vị trí</div>
+      <button type="button" id="gfPinGpsFab" class="grbMapGpsFab ${rf.gpsLoading ? 'is-loading' : ''}" title="Định vị vị trí hiện tại" onclick="rfRequestCurrentGPS(false)">
+        ${_ico('images/icons/gps.png', 'GPS')}
+      </button>
+
       <div class="grbMapArea" id="gfPinMapHost"></div>
+
       <div class="grbBottomSheet">
         <div class="grbHandle"></div>
         <div class="grbSheetTitle">${isPk ? 'Xác nhận điểm đón' : 'Xác nhận điểm đến'}</div>
@@ -270,14 +335,22 @@
             <div class="grbPlaceName" id="gfPinName">${_esc(pt.name)}</div>
             <div class="grbPlaceAddr" id="gfPinAddr">${_esc(pt.address)}</div>
           </div>
+          <button type="button" class="grbPinEditBtn" onclick="rideFlow.step='search'; renderRideFlow()">Tìm lại</button>
         </div>
-        <button type="button" class="grbPrimaryBtn" onclick="rfConfirmPin()">Xác nhận vị trí này</button>
+        <button type="button" class="grbPrimaryBtn" onclick="rfConfirmPin()">${isPk ? 'Xác nhận điểm đón này' : 'Xác nhận điểm đến này'}</button>
       </div>
     `;
-    _mountMap('gfPinMapHost', pt, (lat, lng) => {
-      rf.pinPoint = { name: 'Vị trí đã ghim trên bản đồ', address: `Tọa độ: ${lat.toFixed(5)}, ${lng.toFixed(5)}`, lat, lng };
+    _mountMap('gfPinMapHost', pt, async (lat, lng) => {
+      const seq = ++_pinGeoSeq;
+      rf.pinPoint = { name: 'Đang xác định địa chỉ...', address: `Tọa độ: ${lat.toFixed(5)}, ${lng.toFixed(5)}`, lat, lng };
       if (_$('gfPinName')) _$('gfPinName').textContent = rf.pinPoint.name;
       if (_$('gfPinAddr')) _$('gfPinAddr').textContent = rf.pinPoint.address;
+
+      const resolved = await _reverseGeocode(lat, lng);
+      if (seq !== _pinGeoSeq || rf.step !== 'pin') return;
+      rf.pinPoint = { name: resolved.name, address: resolved.address, lat, lng };
+      if (_$('gfPinName')) _$('gfPinName').textContent = resolved.name;
+      if (_$('gfPinAddr')) _$('gfPinAddr').textContent = resolved.address;
     });
   }
 
@@ -295,7 +368,26 @@
     if (!rf.svcId) rf.svcId = svcs[0].id;
     const cur = svcs.find(s => s.id === rf.svcId) || svcs[0];
     const fareOf = (s) => Math.round(((s.base || 15000) + km * (s.perKm || 5000)) / 1000) * 1000;
-    const rideErr = window.rfRideCheck(rf.pickup, rf.dropoff);
+    const guardCheckRes = (window.gnRideGuard && typeof window.gnRideGuard.getBannerCheck === 'function')
+      ? window.gnRideGuard.getBannerCheck('quote', rf)
+      : { ok: !window.rfRideCheck(rf.pickup, rf.dropoff), code: 'INVALID_ROUTE', message: window.rfRideCheck(rf.pickup, rf.dropoff), actionType: 'reselect' };
+    const guardBannerHtml = (!guardCheckRes.ok && window.gnRideGuard && window.gnRideGuard.renderBannerHtml)
+      ? window.gnRideGuard.renderBannerHtml(guardCheckRes)
+      : (!guardCheckRes.ok ? `<div class="gnGuardBanner is-danger">⚠️ ${_esc(guardCheckRes.message)}</div>` : '');
+
+    let primaryCtaHtml = `
+      <button type="button" class="grbPrimaryBtn" onclick="rfBookNow(${fareOf(cur)}, '${_esc(cur.name)}')">
+        Đặt ${cur.name} • ${fareOf(cur).toLocaleString('vi-VN')}đ
+      </button>`;
+    if (!guardCheckRes.ok) {
+      if (guardCheckRes.actionType === 'orders') {
+        primaryCtaHtml = `<button type="button" class="grbPrimaryBtn" onclick="gnRideGuard.openActiveOrders()">Xem / Hủy chuyến hiện tại</button>`;
+      } else if (guardCheckRes.actionType === 'reselect') {
+        primaryCtaHtml = `<button type="button" class="grbPrimaryBtn" onclick="rideFlow.step='search'; rideFlow.focus='dropoff'; renderRideFlow()">Chọn lại lộ trình</button>`;
+      } else {
+        primaryCtaHtml = `<button type="button" class="grbPrimaryBtn is-disabled" disabled>${guardCheckRes.code === 'LOCKED' ? 'Tạm khóa đặt xe chống spam' : 'Vui lòng đợi hết thời gian chờ'}</button>`;
+      }
+    }
 
     box.innerHTML = `
       <div class="grbMapTopBar">
@@ -318,15 +410,16 @@
           <span class="grbTimeBadge">${rf.when === 'later' ? '🕒 ' + _esc(rf.schedTime || 'Đặt trước') : '⚡ Đón ngay'}</span>
         </div>
 
-        ${rideErr ? `<div style="background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;line-height:1.45;">⚠️ ${_esc(rideErr)}</div>` : ''}
+        ${guardBannerHtml}
 
         <div class="grbVehicleList">
           ${svcs.map(s => {
             const active = s.id === cur.id;
             const fare = fareOf(s);
+            const vehImg = String(s.id).includes('bike') ? 'images/quick/2.png?v=2' : (String(s.id).includes('7') ? 'images/quick/4.png?v=2' : 'images/quick/3.png?v=2');
             return `
               <div class="grbVehCard ${active ? 'active' : ''}" onclick="rideFlow.svcId='${s.id}'; renderRideFlow()">
-                <div class="grbVehIcon">${String(s.id).includes('bike') ? '🛵' : (String(s.id).includes('7') ? '🚐' : '🚗')}</div>
+                <div class="grbVehIcon">${_ico(vehImg, s.name)}</div>
                 <div class="grbVehBody">
                   <div class="grbVehName">${_esc(s.name)} <span class="grbVehEta">• ${s.eta || '4 phút'}</span></div>
                   <div class="grbVehDesc">${_esc(s.desc || '')}</div>
@@ -346,51 +439,68 @@
           <input class="grbPromoInput" type="text" value="${_esc(rf.promo || '')}" placeholder="Mã khuyến mãi (RIDE15)..." onchange="rideFlow.promo=this.value">
         </div>
 
-        ${rideErr ? `
-        <button type="button" class="grbPrimaryBtn" onclick="rideFlow.step='search'; rideFlow.focus='dropoff'; renderRideFlow()">Chọn lại điểm đến</button>` : `
-        <button type="button" class="grbPrimaryBtn" onclick="rfBookNow(${fareOf(cur)}, '${_esc(cur.name)}')">
-          Đặt ${cur.name} • ${fareOf(cur).toLocaleString('vi-VN')}đ
-        </button>`}
+        ${primaryCtaHtml}
       </div>
     `;
     _mountMap('gfQuoteMapHost', rf.dropoff, null, rf.pickup);
+    if (window.gnRideGuard && typeof window.gnRideGuard.bindLiveTimers === 'function') {
+      window.gnRideGuard.bindLiveTimers();
+    }
   }
 
   /* --------------------------------------------------------------------------
      HÀM XÁC ĐỊNH VỊ TRÍ HIỆN TẠI (GPS) + HỘP THOẠI YÊU CẦU BẬT ĐỊNH VỊ
      -------------------------------------------------------------------------- */
   window.rfRequestCurrentGPS = function (stayOnHome) {
+    if (rf.gpsLoading) return;
     if (!('geolocation' in navigator)) {
       _showGpsPermissionModal('Thiết bị hoặc trình duyệt của bạn không hỗ trợ định vị GPS.');
       return;
     }
 
     rf.gpsLoading = true;
-    renderRideFlow();
+    const fab = _$('gfPinGpsFab');
+    if (rf.step === 'pin' && fab) {
+      fab.classList.add('is-loading');
+    } else {
+      renderRideFlow();
+    }
 
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const lat = pos.coords.latitude;
         const lng = pos.coords.longitude;
-        let placeName = 'Vị trí hiện tại của bạn';
-        let placeAddr = `Tọa độ GPS: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
-
-        // Dịch tọa độ sang địa chỉ đường phố thực tế (Reverse Geocoding)
-        try {
-          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=vi`);
-          if (res.ok) {
-            const data = await res.json();
-            if (data && data.display_name) {
-              const parts = data.display_name.split(',').map(s => s.trim());
-              placeName = parts.slice(0, 2).join(', ') || 'Vị trí hiện tại của bạn';
-              placeAddr = parts.slice(0, 4).join(', ');
-            }
-          }
-        } catch {}
+        const geo = await _reverseGeocode(lat, lng);
+        const placeName = geo.name || 'Vị trí hiện tại của bạn';
+        const placeAddr = geo.address || `Tọa độ GPS: ${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        const loc = { name: placeName, address: placeAddr, lat, lng, isGps: true };
 
         rf.gpsLoading = false;
-        rf.pickup = { name: placeName, address: placeAddr, lat, lng };
-        rf.pinPoint = { ...rf.pickup };
+        const curFab = _$('gfPinGpsFab');
+        if (curFab) curFab.classList.remove('is-loading');
+
+        if (rf.step === 'pin') {
+          ++_pinGeoSeq;
+          rf.pinPoint = { ...loc };
+          if (rf.pinTarget === 'pickup' || !rf.pickup) {
+            rf.pickup = { ...loc };
+          }
+          if (_pinMapCtx && _pinMapCtx.map && _pinMapCtx.marker) {
+            try {
+              _pinMapCtx.marker.setLatLng([lat, lng]);
+              _pinMapCtx.map.flyTo([lat, lng], 17, { duration: 0.55 });
+            } catch {}
+            if (_$('gfPinName')) _$('gfPinName').textContent = placeName;
+            if (_$('gfPinAddr')) _$('gfPinAddr').textContent = placeAddr;
+          } else {
+            renderRideFlow();
+          }
+          _showMiniToast(`📍 Đã định vị: ${placeName}`);
+          return;
+        }
+
+        rf.pickup = { ...loc };
+        rf.pinPoint = { ...loc };
 
         if (!stayOnHome && rf.step === 'search' && !rf.dropoff) {
           rf.focus = 'dropoff';
@@ -400,7 +510,12 @@
       },
       (err) => {
         rf.gpsLoading = false;
-        renderRideFlow();
+        const curFab = _$('gfPinGpsFab');
+        if (rf.step === 'pin' && curFab) {
+          curFab.classList.remove('is-loading');
+        } else {
+          renderRideFlow();
+        }
         let reason = 'Vui lòng bật Dịch vụ vị trí (GPS) trên điện thoại/trình duyệt và chọn "Cho phép" để ứng dụng xác định điểm đón của bạn.';
         if (err && err.code === 1) {
           reason = 'Bạn đang tắt quyền truy cập vị trí. Hãy mở Cài đặt vị trí trên điện thoại hoặc biểu tượng ổ khóa trên thanh địa chỉ trình duyệt và bật Vị trí (Location).';
@@ -421,7 +536,7 @@
     modal.className = 'grbModalOverlay';
     modal.innerHTML = `
       <div class="grbModalCard">
-        <div class="grbModalIconWarn">📡</div>
+        <div class="grbModalIconWarn">${_ico('images/icons/gps.png', 'GPS')}</div>
         <h3 class="grbModalTitle">Bật định vị vị trí (GPS)</h3>
         <p class="grbModalDesc">${_esc(message)}</p>
         <div class="grbModalBtns">
@@ -512,7 +627,10 @@
     }
 
     trackerWrap.innerHTML = `
-      <div style="font-size:16px;font-weight:800;color:#0f172a;margin-top:6px;">🚖 Chuyến xe của bạn</div>
+      <div style="font-size:16px;font-weight:800;color:#0f172a;margin-top:6px;display:flex;align-items:center;gap:8px;">
+        <img src="images/quick/3.png?v=2" alt="Chuyến xe" referrerpolicy="no-referrer" style="width:24px;height:24px;object-fit:contain;">
+        <span>Chuyến xe của bạn</span>
+      </div>
       ${rides.map(r => {
         const isApproved = r.status === 'approved' || r.status === 'delivering' || r.status === 'accepted';
         const isDone = r.status === 'done' || r.status === 'completed';
@@ -520,11 +638,16 @@
         const badgeColor = isDone ? '#15803d' : (isApproved ? '#0369a1' : '#b45309');
         const statusLabel = isDone ? 'Hoàn thành chuyến đi' : (isApproved ? 'Tài xế đang di chuyển tới điểm đón' : '⏳ Chờ Admin duyệt chuyến');
         const pct = isDone ? 100 : (isApproved ? 65 : 20);
+        const svcTxt = String(r.service || '').toLowerCase();
+        const rIco = svcTxt.includes('7') ? 'images/quick/4.png?v=2' : (svcTxt.includes('car') || svcTxt.includes('ô tô') ? 'images/quick/3.png?v=2' : (svcTxt.includes('express') || svcTxt.includes('giao') ? 'images/quick/express.png?v=2' : 'images/quick/2.png?v=2'));
 
         return `
           <div style="background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,0.04);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <span style="font-weight:800;font-size:14.5px;color:#0f172a;">🛵 ${_esc(r.service || 'Chuyến xe')} • #${_esc(r.id)}</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+              <span style="font-weight:800;font-size:14.5px;color:#0f172a;display:inline-flex;align-items:center;gap:7px;">
+                <img src="${rIco}" alt="" referrerpolicy="no-referrer" style="width:22px;height:22px;object-fit:contain;">
+                <span>${_esc(r.service || 'Chuyến xe')} • #${_esc(r.id)}</span>
+              </span>
               <span style="background:${badgeBg};color:${badgeColor};font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;">${statusLabel}</span>
             </div>
             <div style="font-size:13px;color:#475569;display:flex;flex-direction:column;gap:5px;margin-bottom:12px;">
@@ -629,33 +752,67 @@
     return Math.abs(a.lat - b.lat) < 0.0005 && Math.abs(a.lng - b.lng) < 0.0005;
   }
   window.rfRideCheck = function (pk, df) {   // trả về lời nhắc lỗi hoặc '' nếu hợp lệ (dùng chung khi bấm Đặt)
+    if (window.gnRideGuard && typeof window.gnRideGuard.checkRoute === 'function') {
+      return window.gnRideGuard.checkRoute(pk, df);
+    }
     if (_sameSpot(pk, df)) return 'Điểm đón và điểm đến đang trùng nhau. Hãy chọn điểm đến khác.';
     const km = _calcKm(pk, df);
     if (km < window.GN_MIN_RIDE_KM) return `Quãng đường tối thiểu để đặt xe là ${window.GN_MIN_RIDE_KM} km (hiện chỉ ~${km.toFixed(1)} km). Hãy chọn điểm đến xa hơn.`;
+    if (km > 100) return `Quãng đường ~${km.toFixed(1)} km vượt quá phạm vi phục vụ tối đa (100 km).`;
     return '';
   };
+
+  function _makePinIcon(isPickup) {
+    return L.divIcon({
+      className: '',
+      html: `<div class="grbCustomPin ${isPickup ? 'is-pickup' : 'is-dropoff'}"></div>`,
+      iconSize: [34, 34],
+      iconAnchor: [17, 34]
+    });
+  }
 
   function _mountMap(hostId, pt, onPick, orig) {
     const host = _$(hostId);
     if (!host) return;
     if (typeof L === 'undefined') {
+      _pinMapCtx = null;
       host.innerHTML = `<div style="height:100%;display:grid;place-items:center;color:#4b5563;font-size:13px;padding:16px;text-align:center;">Bản đồ đang tải. Bạn vẫn có thể bấm xác nhận bên dưới.</div>`;
       return;
     }
     const lat = Number(pt?.lat) || CENTER[0], lng = Number(pt?.lng) || CENTER[1];
     host.innerHTML = '<div style="width:100%;height:100%"></div>';
-    const m = L.map(host.firstChild, { zoomControl: false }).setView([lat, lng], 15);
+    const m = L.map(host.firstChild, { zoomControl: false }).setView([lat, lng], 16);
     if (typeof window.gnAttachMapTiles === 'function') window.gnAttachMapTiles(m, { maxZoom: 19 });
     else L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19 }).addTo(m);
-    const mk = L.marker([lat, lng]).addTo(m);
+
+    const isPinMode = typeof onPick === 'function';
+    const isPkPin = isPinMode ? rf.pinTarget === 'pickup' : false;
+    const mk = L.marker([lat, lng], {
+      icon: _makePinIcon(isPkPin),
+      draggable: isPinMode
+    }).addTo(m);
+
+    if (isPinMode) {
+      _pinMapCtx = { map: m, marker: mk, isPk: isPkPin };
+      m.on('click', (e) => {
+        mk.setLatLng(e.latlng);
+        m.panTo(e.latlng, { animate: true });
+        onPick(e.latlng.lat, e.latlng.lng);
+      });
+      mk.on('dragend', () => {
+        const pos = mk.getLatLng();
+        m.panTo(pos, { animate: true });
+        onPick(pos.lat, pos.lng);
+      });
+    } else {
+      _pinMapCtx = null;
+    }
+
     if (orig && orig.lat != null) {
-      L.circleMarker([orig.lat, orig.lng], { radius: 7, color: '#0052cc', fillColor: '#0052cc', fillOpacity: 1 }).addTo(m);
+      L.marker([orig.lat, orig.lng], { icon: _makePinIcon(true) }).addTo(m);
       L.polyline([[orig.lat, orig.lng], [lat, lng]], { color: '#0052cc', weight: 4, dashArray: '6,6' }).addTo(m);
       if (Math.abs(orig.lat - lat) < 1e-6 && Math.abs(orig.lng - lng) < 1e-6) m.setView([lat, lng], 16);
-      else { try { m.fitBounds([[orig.lat, orig.lng], [lat, lng]], { padding: [45, 45] }); } catch (e) { m.setView([lat, lng], 15); } }
-    }
-    if (typeof onPick === 'function') {
-      m.on('click', (e) => { mk.setLatLng(e.latlng); onPick(e.latlng.lat, e.latlng.lng); });
+      else { try { m.fitBounds([[orig.lat, orig.lng], [lat, lng]], { padding: [55, 55] }); } catch (e) { m.setView([lat, lng], 15); } }
     }
     setTimeout(() => { try { m.invalidateSize(); } catch {} }, 100);
   }
@@ -678,6 +835,23 @@
     renderRideFlow();
   };
   window.rfSetWhen = (w) => { rf.when = w; renderRideFlow(); };
+  window.rfSetSchedPreset = (preset) => {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    let label = '15:30 Hôm nay';
+    if (preset === '30m') {
+      const t = new Date(d.getTime() + 30 * 60000);
+      label = `${pad(t.getHours())}:${pad(t.getMinutes())} ${t.getDate() === d.getDate() ? 'Hôm nay' : 'Ngày mai'}`;
+    } else if (preset === '60m') {
+      const t = new Date(d.getTime() + 60 * 60000);
+      label = `${pad(t.getHours())}:${pad(t.getMinutes())} ${t.getDate() === d.getDate() ? 'Hôm nay' : 'Ngày mai'}`;
+    } else if (preset === 'tmr8') {
+      label = '08:00 Ngày mai';
+    }
+    rf.schedTime = label;
+    const inp = _$('gfSchedInput');
+    if (inp) inp.value = label;
+  };
   window.rfFocusInput = (which) => {
     rf.focus = which;
     const rPk = _$('gfRowPickup'), rDf = _$('gfRowDropoff');

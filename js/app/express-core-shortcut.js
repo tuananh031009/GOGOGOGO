@@ -150,6 +150,7 @@
         cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.14); transition: .15s;
       }
       .gexGpsBtn:hover { background: #ebf3ff; border-color: #0052cc; color: #0052cc; }
+      .gexGpsBtn img { width: 16px; height: 16px; object-fit: contain; display: block; }
 
       .gexMapBottomInfo {
         position: absolute; bottom: 10px; left: 10px; right: 10px; z-index: 500;
@@ -197,8 +198,12 @@
       .gexSvcItem:hover { border-color: #93c5fd; }
       .gexSvcItem.active { border-color: #0052cc; background: #ebf3ff; }
       .gexSvcIco {
-        width: 42px; height: 42px; border-radius: 12px; background: #ebf3ff;
+        width: 44px; height: 44px; border-radius: 12px; background: #ebf3ff;
+        border: 1px solid #dbeafe;
         display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
+      }
+      .gexSvcIco img {
+        width: 32px; height: 32px; object-fit: contain; display: block;
       }
 
       /* Khung chụp/tải ảnh bắt buộc */
@@ -296,10 +301,10 @@
   ];
 
   const SERVICES = [
-    { id: "priority", name: "Siêu Tốc (Ưu Tiên)", desc: "Tài xế lấy hàng ngay, giao thẳng 1 điểm", base: 38000, icon: "⚡", speedMin: 22 },
-    { id: "fast",     name: "Giao Nhanh 1H",      desc: "Lấy hàng trong 15 phút, giao nội thành", base: 25000, icon: "📦", speedMin: 35 },
-    { id: "saver",    name: "Tiết Kiệm",          desc: "Ghép tuyến tối ưu chi phí, giao trong ngày", base: 18000, icon: "🏷️", speedMin: 55 },
-    { id: "van",      name: "Xe Tải Van 500kg",   desc: "Hàng cồng kềnh, máy móc, chuyển đồ", base: 115000, icon: "🚐", speedMin: 40 }
+    { id: "priority", name: "Siêu Tốc (Ưu Tiên)", desc: "Tài xế lấy hàng ngay, giao thẳng 1 điểm", base: 38000, icon: "images/icons/priority.png", speedMin: 22 },
+    { id: "fast",     name: "Giao Nhanh 1H",      desc: "Lấy hàng trong 15 phút, giao nội thành", base: 25000, icon: "images/quick/express.png?v=2", speedMin: 35 },
+    { id: "saver",    name: "Tiết Kiệm",          desc: "Ghép tuyến tối ưu chi phí, giao trong ngày", base: 18000, icon: "images/quick/5.png?v=2", speedMin: 55 },
+    { id: "van",      name: "Xe Tải Van 500kg",   desc: "Hàng cồng kềnh, máy móc, chuyển đồ", base: 115000, icon: "images/icons/van.png", speedMin: 40 }
   ];
 
   const ADDONS = [
@@ -329,17 +334,7 @@
     expressBtn.id = 'gonowExpressQuickBtn';
     expressBtn.dataset.act = 'express';
     expressBtn.dataset.gxExpress = '1';   // food-hub.js nhận biết đây là nút Giao hàng, không mở trang Đồ ăn
-    expressBtn.innerHTML = `<span class="qIcon"><svg viewBox="0 0 64 64" width="38" height="38" style="display:block;margin:auto;">
-        <defs>
-          <linearGradient id="pkgTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f6c27a"/><stop offset="100%" stop-color="#e09c44"/></linearGradient>
-          <linearGradient id="pkgLeft" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d98a2b"/><stop offset="100%" stop-color="#b86c14"/></linearGradient>
-          <linearGradient id="pkgRight" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c4781d"/><stop offset="100%" stop-color="#9e590b"/></linearGradient>
-        </defs>
-        <polygon points="32,10 54,21 32,32 10,21" fill="url(#pkgTop)"/>
-        <polygon points="10,21 32,32 32,54 10,43" fill="url(#pkgLeft)"/>
-        <polygon points="54,21 32,32 32,54 54,43" fill="url(#pkgRight)"/>
-        <polygon points="21,15.5 43,26.5 39,28.5 17,17.5" fill="#fff3e0" opacity="0.85"/>
-      </svg></span><span>Giao hàng</span>`;
+    expressBtn.innerHTML = `<span class="qIcon"><img src="images/quick/express.png?v=2" alt="Giao hàng" referrerpolicy="no-referrer"></span><span>Giao hàng</span>`;
 
     expressBtn.addEventListener('click', (e) => {
       e.preventDefault();

@@ -95,8 +95,7 @@
 .bannerWrap,
 .bannerWrap *,
 .gnHero,
-.gnHero *,
-section:first-of-type > div > div {
+.gnHero * {
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
@@ -116,18 +115,16 @@ section:first-of-type > div > div {
   /* 1. Trang đặt xe (#ride) chiếm trọn màn hình */
   #ride:not([hidden]) {
     position: relative !important;
-    min-height: 100dvh !important;
+    min-height: calc(100dvh - 76px) !important;
     padding: 0 !important;
     margin: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
+    display: block !important;
   }
 
-  /* 2. Bản đồ đặt xe cố định full 100% màn hình làm nền */
+  /* 2. Bản đồ đặt xe legacy (chỉ khi KHÔNG nằm trong #rideFlowBox) */
   #ride #rideMap,
   #ride .rideMap,
-  #ride .leaflet-container:not(#cartMap) {
+  #ride > .rideLayout .leaflet-container:not(#cartMap) {
     position: fixed !important;
     inset: 0 !important;
     width: 100vw !important;

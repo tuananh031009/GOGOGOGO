@@ -100,14 +100,14 @@ function renderRideHome(box) {
       <div class="gfHomeBody">
         <div class="gfQuickRow">
           <div class="gfQuickCard" onclick="openRideSearch()">
-            <div class="gfQuickIco" style="background:#ebf3ff;color:#0052cc">📍</div>
+            <div class="gfQuickIco" style="background:#ebf3ff;color:#0052cc;border:1px solid #dbeafe"><img src="images/quick/6.png?v=2" alt="Chọn điểm đến" referrerpolicy="no-referrer"></div>
             <div>
               <div class="gfQuickTitle">Chọn điểm đến</div>
               <div class="gfQuickSub">Nhập địa chỉ hoặc ghim bản đồ</div>
             </div>
           </div>
           <div class="gfQuickCard" onclick="openRideSearch(true)">
-            <div class="gfQuickIco" style="background:#ebf3ff;color:#0052cc">📅</div>
+            <div class="gfQuickIco" style="background:#ebf3ff;color:#0052cc;border:1px solid #dbeafe"><img src="images/icons/schedule.png" alt="Đặt lịch trước" referrerpolicy="no-referrer"></div>
             <div>
               <div class="gfQuickTitle">Đặt lịch trước</div>
               <div class="gfQuickSub">Chủ động thời gian đón</div>
@@ -120,7 +120,7 @@ function renderRideHome(box) {
           <div class="gfHomeList">
             ${list.map((p, i) => `
               <div class="gfHomeItem" onclick="pickHomeSuggestion(${i}, ${saved.length ? 'true' : 'false'})">
-                <div class="gfPinDark">📍</div>
+                <div class="gfPinDark"><img src="images/quick/6.png?v=2" alt="Địa điểm" referrerpolicy="no-referrer"></div>
                 <div class="gfSugTxt">
                   <div class="gfSugName">${escapeHtml(p.name || 'Địa điểm')}</div>
                   <div class="gfSugAddr">${escapeHtml(p.address || '')}</div>
@@ -216,7 +216,7 @@ function mountRideSearchShell(box) {
     </div>
     <div id="gfSugList" class="gfSugList"></div>
     <div class="gfFloatMapWrap">
-      <button type="button" class="gfFloatMapBtn" onclick="openRidePinOnMap()">🗺️ Chọn trên bản đồ</button>
+      <button type="button" class="gfFloatMapBtn" onclick="openRidePinOnMap()"><img src="images/quick/6.png?v=2" alt="" referrerpolicy="no-referrer" style="width:18px;height:18px;object-fit:contain;vertical-align:-3px;margin-right:5px">Chọn trên bản đồ</button>
     </div>
   `;
 }
@@ -356,7 +356,7 @@ function renderRideQuote(box) {
           const active = s.id === selectedSvc.id;
           return `
             <div class="gfSvcRow ${active ? 'active' : ''}" onclick="rideFlow.svcId='${s.id}'; renderRideFlow()">
-              <div class="gfSvcIco">${s.id.includes('bike') ? '🛵' : (s.id.includes('7') ? '🚐' : '🚗')}</div>
+              <div class="gfSvcIco"><img src="${s.id.includes('bike') ? 'images/quick/2.png?v=2' : (s.id.includes('7') ? 'images/quick/4.png?v=2' : 'images/quick/3.png?v=2')}" alt="${escapeHtml(s.name)}" referrerpolicy="no-referrer"></div>
               <div class="gfSvcInfo">
                 <div class="gfSvcName">${escapeHtml(s.name)} <span class="gfSvcEta">• ${escapeHtml(s.eta || '4 phút')}</span></div>
                 <div class="gfSvcDesc">${escapeHtml(s.desc || 'Tài xế gần bạn')}</div>
@@ -465,7 +465,7 @@ function mountRideSearchShell() {
       </div>
     </div>
     <ul class="gfSugList" id="gfSugList"></ul>
-    <button type="button" class="gfFloatMapBtn" data-act="rStep" data-id="pin:${rFlow.pinFor}">🗺 Chọn trên bản đồ</button>`;
+    <button type="button" class="gfFloatMapBtn" data-act="rStep" data-id="pin:${rFlow.pinFor}"><img src="images/quick/6.png?v=2" alt="" referrerpolicy="no-referrer" style="width:18px;height:18px;object-fit:contain;vertical-align:-3px;margin-right:5px">Chọn trên bản đồ</button>`;
   fillRideSugList();
 }
 
@@ -484,7 +484,7 @@ function fillRideSugList(customItems = null) {
     const sub = it.address || (it.secondaryText && it.secondaryText.text) || "";
     const dist = it.km != null ? `${it.km} km • ` : "";
     return `<li><button type="button" class="gfSugRow" data-act="rPickItem" data-id="${idx}">
-      <span class="gfPinDark">📍</span>
+      <span class="gfPinDark"><img src="images/quick/6.png?v=2" alt="" referrerpolicy="no-referrer"></span>
       <span><b>${esc(title)}</b><small>${dist}${esc(sub)}</small></span>
     </button></li>`;
   }).join("") : `<li class="gfEmptySug">Chưa có địa điểm nào. Nhập địa chỉ phía trên hoặc chạm bản đồ.</li>`;
