@@ -2079,33 +2079,10 @@ window.GN_FAMOUS_BRANDS = [
 })();
 /* ================= BẢN VÁ AN TOÀN CHO NÚT GIAO HÀNG (KHÔNG GÂY LẶP VÔ TẬN) ================= */
 (function fixQuickDeliveryButtonSafe() {
-  let running = false;
-  function syncDeliveryBtn() {
-    if (running) return;
-    running = true;
-    try {
-      const quick = document.getElementById('quick');
-      if (!quick) return;
-      const items = Array.from(quick.querySelectorAll('.qk'));
-      const delivBtn = items[2];
-      if (!delivBtn) return;
-
-      delivBtn.dataset.gxExpress = '1';
-      delivBtn.dataset.act = 'express';
-      const labelEl = delivBtn.querySelector('span:last-child, small, b, div:last-child');
-      if (labelEl && labelEl.textContent.trim() === 'Đồ ăn') {
-        labelEl.textContent = 'Giao hàng';
-      }
-    } finally {
-      running = false;
-    }
-  }
-
   document.addEventListener('click', (e) => {
-    const btn = e.target.closest('#quick .qk');
+    const btn = e.target.closest('#quick .qk, #gnAllSheet .gnSheetItem, [data-service]');
     if (!btn) return;
-    const items = Array.from(document.querySelectorAll('#quick .qk'));
-    if (btn.dataset.gxExpress === '1' || btn.dataset.act === 'express' || items.indexOf(btn) === 2) {
+    if (btn.dataset.gxExpress === '1' || btn.dataset.act === 'express' || btn.dataset.service === 'express') {
       e.stopImmediatePropagation();
       const hub = document.getElementById('gnFoodHub');
       if (hub) hub.hidden = true;
@@ -2113,8 +2090,6 @@ window.GN_FAMOUS_BRANDS = [
       else if (typeof window.openGoExpress === 'function') window.openGoExpress();
     }
   }, true);
-
-  setTimeout(syncDeliveryBtn, 150);
 })();
 /* ================= CHỐNG TREO KHI BẤM GỢI Ý & GẮN NÚT THU GỌN BẢNG CHỌN XE ================= */
 (function safeRideQuoteEnhance() {

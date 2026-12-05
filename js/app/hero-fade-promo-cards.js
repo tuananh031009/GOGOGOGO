@@ -5,60 +5,126 @@
   const brands = () => (window.GN_FAMOUS_BRANDS || []);
   const shortName = b => String(b.name || "").split(" - ")[0].trim();
 
-  /* ============ 1. HERO: chỉ fade (tự điều khiển, không phụ thuộc CSS cũ) ============ */
-  const FADE_MS = 1100, EVERY_MS = 5500;
-  let heroIdx = 0, heroTimer = 0, heroSwapT = 0;
+  /* ============ 1. HERO: GPU-only crossfade (pre-rendered layers, zero reflow/jump) ============ */
+  const FADE_MS = 850, EVERY_MS = 5500;
+  let heroIdx = 0, heroTimer = 0;
   const heroSlidesEl = () => [...document.querySelectorAll("#introVideo .hslide")];
   const heroList = () => (typeof hs !== "undefined" && hs.list && hs.list.length) ? hs.list : (typeof HERO_SLIDES !== "undefined" && Array.isArray(HERO_SLIDES) ? HERO_SLIDES.filter(x => x && x.title) : []);
+
+  function preloadHeroImages() {
+    heroList().forEach((s) => {
+      if (s && s.img) {
+        const im = new Image();
+        im.src = s.img;
+        if (typeof im.decode === "function") im.decode().catch(() => {});
+      }
+    });
+  }
+
+  function ensureHeroLayers(list) {
+    const box = document.querySelector("#hero .heroIn");
+    if (!box || !list.length) return [];
+    const existing = [...box.querySelectorAll(".gnHeroLayer")];
+    if (existing.length === list.length && box.dataset.gnLayered === "1") return existing;
+    box.dataset.gnLayered = "1";
+    box.classList.remove("swap");
+    box.innerHTML = list.map((x, idx) => {
+      const Tag = idx === 0 ? "h1" : "h2";
+      const idAttr = idx === 0 ? ' id="heroTitle"' : "";
+      const txtId = idx === 0 ? ' id="heroText"' : "";
+      const ctaId = idx === 0 ? ' id="heroCta"' : "";
+      const btnHtml = x.cta
+        ? `<button class="btn heroBtn" data-act="${esc(x.act || "toFoods")}" data-id="${esc(x.id || "")}">${esc(x.cta)}</button>`
+        : "";
+      return `<div class="gnHeroLayer${idx === heroIdx ? " on" : ""}" data-hero-layer="${idx}" aria-hidden="${idx === heroIdx ? "false" : "true"}">
+        <${Tag}${idAttr} class="gnHeroTitle">${x.title || ""}</${Tag}>
+        <p${txtId} class="codes gnHeroText" style="visibility:${x.text ? "visible" : "hidden"}">${x.text || ""}</p>
+        <div${ctaId} class="heroCta gnHeroCta">${btnHtml}</div>
+      </div>`;
+    }).join("");
+    return [...box.querySelectorAll(".gnHeroLayer")];
+  }
 
   function heroGoTo(i, first) {
     const slides = heroSlidesEl(), list = heroList(), n = slides.length;
     if (!n) return;
-    const nextI = ((i % n) + n) % n, cur = slides[heroIdx], nxt = slides[nextI];
-    if (!first && nextI === heroIdx) return;
+    const prevI = heroIdx;
+    const nextI = ((i % n) + n) % n, cur = slides[prevI], nxt = slides[nextI];
+    if (!first && nextI === prevI) return;
     heroIdx = nextI; if (typeof hs !== "undefined") hs.i = nextI;
-    slides.forEach(el => { el.classList.remove("on", "prev"); });   // chỉ dùng style trực tiếp, tránh luật CSS cũ chồng nhau
-    slides.forEach(el => { if (el !== cur && el !== nxt) { el.style.transition = "none"; el.style.opacity = "0"; el.style.zIndex = "0"; } });
+
+    slides.forEach(el => { el.classList.remove("on", "prev"); });
+    slides.forEach(el => {
+      if (el !== cur && el !== nxt) {
+        clearTimeout(el._gnT);
+        el.style.transition = "none";
+        el.style.opacity = "0";
+        el.style.zIndex = "0";
+      }
+    });
+
     if (first || !cur || cur === nxt) {
-      nxt.style.transition = "none"; nxt.style.opacity = "1"; nxt.style.zIndex = "2";
+      clearTimeout(nxt._gnT);
+      nxt.style.transition = "none";
+      nxt.style.opacity = "1";
+      nxt.style.zIndex = "2";
     } else {
-      cur.style.transition = "none"; cur.style.opacity = "1"; cur.style.zIndex = "1";   // slide cũ đứng yên bên dưới
-      nxt.style.transition = "none"; nxt.style.opacity = "0"; nxt.style.zIndex = "2";
-      void nxt.offsetWidth;                                                              // chốt trạng thái ban đầu rồi mới chạy fade
-      nxt.style.transition = `opacity ${FADE_MS}ms ease-in-out`; nxt.style.opacity = "1";
-      clearTimeout(cur._gnT); cur._gnT = setTimeout(() => { if (cur !== heroSlidesEl()[heroIdx]) { cur.style.transition = "none"; cur.style.opacity = "0"; cur.style.zIndex = "0"; } }, FADE_MS + 100);
+      clearTimeout(cur._gnT);
+      clearTimeout(nxt._gnT);
+      cur.style.transition = "none";
+      cur.style.opacity = "1";
+      cur.style.zIndex = "1";
+      nxt.style.transition = "none";
+      nxt.style.opacity = "0";
+      nxt.style.zIndex = "2";
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          nxt.style.transition = `opacity ${FADE_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+          nxt.style.opacity = "1";
+        });
+      });
+      cur._gnT = setTimeout(() => {
+        if (cur !== heroSlidesEl()[heroIdx]) {
+          cur.style.transition = "none";
+          cur.style.opacity = "0";
+          cur.style.zIndex = "0";
+        }
+      }, FADE_MS + 100);
     }
+
     document.querySelectorAll("#heroDots button").forEach((el, k) => el.classList.toggle("on", k === nextI));
-    const x = list[nextI], box = document.querySelector(".heroIn"); if (!x || !box) return;
-    const apply = () => {
-      document.getElementById("heroTitle").innerHTML = x.title;
-      const t = document.getElementById("heroText"); t.innerHTML = x.text || ""; t.hidden = !x.text;
-      document.getElementById("heroCta").innerHTML = x.cta ? `<button class="btn heroBtn" data-act="${esc(x.act || "toFoods")}" data-id="${esc(x.id || "")}">${esc(x.cta)}</button>` : "";
-      box.classList.remove("swap");
-    };
-    clearTimeout(heroSwapT);
-    if (first) apply(); else { box.classList.add("swap"); heroSwapT = setTimeout(apply, 350); }
+    const layers = ensureHeroLayers(list);
+    layers.forEach((layer, k) => {
+      const on = k === nextI;
+      layer.classList.toggle("on", on);
+      layer.setAttribute("aria-hidden", on ? "false" : "true");
+    });
   }
+
   function heroStart() {
     clearInterval(heroTimer);
-    if (typeof hs !== "undefined") clearInterval(hs.timer);                // tắt bộ hẹn giờ cũ để không đổi slide chồng nhau
+    if (typeof hs !== "undefined") clearInterval(hs.timer);
     if (heroSlidesEl().length < 2) return;
     heroTimer = setInterval(() => {
       const hover = typeof hs !== "undefined" && hs.hover;
       if (!hover && !document.hidden) heroGoTo(heroIdx + 1);
     }, EVERY_MS);
   }
-  // Các chỗ cũ (vuốt tay, moveHero, renderHero...) gọi showHero/restartHero → chuyển sang bộ mới
   try {
+    if (typeof hs !== "undefined") clearInterval(hs.timer);
     if (typeof showHero === "function") showHero = function (i, first) { heroGoTo(i, first); };
     if (typeof restartHero === "function") restartHero = function () { heroStart(); };
   } catch (err) { console.warn("Hero:", err); }
   function heroBoot() {
     try {
+      preloadHeroImages();
       if (!heroSlidesEl().length && typeof renderHero === "function") renderHero();
+      if (typeof hs !== "undefined") clearInterval(hs.timer);
+      const list = heroList();
+      ensureHeroLayers(list);
       const cur = Math.max(0, heroSlidesEl().findIndex(el => el.classList.contains("on")));
       heroIdx = cur; heroGoTo(cur, true); heroStart();
-      const hero = document.getElementById("hero"); if (hero) setTimeout(() => hero.classList.remove("loading"), 1600);
+      const hero = document.getElementById("hero"); if (hero) setTimeout(() => hero.classList.remove("loading"), 80);
     } catch (err) { console.warn("Hero boot:", err); }
   }
 
@@ -98,11 +164,12 @@
     if (document.getElementById("gnAds")) return;
     const quick = document.getElementById("quick"), list = brands().filter(b => b && (b.vouchers || []).length).slice(0, 8);
     if (!quick || !list.length) return;
+    const anchor = document.querySelector(".gnHomePayRow") || document.querySelector(".gnQuickSection") || quick;
     const sec = document.createElement("section");
-    sec.id = "gnAds"; sec.className = "gnAds"; sec.setAttribute("aria-label", "Đặt ngay");
-    sec.innerHTML = `<div class="gnAdsHead"><h2>Đặt ngay</h2><button type="button" class="gnAdsMore" aria-label="Xem thêm">›</button></div>
+    sec.id = "gnAds"; sec.className = "gnAds"; sec.setAttribute("aria-label", "Mua Ngay");
+    sec.innerHTML = `<div class="gnAdsHead"><h2>Mua Ngay</h2><button type="button" class="gnAdsMore" aria-label="Xem thêm">›</button></div>
       <div class="gnAdsRail" id="gnAdsRail">${list.map(adCard).join("")}</div>`;
-    quick.insertAdjacentElement("afterend", sec);
+    anchor.insertAdjacentElement("afterend", sec);
     const rail = sec.querySelector("#gnAdsRail");
     list.forEach(b => tryCustomArt(rail.querySelector(`[data-gn-brand="${b.id}"]`), b));
 

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeftRight,
   Check,
@@ -7,11 +7,13 @@ import {
   ExternalLink,
   LayoutDashboard,
   MapPin,
+  MessageSquare,
   Pencil,
   Phone,
   Plus,
   RefreshCw,
   Search,
+  Send,
   Settings,
   ShoppingBag,
   Store,
@@ -29,6 +31,12 @@ import {
   HCMC_DISTRICTS
 } from '../data/merchantPresets';
 import { SafeImage, StorefrontPreview } from './StorefrontPreview';
+import {
+  ensureRealtimeChatRoom,
+  sendRealtimeChatMessage,
+  subscribeRealtimeRoomMessages,
+  type RealtimeChatMessage
+} from '../../shared/realtimeChat';
 
 interface MerchantDashboardProps {
   shop: PartnerStore;
@@ -78,6 +86,40 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
   const [menuCatFilter, setMenuCatFilter] = useState('all');
   const [showAddModal, setShowAddModal] = useState(false);
   const [editingDish, setEditingDish] = useState<PartnerFoodItem | null>(null);
+  const [chatOrder, setChatOrder] = useState<FoodOrder | null>(null);
+  const [chatMsgs, setChatMsgs] = useState<RealtimeChatMessage[]>([]);
+  const [chatInput, setChatInput] = useState('');
+
+  useEffect(() => {
+    if (!chatOrder) {
+      setChatMsgs([]);
+      return;
+    }
+    const roomId = `order_${chatOrder.id}`;
+    void ensureRealtimeChatRoom({
+      roomId,
+      type: 'chat',
+      orderId: String(chatOrder.id),
+      title: `Đơn #${chatOrder.id} · ${shop.storeName}`,
+      subtitle: `Quán ${shop.storeName} · Khách ${chatOrder.customer || 'GoNow'}`,
+      partnerName: shop.storeName,
+      customerName: chatOrder.customer || 'Khách hàng'
+    });
+    const unsub = subscribeRealtimeRoomMessages(roomId, setChatMsgs);
+    return unsub;
+  }, [chatOrder, shop.storeName]);
+
+  const handleSendMerchantChat = (text: string) => {
+    const clean = text.trim();
+    if (!clean || !chatOrder) return;
+    void sendRealtimeChatMessage(`order_${chatOrder.id}`, {
+      senderRole: 'partner',
+      senderName: shop.storeName,
+      text: clean,
+      roomTitle: `Đơn #${chatOrder.id} · ${shop.storeName}`,
+      roomSubtitle: `Quán ${shop.storeName} · Khách ${chatOrder.customer || 'GoNow'}`
+    });
+  };
 
   // Add/Edit Dish form states
   const [dishName, setDishName] = useState('');
@@ -332,27 +374,38 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
             </div>
           </div>
 
-          {!isCancel && !isDone && (
-            <div className="flex items-center gap-2">
-              {st <= 1 && (
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setChatOrder(o)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#BFDBFE] bg-[#EBF3FF] px-3 py-2 text-[13px] font-bold text-[#0052CC] transition hover:bg-[#DBEAFE]"
+            >
+              <MessageSquare className="h-4 w-4" />
+              Nhắn khách
+            </button>
+
+            {!isCancel && !isDone && (
+              <>
+                {st <= 1 && (
+                  <button
+                    type="button"
+                    onClick={() => onCancelOrder(o.id)}
+                    className="rounded-xl border border-[#FECACA] bg-[#FFF1F2] px-3.5 py-2 text-[13px] font-bold text-[#BE123C] transition hover:bg-[#FFE4E6]"
+                  >
+                    Từ chối
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => onCancelOrder(o.id)}
-                  className="rounded-xl border border-[#FECACA] bg-[#FFF1F2] px-3.5 py-2 text-[13px] font-bold text-[#BE123C] transition hover:bg-[#FFE4E6]"
+                  onClick={() => onAdvanceOrder(o.id)}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#0052CC] px-4 py-2 text-[13px] font-bold text-white transition hover:bg-[#0041A8]"
                 >
-                  Từ chối
+                  <Check className="h-4 w-4" />
+                  {nextLabel}
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={() => onAdvanceOrder(o.id)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0052CC] px-4 py-2 text-[13px] font-bold text-white transition hover:bg-[#0041A8]"
-              >
-                <Check className="h-4 w-4" />
-                {nextLabel}
-              </button>
-            </div>
-          )}
+              </>
+            )}
+          </div>
         </div>
       </div>
     );
@@ -1221,6 +1274,112 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Real-Time Order Chat Modal */}
+      {chatOrder && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4">
+          <div className="flex h-[78vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl bg-white shadow-xl sm:h-[580px] sm:rounded-2xl">
+            <div className="flex items-center justify-between border-b border-[#F1F5F9] px-4 py-3.5">
+              <div className="min-w-0">
+                <h3 className="truncate text-[15.5px] font-extrabold text-[#0F172A]">
+                  Nhắn tin đơn #{chatOrder.id}
+                </h3>
+                <p className="truncate text-[12px] text-[#64748B]">
+                  Khách: {chatOrder.customer || 'Khách hàng'} · Đồng bộ thời gian thực
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setChatOrder(null)}
+                className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#F1F5F9]"
+                aria-label="Đóng chat"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="flex-1 space-y-2.5 overflow-y-auto bg-[#F8FAFC] p-4">
+              {chatMsgs.length === 0 ? (
+                <div className="py-12 text-center text-[13px] text-[#64748B]">
+                  Chưa có tin nhắn nào. Hãy nhắn báo tiến độ món cho khách hoặc tài xế tại đây!
+                </div>
+              ) : (
+                chatMsgs.map((m) => {
+                  const isPartner = m.senderRole === 'partner';
+                  return (
+                    <div
+                      key={m.id}
+                      className={`flex flex-col ${isPartner ? 'items-end' : 'items-start'}`}
+                    >
+                      <div
+                        className={`max-w-[82%] rounded-2xl px-3.5 py-2 text-[13px] leading-relaxed ${
+                          isPartner
+                            ? 'rounded-br-sm bg-[#0052CC] text-white'
+                            : 'rounded-bl-sm border border-[#E2E8F0] bg-white text-[#0F172A]'
+                        }`}
+                      >
+                        {!isPartner && (
+                          <div className="mb-0.5 text-[11px] font-bold text-[#0052CC]">
+                            {m.senderRole === 'driver' ? 'Tài xế' : 'Khách hàng'} · {m.senderName}
+                          </div>
+                        )}
+                        <div>{m.text}</div>
+                      </div>
+                      <span className="mt-0.5 text-[10.5px] text-[#94A3B8] tabular-nums">
+                        {m.time}
+                      </span>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+
+            <div className="border-t border-[#E2E8F0] bg-white p-3">
+              <div className="mb-2 flex gap-1.5 overflow-x-auto pb-1">
+                {[
+                  'Quán đang chuẩn bị món cho bạn ạ!',
+                  'Đơn đã xong, đang chờ tài xế nhận lấy',
+                  'Quán đã gói riêng nước chấm giúp bạn nhé'
+                ].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => handleSendMerchantChat(preset)}
+                    className="shrink-0 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-[11.5px] font-semibold text-[#334155] hover:border-[#0052CC] hover:bg-[#EBF3FF]"
+                  >
+                    {preset}
+                  </button>
+                ))}
+              </div>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!chatInput.trim()) return;
+                  handleSendMerchantChat(chatInput);
+                  setChatInput('');
+                }}
+                className="flex items-center gap-2"
+              >
+                <input
+                  type="text"
+                  value={chatInput}
+                  onChange={(e) => setChatInput(e.target.value)}
+                  placeholder="Nhập tin nhắn gửi khách / tài xế..."
+                  className="min-h-[42px] flex-1 rounded-xl border border-[#CBD5E1] px-3.5 text-[13.5px] outline-none focus:border-[#0052CC]"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex h-[42px] items-center gap-1.5 rounded-xl bg-[#0052CC] px-4 text-[13px] font-bold text-white hover:bg-[#0041A8]"
+                >
+                  <Send className="h-4 w-4" />
+                  Gửi
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       )}

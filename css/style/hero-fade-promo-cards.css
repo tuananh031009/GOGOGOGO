@@ -3,10 +3,94 @@
         3) Thẻ "Quảng Cáo Cửa Hàng": ảnh món tiêu biểu thay logo.
    Nạp SAU food-hub.css trong index.html. */
 
-/* ---------- 1. HERO: fade in / fade out ---------- */
+/* ---------- 1. HERO: fade in / fade out (strict zero layout shift, GPU grid crossfade) ---------- */
 #hero .heroNav, #hero .heroDots { display: none !important; }
-#hero .heroIn > * { transition: opacity .35s ease !important; transform: none !important; }
-#hero .heroIn.swap > * { opacity: 0 !important; transform: none !important; }
+body.gx #food #hero {
+  --hh: 304px !important;
+  height: 304px !important;
+  min-height: 304px !important;
+  max-height: 304px !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: hidden !important;
+  contain: layout style paint;
+}
+body.gx #food #hero .hslide {
+  will-change: opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+body.gx #food #hero .heroIn {
+  padding: 0 28px !important;
+  margin: 0 auto !important;
+  width: 100%;
+  display: grid !important;
+  align-items: center !important;
+  transform: none !important;
+  transition: opacity .35s ease !important;
+}
+body.gx #food #hero .heroIn > .gnHeroLayer {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: opacity;
+  transform: translateZ(0);
+  transition: opacity .26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear .26s;
+}
+body.gx #food #hero .heroIn > .gnHeroLayer.on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity .46s cubic-bezier(0.22, 1, 0.36, 1) .10s, visibility 0s linear 0s;
+}
+body.gx #food #hero .heroIn > .gnHeroLayer *,
+body.gx #food #hero .heroIn > * {
+  transform: none !important;
+  animation: none !important;
+}
+body.gx #food #hero .gnHeroTitle,
+body.gx #food #hero #heroTitle {
+  font-size: clamp(26px, 2.8vw, 40px) !important;
+  line-height: 1.18 !important;
+  min-height: 2.4em !important;
+  margin: 0 0 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .35) !important;
+}
+body.gx #food #hero .gnHeroText,
+body.gx #food #hero #heroText {
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+  min-height: 46px !important;
+  margin: 0 0 18px !important;
+  color: rgba(255, 255, 255, .94) !important;
+}
+body.gx #food #hero .gnHeroCta,
+body.gx #food #hero .heroCta {
+  height: 50px !important;
+  min-height: 50px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+}
+body.gx #food #hero .heroBtn {
+  height: 46px !important;
+  min-height: 46px !important;
+  padding: 0 26px !important;
+  border-radius: 12px !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 8px 22px -8px rgba(0, 0, 0, .45) !important;
+}
 
 /* ---------- 2. "ĐẶT NGAY" ---------- */
 .gnAds { margin: 22px 0 6px; }

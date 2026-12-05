@@ -35,22 +35,46 @@ function initRailDrag() {
     let down = false, moved = false, sx = 0, sl = 0, lastX = 0, lastT = 0, v = 0, raf = 0;
     r.addEventListener("pointerdown", e => {
       if (e.pointerType !== "mouse") return;
-      cancelAnimationFrame(raf); down = true; moved = false; sx = lastX = e.clientX; sl = r.scrollLeft; lastT = performance.now(); v = 0;
+      cancelAnimationFrame(raf);
+      down = true; moved = false;
+      sx = lastX = e.clientX;
+      sl = r.scrollLeft;
+      lastT = performance.now();
+      v = 0;
     });
     window.addEventListener("pointermove", e => {
       if (!down) return;
       const dx = e.clientX - sx;
-      if (Math.abs(dx) > 5) { moved = true; r.classList.add("drag"); }
+      if (!moved && Math.abs(dx) > 4) {
+        moved = true;
+        r.classList.add("drag");
+        r.classList.add("is-drag");
+      }
       if (!moved) return;
       r.scrollLeft = sl - dx;
-      const now = performance.now(), dt = now - lastT || 1;
-      v = 0.8 * v + 0.2 * ((lastX - e.clientX) / dt); lastX = e.clientX; lastT = now;
+      const now = performance.now(), dt = Math.max(4, now - lastT);
+      v = 0.72 * v + 0.28 * ((lastX - e.clientX) / dt);
+      lastX = e.clientX;
+      lastT = now;
     });
     window.addEventListener("pointerup", () => {
-      if (!down) return; down = false;
-      if (!moved) return r.classList.remove("drag");
-      const glide = () => { r.scrollLeft += v * 16; v *= 0.94; if (Math.abs(v) > 0.02) raf = requestAnimationFrame(glide); else r.classList.remove("drag"); };
-      glide();
+      if (!down) return;
+      down = false;
+      if (!moved) {
+        r.classList.remove("drag", "is-drag");
+        return;
+      }
+      let vel = Math.max(-2.6, Math.min(2.6, v));
+      const glide = () => {
+        if (Math.abs(vel) > 0.03) {
+          r.scrollLeft += vel * 15;
+          vel *= 0.92;
+          raf = requestAnimationFrame(glide);
+        } else {
+          r.classList.remove("drag", "is-drag");
+        }
+      };
+      raf = requestAnimationFrame(glide);
     });
     r.addEventListener("dragstart", e => e.preventDefault());
     r.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);

@@ -325,7 +325,7 @@
 
   function injectExpressShortcut() {
     const quickGrid = document.getElementById('quick') || document.querySelector('.quick');
-    if (!quickGrid || document.getElementById('gonowExpressQuickBtn')) return;
+    if (!quickGrid || quickGrid.dataset.gnGrabQuick === '1' || document.getElementById('gonowExpressQuickBtn')) return;
 
     // Tự dựng nút (KHÔNG clone nút "Đồ ăn" nữa) để nhãn + hành động luôn đúng là "Giao hàng"
     const expressBtn = document.createElement('button');
@@ -358,7 +358,8 @@
 
   // Tự động khôi phục ngay lập tức nếu .quick bị render lại hoặc mạng tải chậm
   const quickObserver = new MutationObserver(() => {
-    if (document.querySelector('.quick') && !document.getElementById('gonowExpressQuickBtn')) {
+    const quickGrid = document.querySelector('.quick');
+    if (quickGrid && quickGrid.dataset.gnGrabQuick !== '1' && !document.getElementById('gonowExpressQuickBtn')) {
       injectExpressShortcut();
     }
   });

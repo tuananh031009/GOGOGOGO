@@ -24,6 +24,11 @@ import {
   subscribeRealtimeOrders,
   syncTripProgress
 } from '../services/realtimeDispatch';
+import {
+  ensureRealtimeChatRoom,
+  sendRealtimeChatMessage,
+  subscribeRealtimeRoomMessages
+} from '../../shared/realtimeChat';
 
 const DRIVERS_STORAGE_KEY = 'gonow_drivers';
 const ACTIVE_ACCOUNT_KEY = 'gonow_active_account_key';
@@ -317,7 +322,6 @@ export function useDriverStore() {
   activeTripRef.current = activeTrip;
   const completedIdsRef = useRef<Set<string>>(new Set(stats.history.map((h) => h.id)));
   const completingRef = useRef<boolean>(false);
-  const chatSeqRef = useRef<number>(0);
 
   useEffect(() => {
     stats.history.forEach((h) => completedIdsRef.current.add(h.id));
@@ -370,17 +374,15 @@ export function useDriverStore() {
       setActiveTrip({ ...target, status: 1, driverUid: fbUid || profile.id });
       setTripStep(1);
       setWaitTimerSec(180);
-      setChatMessages([
-        {
-          id: 'welcome-msg',
-          sender: 'customer',
-          text:
-            target.category === 'food'
-              ? `Chào tài xế, mình là ${target.customerName}. Nhờ bạn lấy giúp đơn nhé!`
-              : `Chào bạn, mình đang đợi ở ${target.pickupAddress}.`,
-          time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
-        }
-      ]);
+      void ensureRealtimeChatRoom({
+        roomId: `order_${target.id}`,
+        type: 'chat',
+        orderId: target.id,
+        title: `Đơn #${target.id} · ${target.serviceLabel}`,
+        subtitle: `Tài xế ${profile.name} · ${target.pickupAddress}`,
+        driverName: profile.name,
+        customerName: target.customerName
+      });
       setStats((s) => ({
         ...s,
         acceptedCount: s.acceptedCount + 1,
@@ -533,29 +535,50 @@ export function useDriverStore() {
     showToast('Đã trả chuyến về hàng chờ.');
   }, [activeTrip, fbUid, showToast]);
 
-  const sendChatMessage = useCallback((text: string) => {
-    const clean = text.trim();
-    if (!clean) return;
-    const nowTime = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-    const drvId = `drv-${Date.now()}-${++chatSeqRef.current}`;
-    setChatMessages((prev) => [
-      ...prev,
-      { id: drvId, sender: 'driver', text: clean, time: nowTime }
-    ]);
-    // Realistic quick customer acknowledgment
-    window.setTimeout(() => {
-      const cusId = `cus-${Date.now()}-${++chatSeqRef.current}`;
-      setChatMessages((prev) => [
-        ...prev,
-        {
-          id: cusId,
-          sender: 'customer',
-          text: 'Dạ ok bác tài, mình nhận được thông tin rồi ạ!',
-          time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
-        }
-      ]);
-    }, 1100);
-  }, []);
+  // Realtime room chat subscription (Driver <-> Customer <-> Partner)
+  useEffect(() => {
+    if (!activeTrip) {
+      setChatMessages([]);
+      return;
+    }
+    const roomId = `order_${activeTrip.id}`;
+    void ensureRealtimeChatRoom({
+      roomId,
+      type: 'chat',
+      orderId: activeTrip.id,
+      title: `Đơn #${activeTrip.id} · ${activeTrip.serviceLabel}`,
+      subtitle: `Tài xế ${profile?.name || 'GoNow'} · ${activeTrip.pickupAddress}`,
+      driverName: profile?.name || 'Tài xế GoNow',
+      customerName: activeTrip.customerName
+    });
+    const unsub = subscribeRealtimeRoomMessages(roomId, (msgs) => {
+      setChatMessages(
+        msgs.map((m) => ({
+          id: m.id,
+          sender: m.senderRole === 'driver' ? 'driver' : 'customer',
+          text: m.senderRole === 'partner' ? `[Quán: ${m.senderName}] ${m.text}` : m.text,
+          time: m.time
+        }))
+      );
+    });
+    return unsub;
+  }, [activeTrip, profile?.name]);
+
+  const sendChatMessage = useCallback(
+    (text: string) => {
+      const clean = text.trim();
+      const trip = activeTripRef.current;
+      if (!clean || !trip) return;
+      void sendRealtimeChatMessage(`order_${trip.id}`, {
+        senderRole: 'driver',
+        senderName: profile?.name || 'Tài xế GoNow',
+        text: clean,
+        roomTitle: `Đơn #${trip.id} · ${trip.serviceLabel}`,
+        roomSubtitle: `Tài xế ${profile?.name || 'GoNow'}`
+      });
+    },
+    [profile?.name]
+  );
 
   const topUpCreditWallet = useCallback(
     (amount: number) => {

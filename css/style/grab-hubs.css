@@ -1,0 +1,1431 @@
+/* Grab-Style Super-App Hubs: Đi Ăn Nhà Hàng + 7-Tab Detail (Dookki), Mall/Đi chợ, Quà tặng, Khách sạn */
+/* Anchored on GoNow Blue (#0052cc) with service-specific visual accents */
+
+#gnSvcOverlay.gnSvcOverlay--hub .gnSvcTop {
+  display: none !important;
+}
+
+#gnSvcOverlay.gnSvcOverlay--hub .gnSvcBody {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+@media (min-width: 821px) {
+  #gnSvcOverlay.gnSvcOverlay--hub .gnSvcShell {
+    max-width: 1020px;
+    height: min(93vh, 900px);
+  }
+}
+
+.gnHubScreen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  position: relative;
+  background: #ffffff;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+.gnHubScroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+}
+
+/* ---------- 1. Branded Hub Headers ---------- */
+.gnHubTop {
+  padding: 12px 16px 26px;
+  color: #ffffff;
+  position: relative;
+}
+
+.gnHubTop--dine {
+  background: linear-gradient(155deg, #072a5e 0%, #0041a8 52%, #0052cc 100%);
+}
+
+.gnHubTop--mall {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(251, 146, 60, 0.45) 0%, transparent 45%),
+    linear-gradient(150deg, #991b1b 0%, #dc2626 52%, #ea580c 100%);
+}
+
+.gnHubTop--gift {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(250, 204, 21, 0.25) 0%, transparent 42%),
+    linear-gradient(150deg, #1e1b4b 0%, #0041a8 55%, #0052cc 100%);
+}
+
+.gnHubTop--hotel {
+  background:
+    radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.35) 0%, transparent 45%),
+    linear-gradient(155deg, #072a5e 0%, #0369a1 55%, #0284c7 100%);
+}
+
+.gnHubNavRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.gnHubCircleBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+  position: relative;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.gnHubCircleBtn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.gnHubCircleBtn.is-active {
+  background: #ffffff;
+  color: #dc2626;
+}
+
+.gnHubCircleBtn .gnMiniBadge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #facc15;
+  color: #072a5e;
+  font-size: 10px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.gnHubLocWrap {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 2px 4px;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gnHubLocKicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.gnHubLocMain {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gnHubSearchPill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 14px;
+  background: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+}
+
+.gnHubSearchPill input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: #0f172a;
+}
+
+.gnHubSearchPill input::placeholder {
+  color: #94a3b8;
+}
+
+.gnHubClearBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 0;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.gnHubCampaignHero {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.gnHubCampaignCopy h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.gnHubCampaignCopy p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gnHubCampaignGo {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0052cc;
+  display: inline-grid;
+  place-items: center;
+  font-weight: 900;
+  border: 0;
+  cursor: pointer;
+}
+
+.gnHubCampaignSticker {
+  width: 96px;
+  height: 68px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  text-align: center;
+  padding: 6px;
+}
+
+.gnHubCampaignSticker small {
+  font-size: 10px;
+  font-weight: 800;
+  color: #fef08a;
+  text-transform: uppercase;
+}
+
+.gnHubCampaignSticker b {
+  font-size: 14px;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+/* White Curved Sheet Body */
+.gnHubSheetBody {
+  background: #ffffff;
+  border-radius: 22px 22px 0 0;
+  margin-top: -16px;
+  position: relative;
+  z-index: 2;
+  padding: 16px 16px 28px;
+}
+
+@media (min-width: 821px) {
+  .gnHubSheetBody {
+    padding: 20px 24px 32px;
+  }
+}
+
+/* ---------- 2. Sub-View Header (Collection & Filtered Lists) ---------- */
+.gnSubTopBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.gnSubBackBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  background: #f8fafc;
+  color: #0f172a;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+}
+
+.gnSubBackBtn:hover {
+  background: #e2e8f0;
+}
+
+.gnSubTopBar h2 {
+  margin: 0;
+  flex: 1;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- 3. Common Section Helpers & Photo Wrapper ---------- */
+.gnImgFrame {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e0ecff 0%, #f1f5f9 100%);
+}
+
+.gnImgFrame.h-100 {
+  width: 100%;
+  height: 100%;
+}
+
+.gnImgFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gnImgFallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px;
+  text-align: center;
+  color: #072a5e;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.gnImgFrame.is-fallback .gnImgFallback {
+  display: flex;
+}
+
+.gnImgFallback svg {
+  width: 38px;
+  height: 38px;
+  display: block;
+}
+
+.gnDividerHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 14px;
+}
+
+.gnDividerHead::before,
+.gnDividerHead::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e2e8f0;
+}
+
+.gnDividerHead span {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+/* ---------- 4. Dine Out Hub Elements ---------- */
+.gnDineSplitQuick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gnDineQuickCard {
+  border: 0;
+  border-radius: 16px;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.gnDineQuickCard:hover {
+  transform: translateY(-2px);
+}
+
+.gnDineQuickCard--rose {
+  background: linear-gradient(145deg, #fff1f2 0%, #ffe4e6 100%);
+}
+
+.gnDineQuickCard--amber {
+  background: linear-gradient(145deg, #fff7ed 0%, #ffedd5 100%);
+}
+
+.gnDineQuickCard svg {
+  width: 44px;
+  height: 44px;
+  display: block;
+  flex: none;
+  margin-bottom: 2px;
+}
+
+.gnDineQuickCard strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.gnDineQuickCard span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4-Col (Mobile) / 8-Col (Desktop) Circle Grid */
+.gnCircleGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 8px;
+}
+
+@media (min-width: 720px) {
+  .gnCircleGrid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+.gnCircleGrid--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px 6px;
+}
+
+.gnCircleItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  padding: 2px;
+  cursor: pointer;
+  text-align: center;
+  color: #0f172a;
+}
+
+.gnCircleThumb {
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+
+.gnCircleThumb > svg {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.gnCircleThumb--brand > svg {
+  width: 52px;
+  height: 52px;
+}
+
+.gnCircleItem.is-active .gnCircleThumb {
+  border: 2.5px solid #0052cc;
+  box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.18);
+}
+
+.gnCircleItem:hover .gnCircleThumb {
+  transform: translateY(-2px);
+}
+
+.gnCircleThumbBadge {
+  position: absolute;
+  top: -5px;
+  right: -4px;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  line-height: 1.1;
+}
+
+.gnCircleLabel {
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1e293b;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.gnUiSvg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  vertical-align: middle;
+}
+
+.gnUiSvg svg {
+  display: block;
+}
+
+/* Flash Sale Section */
+.gnFlashBand {
+  margin: 18px -16px 14px;
+  padding: 16px;
+  background: linear-gradient(125deg, #f97316 0%, #fb923c 42%, #ffedd5 100%);
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+@media (min-width: 821px) {
+  .gnFlashBand {
+    margin: 18px 0 14px;
+    border-radius: 20px;
+  }
+}
+
+.gnFlashBand::-webkit-scrollbar {
+  display: none;
+}
+
+.gnFlashTimerCol {
+  flex: 0 0 132px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+  padding: 6px 4px;
+}
+
+.gnFlashSticker {
+  display: inline-block;
+  background: #431407;
+  color: #fef08a;
+  font-size: 15px;
+  font-weight: 900;
+  font-style: italic;
+  padding: 4px 10px;
+  border-radius: 8px;
+  transform: rotate(-3deg);
+  width: fit-content;
+  margin-bottom: 4px;
+}
+
+.gnFlashDigits {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 900;
+  font-size: 13px;
+}
+
+.gnFlashDigits span {
+  background: #431407;
+  color: #ffffff;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.gnFlashCard {
+  flex: 0 0 246px;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.gnFlashImg {
+  height: 112px;
+  width: 100%;
+}
+
+.gnFlashOffTag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #ea580c;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.gnFlashCardBody {
+  padding: 10px 12px 12px;
+}
+
+.gnFlashCardBody b {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gnFlashPriceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gnFlashPriceRow strong {
+  font-size: 15px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.gnFlashPriceRow s {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* Filter Chip Bar */
+.gnFilterBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 12px;
+  scrollbar-width: none;
+}
+
+.gnFilterBar::-webkit-scrollbar {
+  display: none;
+}
+
+.gnFilterChip {
+  flex: none;
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gnFilterChip.active {
+  background: #0052cc;
+  border-color: #0052cc;
+  color: #ffffff;
+}
+
+.gnFilterNewTag {
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+/* Fine Dining Banner inside Dine Out */
+.gnFineBanner {
+  border-radius: 18px;
+  padding: 16px;
+  background: linear-gradient(135deg, #072a5e 0%, #0052cc 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.gnFineBanner h3 {
+  margin: 0 0 10px;
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.gnFineBannerBtn {
+  background: #ffffff;
+  color: #0052cc;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gnFineBannerThumb {
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  flex: none;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+/* Restaurant Photo Cards (Dookki, Kichi Kichi, etc.) */
+.gnVenueFeed {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 720px) {
+  .gnVenueFeed {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.gnVenueCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.gnVenueCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+}
+
+.gnVenueMedia {
+  height: 196px;
+  cursor: pointer;
+}
+
+.gnVenueBookingBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gnVenueHeartBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(15, 23, 42, 0.45);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.gnVenueHeartBtn.is-fav {
+  background: #ffffff;
+  color: #e11d48;
+}
+
+.gnVenueRightPromo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 34px;
+  width: 112px;
+  background: linear-gradient(180deg, rgba(0, 82, 204, 0.94), rgba(234, 88, 12, 0.94));
+  color: #ffffff;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.gnVenueRightPromo small {
+  font-size: 10px;
+  font-weight: 700;
+  color: #fef08a;
+}
+
+.gnVenueRightPromo b {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.05;
+  margin: 2px 0;
+}
+
+.gnVenueRightPromo span {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.gnVenueOrangeBar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #ea580c 0%, #f97316 100%);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-top-right-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 92%;
+}
+
+.gnVenueInfo {
+  padding: 12px 14px 14px;
+  cursor: pointer;
+}
+
+.gnVenueTitle {
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.gnVenueMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+}
+
+.gnVenueMeta .gnStar {
+  color: #eab308;
+}
+
+/* ---------- 5. 7-Tab Restaurant Detail View (Dookki Blueprint) ---------- */
+.gnVdHero {
+  position: relative;
+  height: 236px;
+  background: #0f172a;
+}
+
+@media (min-width: 821px) {
+  .gnVdHero {
+    height: 280px;
+  }
+}
+
+.gnVdHeroTopBtns {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 4;
+}
+
+.gnVdHeroPillBtn {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(15, 23, 42, 0.56);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.gnVdGalleryTrigger {
+  position: absolute;
+  right: 12px;
+  bottom: 28px;
+  z-index: 4;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gnVdSummaryCard {
+  position: relative;
+  z-index: 5;
+  margin-top: -18px;
+  background: #ffffff;
+  border-radius: 20px 20px 0 0;
+  padding: 18px 16px 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.gnVdHeadRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gnVdHeadRow h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.gnVdShareBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0052cc;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+}
+
+.gnVdBranchSelect {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px 4px 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.gnVdMetaGrid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.gnVdMapChip {
+  flex: none;
+  width: 102px;
+  height: 60px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background:
+    linear-gradient(135deg, rgba(235, 243, 255, 0.85), rgba(219, 234, 254, 0.85)),
+    repeating-linear-gradient(45deg, #cbd5e1 0 1px, transparent 1px 14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gnVdMapChip span {
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+}
+
+/* Sticky 7-Tab Navigation */
+.gnVdTabs {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 0 12px;
+  scrollbar-width: none;
+}
+
+.gnVdTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.gnVdTabBtn {
+  flex: none;
+  padding: 12px 10px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #64748b;
+  border-bottom: 2.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gnVdTabBtn.active {
+  color: #0052cc;
+  border-bottom-color: #0052cc;
+}
+
+.gnVdSection {
+  padding: 18px 16px;
+  border-bottom: 8px solid #f1f5f9;
+}
+
+.gnVdSecHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.gnVdSecHead h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.gnVdArrowBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 0;
+  background: #eff6ff;
+  color: #0052cc;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* Voucher Box inside Detail */
+.gnVdVoucherCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #fed7aa;
+  background: #fff7ed;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.gnVdVoucherCard.selected {
+  border-color: #0052cc;
+  background: #ebf3ff;
+}
+
+.gnVdMenuThumbCard {
+  width: 132px;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gnVdMenuThumbBox {
+  width: 132px;
+  height: 152px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.gnVdMenuPagesTag {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.8);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+/* Reviews Horizontal Rail */
+.gnVdRevRail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.gnVdRevRail::-webkit-scrollbar {
+  display: none;
+}
+
+.gnVdRevCard {
+  flex: 0 0 264px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+/* Gallery 2+3 Mosaic */
+.gnVdPhotoMosaic {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gnVdMosaicTop {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.gnVdMosaicTop .gnImgFrame {
+  height: 162px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.gnVdMosaicBot {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.gnVdMosaicBot .gnImgFrame {
+  height: 108px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.gnVdPhotoMoreOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.56);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+}
+
+/* Moments Row */
+.gnVdMomentRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.gnVdMomentThumb {
+  width: 96px;
+  height: 96px;
+  border-radius: 12px;
+  flex: none;
+}
+
+/* About Interactive Map */
+.gnVdAboutMap {
+  width: 100%;
+  height: 170px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  margin-bottom: 12px;
+  z-index: 1;
+}
+
+.gnVdInfoRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13.5px;
+  color: #1e293b;
+}
+
+.gnVdStickyFoot {
+  position: sticky;
+  bottom: 0;
+  z-index: 18;
+  background: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gnVdApplyBtn {
+  flex: 1;
+  height: 48px;
+  border-radius: 999px;
+  border: 0;
+  background: #0052cc;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gnVdApplyBtn:hover {
+  background: #0041a8;
+}
+
+/* ---------- 6. GoMall & Mart Storefront ---------- */
+.gnMallCardsRail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+
+.gnMallCardsRail::-webkit-scrollbar {
+  display: none;
+}
+
+.gnMallPromoTile {
+  flex: 0 0 132px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 12px 10px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.gnMallPromoTile svg {
+  width: 42px;
+  height: 42px;
+  display: block;
+  flex: none;
+}
+
+.gnMallPromoTile strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.gnMallPromoTile span {
+  font-size: 11.5px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.gnMallProdGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .gnMallProdGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.gnMallSkuCard {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gnMallSkuPhoto {
+  height: 136px;
+}
+
+.gnMallShipBadge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  background: #0052cc;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.gnMallKicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #ea580c;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- 7. Lightbox & Drawer inside Hubs ---------- */
+.gnLightboxWrap {
+  position: fixed;
+  inset: 0;
+  z-index: 10060;
+  background: rgba(15, 23, 42, 0.94);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  color: #ffffff;
+}
+
+.gnLightboxWrap[hidden] {
+  display: none !important;
+}
+
+.gnLightboxStage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 0;
+}
+
+.gnLightboxStage img {
+  max-width: 100%;
+  max-height: 74vh;
+  border-radius: 16px;
+  object-fit: contain;
+}
+
+.gnLightboxNav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.gnLightboxNav.prev {
+  left: 8px;
+}
+
+.gnLightboxNav.next {
+  right: 8px;
+}
