@@ -25,18 +25,24 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
 
       - name: Build driver and partner bundles
         run: npm run build
 
       - name: Assemble static site in dist
         run: |
-          cp index.html admin.html .nojekyll dist/
-          cp -r css js images video dist/
+          cp -f index.html admin.html .nojekyll dist/
+          for dir in css js images video; do
+            if [ -d "$dir" ]; then cp -r "$dir" dist/; fi
+          done
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
