@@ -20,20 +20,20 @@ const pic = (src, cls, icon = "") => `<span class="${cls}"><img src="${src}" alt
 window.gnAttachMapTiles = function (map, opts) {
   if (!map || typeof L === "undefined") return null;
   const maxZoom = (opts && opts.maxZoom) || 19;
-  const primaryUrl = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
-  const osmUrl = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+  const osmUrl = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+  const fallbackUrl = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
   let switched = false;
   let errCount = 0;
-  const layer = L.tileLayer(primaryUrl, {
-    subdomains: "abcd",
+  const layer = L.tileLayer(osmUrl, {
+    subdomains: "abc",
     maxZoom: maxZoom,
-    attribution: (opts && opts.attribution) || "© OpenStreetMap © CARTO"
+    attribution: (opts && opts.attribution) || "© OpenStreetMap contributors"
   }).addTo(map);
   layer.on("tileerror", function () {
     errCount += 1;
-    if (!switched && errCount >= 3) {
+    if (!switched && errCount >= 4) {
       switched = true;
-      try { layer.setUrl(osmUrl); } catch {}
+      try { layer.setUrl(fallbackUrl); } catch {}
     }
   });
   return layer;

@@ -41,7 +41,7 @@ const INITIAL_DRAFT: StoreDraft = {
   openTime: '07:00',
   closeTime: '22:00',
   prepMinutes: 15,
-  coverImg: '/images/hero/1.jpg',
+  coverImg: 'images/hero/1.jpg',
   promoBadge: 'Giảm 20% món đầu',
   bankName: 'Vietcombank',
   bankAccount: '',
@@ -137,7 +137,7 @@ export const MerchantOnboarding: React.FC<MerchantOnboardingProps> = ({
           </div>
 
           <a
-            href="/index.html"
+            href="index.html"
             className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-[13px] font-bold text-[#334155] transition hover:bg-[#F8FAFC]"
           >
             <ArrowLeft className="h-4 w-4" />

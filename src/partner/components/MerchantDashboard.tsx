@@ -85,7 +85,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
   const [dishPrice, setDishPrice] = useState('45000');
   const [dishOldPrice, setDishOldPrice] = useState('');
   const [dishGroup, setDishGroup] = useState('Thực đơn quán');
-  const [dishImg, setDishImg] = useState('/images/cat/1.jpg');
+  const [dishImg, setDishImg] = useState('images/cat/1.jpg');
   const [dishDesc, setDishDesc] = useState('');
 
   // Profile form state synced to shop
@@ -101,7 +101,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
     closeTime: shop.closeTime || '22:00',
     prepMinutes: shop.prepMinutes || 15,
     promoBadge: shop.promoBadge || '',
-    coverImg: shop.coverImg || '/images/hero/1.jpg'
+    coverImg: shop.coverImg || 'images/hero/1.jpg'
   });
 
   const stats = useMemo(() => {
@@ -168,7 +168,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
     setDishPrice('45000');
     setDishOldPrice('');
     setDishGroup('Thực đơn quán');
-    setDishImg('/images/cat/1.jpg');
+    setDishImg('images/cat/1.jpg');
     setDishDesc('');
     setShowAddModal(true);
   };
@@ -180,7 +180,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
     setDishPrice(String(item.price));
     setDishOldPrice(item.oldPrice ? String(item.oldPrice) : '');
     setDishGroup(item.menuGroup || 'Thực đơn quán');
-    setDishImg(item.img || '/images/cat/1.jpg');
+    setDishImg(item.img || 'images/cat/1.jpg');
     setDishDesc(item.desc || '');
     setShowAddModal(true);
   };
@@ -198,7 +198,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
         price: priceNum,
         oldPrice: oldNum > priceNum ? oldNum : undefined,
         menuGroup: dishGroup,
-        img: dishImg.trim() || '/images/cat/1.jpg',
+        img: dishImg.trim() || 'images/cat/1.jpg',
         desc: dishDesc.trim()
       });
     } else {
@@ -208,7 +208,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
         price: priceNum,
         oldPrice: oldNum > priceNum ? oldNum : undefined,
         menuGroup: dishGroup,
-        img: dishImg.trim() || '/images/cat/1.jpg',
+        img: dishImg.trim() || 'images/cat/1.jpg',
         desc: dishDesc.trim()
       });
     }
@@ -437,7 +437,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
 
         <div className="space-y-2 border-t border-[#F1F5F9] p-4">
           <a
-            href="/index.html"
+            href="index.html"
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-white px-3 py-2 text-[12.5px] font-bold text-[#334155] transition hover:bg-[#F8FAFC]"
           >
             <ExternalLink className="h-3.5 w-3.5" />
@@ -632,7 +632,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                           + Thêm món mới
                         </button>
                         <a
-                          href="/index.html"
+                          href="index.html"
                           className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-[13px] font-bold text-[#334155]"
                         >
                           Mở trang khách hàng
@@ -654,7 +654,7 @@ export const MerchantDashboard: React.FC<MerchantDashboardProps> = ({
                     prepMinutes={shop.prepMinutes}
                     openTime={shop.openTime}
                     closeTime={shop.closeTime}
-                    coverImg={shop.coverImg || '/images/hero/1.jpg'}
+                    coverImg={shop.coverImg || 'images/hero/1.jpg'}
                     promoBadge={shop.promoBadge}
                     isOpen={isStoreOpen}
                   />

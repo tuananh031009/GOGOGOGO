@@ -65,7 +65,7 @@ export const DriverOnboarding: React.FC<DriverOnboardingProps> = ({
       <div className="bg-[#0052CC] text-white px-4 pt-4 pb-5 shrink-0">
         <div className="flex items-center justify-between mb-3">
           <a
-            href="/index.html"
+            href="index.html"
             className="sm:hidden inline-flex items-center gap-1 text-xs font-semibold text-white/90 py-1.5"
           >
             <ArrowLeft className="w-4 h-4" />

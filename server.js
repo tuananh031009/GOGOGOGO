@@ -69,7 +69,7 @@ async function startServer() {
 
   // Serve built assets in production
   if (isProd) {
-    app.use('/assets', express.static(path.join(__dirname, 'dist', 'assets')));
+    app.use(['/assets', '/driver/assets', '/partner/assets'], express.static(path.join(__dirname, 'dist', 'assets')));
   }
 
   // Existing GoNow customer and admin routes
@@ -81,7 +81,7 @@ async function startServer() {
   });
 
   app.use('/css', express.static(path.join(__dirname, 'css')));
-  app.use('/js', express.static(path.join(__dirname, 'js')));
+  app.use(['/js', '/driver/js', '/partner/js'], express.static(path.join(__dirname, 'js')));
   app.use('/images', express.static(path.join(__dirname, 'images')));
   app.use('/video', express.static(path.join(__dirname, 'video')));
 

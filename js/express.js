@@ -691,9 +691,9 @@
     const isDrop = state.mapTarget === 'dropoff';
     const pt = state.step === 'step2_map' ? state.tempPin : (isDrop ? state.dropoff : state.pickup);
 
-    mapInstance = L.map(el, { zoomControl: false }).setView([pt.lat, pt.lng], 16);
-    if (typeof window.gnAttachMapTiles === 'function') window.gnAttachMapTiles(mapInstance, { maxZoom: 19, attribution: '© OpenStreetMap © CARTO' });
-    else L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19, attribution: '© OpenStreetMap © CARTO' }).addTo(mapInstance);
+    mapInstance = L.map(el, { zoomControl: false }).setView([pt.lat, pt.lng], 15);
+    if (typeof window.gnAttachMapTiles === 'function') window.gnAttachMapTiles(mapInstance, { maxZoom: 19, attribution: '© OpenStreetMap contributors' });
+    else L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { subdomains: 'abc', maxZoom: 19, attribution: '© OpenStreetMap contributors' }).addTo(mapInstance);
 
     const pinIcon = L.divIcon({
       className: '',

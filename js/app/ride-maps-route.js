@@ -142,13 +142,15 @@ async function initOsmMap() {
   gm.st = "loading"; mapMsg("Đang tải bản đồ…");
   try {
     await loadLeaflet();
-    gm.map = L.map("map", { zoomControl: true }).setView([10.7769, 106.7009], 13);
-    if (typeof window.gnAttachMapTiles === "function") window.gnAttachMapTiles(gm.map, { maxZoom: 19, attribution: "© OpenStreetMap © CARTO" });
-    else L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, attribution: "© OpenStreetMap © CARTO" }).addTo(gm.map);
+    const mapHostEl = document.getElementById("map");
+    if (!mapHostEl || mapHostEl.offsetParent === null) { gm.st = "idle"; mapMsg(""); return; }
+    gm.map = L.map("map", { zoomControl: true }).setView([10.7769, 106.7009], 15);
+    if (typeof window.gnAttachMapTiles === "function") window.gnAttachMapTiles(gm.map, { maxZoom: 19, attribution: "© OpenStreetMap contributors" });
+    else L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { subdomains: "abc", maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(gm.map);
     gm.map.on("click", e => pickOnMap(e.latlng));
     gm.st = "ready"; mapMsg("");
     setTimeout(() => gm.map.invalidateSize(), 60);
-    if (!gm.autoLocated && !trip.fromLoc) { gm.autoLocated = true; locateMe(true); }   // tự hỏi vị trí hiện tại
+    if (!gm.autoLocated && !trip.fromLoc && !document.getElementById("rideFlowBox")) { gm.autoLocated = true; locateMe(true); }   // tự hỏi vị trí hiện tại
   } catch (err) {
     console.error("Bản đồ lỗi:", err);
     gm.st = "failed"; setRideMode("legacy"); toast("Chưa tải được bản đồ (kiểm tra mạng). Đang dùng chế độ chọn quận.");

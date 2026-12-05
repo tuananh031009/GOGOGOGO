@@ -12,7 +12,7 @@ export const MobilePhoneFrame: React.FC<MobilePhoneFrameProps> = ({ children, to
       {/* Desktop helper bar outside the 9:16 frame for seamless navigation to Customer / Admin */}
       <div className="hidden sm:flex items-center justify-between w-full max-w-[405px] mb-2.5 px-1 text-xs font-semibold text-slate-600">
         <a
-          href="/index.html"
+          href="index.html"
           className="inline-flex items-center gap-1.5 hover:text-[#0052CC] transition-colors py-1"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
@@ -23,7 +23,7 @@ export const MobilePhoneFrame: React.FC<MobilePhoneFrameProps> = ({ children, to
           <span>GoNow Driver · 9:16</span>
         </div>
         <a
-          href="/admin.html"
+          href="admin.html"
           className="hover:text-[#0052CC] transition-colors py-1"
         >
           Admin
