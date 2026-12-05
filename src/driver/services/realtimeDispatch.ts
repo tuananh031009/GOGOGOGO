@@ -33,8 +33,10 @@ interface RawGoNowOrder {
   storeName?: string;
   from?: string;
   to?: string;
-  pickup?: { name?: string; address?: string };
-  dropoff?: { name?: string; address?: string };
+  pickup?: { name?: string; address?: string; lat?: number; lng?: number };
+  dropoff?: { name?: string; address?: string; lat?: number; lng?: number };
+  fromLoc?: { lat?: number; lng?: number };
+  toLoc?: { lat?: number; lng?: number };
   service?: string;
   serviceName?: string;
   driverUid?: string;
@@ -52,6 +54,18 @@ function hashCoords(seedStr: string, offset: number): { x: number; y: number } {
   const x = 18 + ((hash + offset * 37) % 64);
   const y = 20 + (((hash >> 2) + offset * 53) % 58);
   return { x, y };
+}
+
+function coordsToHcmcLatLng(coords: { x: number; y: number }): { lat: number; lng: number } {
+  const lat = 10.815 - (coords.y / 100) * 0.08;
+  const lng = 106.645 + (coords.x / 100) * 0.095;
+  return { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
+}
+
+function validLatLng(pt?: { lat?: number; lng?: number } | null): { lat: number; lng: number } | null {
+  if (!pt || typeof pt.lat !== 'number' || typeof pt.lng !== 'number') return null;
+  if (!Number.isFinite(pt.lat) || !Number.isFinite(pt.lng)) return null;
+  return { lat: pt.lat, lng: pt.lng };
 }
 
 function inferCategory(raw: RawGoNowOrder): ServiceCategory {
@@ -108,6 +122,11 @@ export function normalizeGoNowOrder(raw: RawGoNowOrder, source: 'firestore' | 'l
   const totalDistanceKm = rawKmMatch ? Number(rawKmMatch[1]) : 3.8;
   const pickupDistanceKm = Number((0.4 + ((id.charCodeAt(id.length - 1) || 5) % 8) * 0.1).toFixed(1));
 
+  const pickupCoords = hashCoords(id, 1);
+  const dropoffCoords = hashCoords(id, 2);
+  const pickupLatLng = validLatLng(raw.fromLoc) || validLatLng(raw.pickup) || coordsToHcmcLatLng(pickupCoords);
+  const dropoffLatLng = validLatLng(raw.toLoc) || validLatLng(raw.dropoff) || coordsToHcmcLatLng(dropoffCoords);
+
   return {
     id,
     source,
@@ -128,8 +147,10 @@ export function normalizeGoNowOrder(raw: RawGoNowOrder, source: 'firestore' | 'l
     driverUid: raw.driverUid,
     cancelled: Boolean(raw.cancelled),
     ts: Number(raw.ts || Date.now()),
-    pickupCoords: hashCoords(id, 1),
-    dropoffCoords: hashCoords(id, 2)
+    pickupCoords,
+    dropoffCoords,
+    pickupLatLng,
+    dropoffLatLng
   };
 }
 

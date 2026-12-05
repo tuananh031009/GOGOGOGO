@@ -8,7 +8,8 @@ export const HEATMAP_ZONES: HeatmapZone[] = [
     multiplier: 1.5,
     x: 48,
     y: 46,
-    radius: 54
+    radius: 54,
+    latLng: { lat: 10.7725, lng: 106.698 }
   },
   {
     id: 'hm-bt',
@@ -17,7 +18,8 @@ export const HEATMAP_ZONES: HeatmapZone[] = [
     multiplier: 1.8,
     x: 74,
     y: 28,
-    radius: 48
+    radius: 48,
+    latLng: { lat: 10.7949, lng: 106.7218 }
   },
   {
     id: 'hm-q3',
@@ -26,7 +28,8 @@ export const HEATMAP_ZONES: HeatmapZone[] = [
     multiplier: 1.3,
     x: 27,
     y: 35,
-    radius: 44
+    radius: 44,
+    latLng: { lat: 10.7826, lng: 106.6959 }
   }
 ];
 
@@ -119,6 +122,8 @@ interface MockScenario {
   surgeMultiplier?: number;
   pickupCoords: { x: number; y: number };
   dropoffCoords: { x: number; y: number };
+  pickupLatLng: { lat: number; lng: number };
+  dropoffLatLng: { lat: number; lng: number };
   items?: { name: string; qty: number; price: number; note?: string }[];
   packageNote?: string;
 }
@@ -138,7 +143,9 @@ const SCENARIOS: MockScenario[] = [
     customerPhone: '0908 412 889',
     surgeMultiplier: 1.5,
     pickupCoords: { x: 48, y: 52 },
-    dropoffCoords: { x: 75, y: 27 }
+    dropoffCoords: { x: 75, y: 27 },
+    pickupLatLng: { lat: 10.774, lng: 106.7037 },
+    dropoffLatLng: { lat: 10.7947, lng: 106.7215 }
   },
   {
     category: 'food',
@@ -155,6 +162,8 @@ const SCENARIOS: MockScenario[] = [
     surgeMultiplier: 1.3,
     pickupCoords: { x: 32, y: 24 },
     dropoffCoords: { x: 56, y: 31 },
+    pickupLatLng: { lat: 10.7943, lng: 106.6741 },
+    dropoffLatLng: { lat: 10.7995, lng: 106.6873 },
     items: [
       { name: 'Cơm tấm sườn bì chả đặc biệt', qty: 2, price: 68000, note: 'Thêm mỡ hành, ít cay' },
       { name: 'Canh khổ qua nhồi thịt', qty: 1, price: 25000 },
@@ -175,7 +184,9 @@ const SCENARIOS: MockScenario[] = [
     customerPhone: '0918 654 210',
     surgeMultiplier: 1.5,
     pickupCoords: { x: 46, y: 48 },
-    dropoffCoords: { x: 52, y: 80 }
+    dropoffCoords: { x: 52, y: 80 },
+    pickupLatLng: { lat: 10.772, lng: 106.6981 },
+    dropoffLatLng: { lat: 10.7408, lng: 106.7021 }
   },
   {
     category: 'food',
@@ -191,6 +202,8 @@ const SCENARIOS: MockScenario[] = [
     customerPhone: '0979 305 118',
     pickupCoords: { x: 54, y: 49 },
     dropoffCoords: { x: 24, y: 44 },
+    pickupLatLng: { lat: 10.7748, lng: 106.7042 },
+    dropoffLatLng: { lat: 10.7711, lng: 106.6812 },
     items: [
       { name: 'Trà đào cam sả (Size L)', qty: 2, price: 55000, note: 'Ít đá' },
       { name: 'Trà sữa Oolong (Size M)', qty: 1, price: 48000, note: '70% đường' }
@@ -210,7 +223,9 @@ const SCENARIOS: MockScenario[] = [
     customerPhone: '0903 884 721',
     packageNote: 'Hồ sơ hợp đồng niêm phong • Giao tận tay lễ tân tầng 5',
     pickupCoords: { x: 20, y: 26 },
-    dropoffCoords: { x: 52, y: 40 }
+    dropoffCoords: { x: 52, y: 40 },
+    pickupLatLng: { lat: 10.8012, lng: 106.6524 },
+    dropoffLatLng: { lat: 10.7812, lng: 106.7016 }
   }
 ];
 
@@ -260,6 +275,8 @@ export function createSimulatedOrder(
     ts: Date.now(),
     surgeMultiplier: pick.surgeMultiplier,
     pickupCoords: pick.pickupCoords,
-    dropoffCoords: pick.dropoffCoords
+    dropoffCoords: pick.dropoffCoords,
+    pickupLatLng: pick.pickupLatLng,
+    dropoffLatLng: pick.dropoffLatLng
   };
 }

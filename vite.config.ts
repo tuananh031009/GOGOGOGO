@@ -45,6 +45,7 @@ export default defineConfig(({ command }) => ({
       'react/jsx-runtime',
       'react/jsx-dev-runtime',
       'lucide-react',
+      'leaflet',
       'firebase/app',
       'firebase/auth',
       'firebase/firestore'

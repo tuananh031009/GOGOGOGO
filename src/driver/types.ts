@@ -6,6 +6,11 @@ export type DriverTab = 'home' | 'earnings' | 'rewards' | 'account';
 
 export type TripStep = 1 | 2 | 3 | 4;
 
+export interface LatLng {
+  lat: number;
+  lng: number;
+}
+
 export interface VehicleSpec {
   plate: string;
   model: string;
@@ -56,6 +61,8 @@ export interface DriverOrder {
   surgeMultiplier?: number;
   pickupCoords: { x: number; y: number };
   dropoffCoords: { x: number; y: number };
+  pickupLatLng?: LatLng;
+  dropoffLatLng?: LatLng;
 }
 
 export interface TripHistoryEntry {
@@ -97,4 +104,5 @@ export interface HeatmapZone {
   x: number;
   y: number;
   radius: number;
+  latLng?: LatLng;
 }
