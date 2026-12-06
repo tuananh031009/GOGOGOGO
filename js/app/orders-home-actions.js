@@ -192,7 +192,7 @@ const actions = {
     rfl.step = "search"; rfl.focus = "dropoff"; rfl.query = ""; rfl.dropoff = null;   // vào thẳng bước chọn điểm đến
     showTab("ride"); renderRide(); window.scrollTo({ top: 0, behavior: "smooth" });
   },
-  toPromos: () => { showTab("food"); goto("#promosHead"); },
+  toPromos: () => { showTab("food"); goto(document.getElementById("gnAds") ? "#gnAds" : "#moreStores"); },
   toStores: () => { showTab("food"); goto("#moreStores"); },
   tab: id => { showTab(id); window.scrollTo({ top: 0 }); },
   go: url => { location.href = url; },

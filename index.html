@@ -83,7 +83,6 @@
       <button data-tab="orders">Đơn hàng của bạn</button>
       <button data-tab="account" id="navAccount" hidden>Tài khoản</button>
       <button data-act="location">Khu vực <em id="navLoc">Quận 1</em></button>
-      <button data-act="toPromos">Ưu đãi hôm nay</button>
       <a class="navLinkA" href="driver.html">Trở thành tài xế</a>
       <a class="navLinkA" href="partner.html">Đăng ký nhà hàng đối tác</a>
       <button data-act="toFaq">Câu hỏi thường gặp</button>
@@ -105,17 +104,6 @@
       <button class="heroNav prev" data-act="heroPrev" aria-label="Slide trước" hidden>‹</button>
       <button class="heroNav nxt" data-act="heroNext" aria-label="Slide kế tiếp" hidden>›</button>
       <div class="heroDots" id="heroDots" hidden></div>
-    </div>
-
-    <div class="gnLocSubBar">
-      <button type="button" class="gnLocSubBtn" data-act="location">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="#0052cc" aria-hidden="true"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
-        <span id="locTextSub">Quận 1, TP.HCM</span>
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <button type="button" class="gnLocSubBtn" data-act="openCart" aria-label="Mở giỏ hàng">
-        <span>Giỏ hàng (<b id="gnMobileCartCount">0</b>)</span>
-      </button>
     </div>
 
     <div class="wrap">
@@ -154,6 +142,8 @@
 
       <!-- Neo DOM ẩn để các module JS cũ không bị lỗi null khi bỏ "Hôm nay ăn gì?" và "Toàn bộ thực đơn" -->
       <div hidden aria-hidden="true" style="display:none!important">
+        <span id="locTextSub">Quận 1, TP.HCM</span>
+        <b id="gnMobileCartCount">0</b>
         <div id="cats"></div>
         <h2 id="foodList"></h2>
         <div id="fbar">
@@ -166,13 +156,8 @@
         <select id="price"><option value="0">0</option></select>
         <input type="checkbox" id="onlyFav">
         <div id="foodGrid"></div>
-      </div>
-
-      <div class="secHead"><h2 id="promosHead">Ưu đãi hôm nay</h2></div>
-      <p class="sub">Món điểm cao nhất. Nhập <b>FOOD10</b> hoặc <b>FREESHIP</b> khi thanh toán.</p>
-      <div class="railWrap">
-        <div id="promos" class="rail"></div>
-        <button class="next" data-act="slide" data-id="promos" aria-label="Xem thêm món">›</button>
+        <h2 id="promosHead"></h2>
+        <div id="promos"></div>
       </div>
 
       <div class="secHead"><h2 id="moreStores">Quảng Cáo Cửa Hàng</h2></div>

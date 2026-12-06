@@ -1,123 +1,141 @@
-/* [AI] Giao diện Hoạt động/Đơn hàng kiểu Grab và popup theo dõi tài xế.
-   Tách từ style.css (dòng 3176–3390). Nạp theo đúng thứ tự trong index.html (thứ tự quyết định kết quả CSS). */
-/* ================== GIAO DIỆN HOẠT ĐỘNG / ĐƠN HÀNG CHUẨN GRAB ================== */
+/* Giao diện Hoạt động chuẩn Grab (GoNow Blue) + Theo dõi tiến độ tài xế thời gian thực */
+
 .gnActShell {
   max-width: 820px;
-  margin: 0 auto 36px;
+  margin: 0 auto 44px;
   padding: 6px 0;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
 }
+
 .gnActTopBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
+
 .gnActTitle {
   margin: 0;
-  font-size: 22px;
-  font-weight: 800;
+  font-size: 24px;
+  font-weight: 900;
   color: #0f172a;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
+
 .gnActSub {
   margin: 3px 0 0;
   font-size: 13px;
-  color: #6b7280;
+  font-weight: 500;
+  color: #64748b;
 }
 
-/* Nút Lịch sử góc trên bên phải */
 .gnHistToggleBtn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: #f3f4f6;
-  color: #1f2937;
-  border: 1.5px solid #e5e7eb;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1.5px solid #cbd5e1;
   border-radius: 999px;
-  padding: 8px 15px;
-  font-size: 13.5px;
-  font-weight: 700;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 800;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
   white-space: nowrap;
+  transition: all 0.16s ease;
 }
+
 .gnHistToggleBtn:hover {
   background: #ebf3ff;
-  border-color: #bfdbfe;
+  border-color: #0052cc;
   color: #0052cc;
-  transform: translateY(-1px);
 }
+
 .gnHistToggleBtn.is-active {
   background: #0052cc;
   border-color: #0052cc;
   color: #ffffff;
-  box-shadow: 0 6px 16px rgba(0, 82, 204, 0.28);
+  box-shadow: 0 6px 16px rgba(0, 82, 204, 0.25);
 }
+
 .gnHistCnt {
-  background: rgba(0, 0, 0, 0.08);
+  background: #f1f5f9;
+  color: #0f172a;
   padding: 1px 7px;
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 800;
-}
-.gnHistToggleBtn.is-active .gnHistCnt {
-  background: rgba(255, 255, 255, 0.25);
-  color: #fff;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Thanh phân loại: Tất cả / Chuyến xe / Đồ ăn */
+.gnHistToggleBtn.is-active .gnHistCnt {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
 .gnCatTabs {
   display: flex;
   gap: 8px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
   overflow-x: auto;
   padding-bottom: 4px;
+  scrollbar-width: none;
 }
+
+.gnCatTabs::-webkit-scrollbar {
+  display: none;
+}
+
 .gnCatPill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   background: #ffffff;
-  color: #4b5563;
-  border: 1.5px solid #e5e7eb;
+  color: #475569;
+  border: 1.5px solid #e2e8f0;
   border-radius: 999px;
-  padding: 8px 16px;
-  font-size: 13.5px;
+  padding: 8px 14px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.2s ease;
   white-space: nowrap;
-}
-.gnCatPill:hover {
-  border-color: #0052cc;
-  color: #0052cc;
-}
-.gnCatPill.active {
-  background: #ebf3ff;
-  border-color: #0052cc;
-  color: #0052cc;
-  box-shadow: 0 3px 10px rgba(0, 82, 204, 0.14);
+  transition: all 0.16s ease;
 }
 
-/* Thẻ từng đơn hàng / chuyến xe */
+.gnCatPill:hover {
+  border-color: #93c5fd;
+  color: #0052cc;
+}
+
+.gnCatPill.active {
+  background: #0052cc;
+  border-color: #0052cc;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 82, 204, 0.2);
+}
+
+/* Grab-Style Activity Card */
 .gnOrdItemCard {
   background: #ffffff;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 18px;
-  padding: 16px 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 16px;
   margin-bottom: 14px;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
+
 .gnOrdItemCard:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
 }
+
 .gnOrdItemCard.is-live {
-  border-color: #93c5fd;
+  border: 1.5px solid #93c5fd;
   background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
 }
+
 .gnOrdHead {
   display: flex;
   justify-content: space-between;
@@ -125,93 +143,252 @@
   gap: 10px;
   margin-bottom: 12px;
 }
+
 .gnOrdTypeBadge {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 11px;
+  min-width: 0;
 }
+
 .gnOrdCircleIco {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
   display: grid;
   place-items: center;
-  font-size: 19px;
   flex-shrink: 0;
 }
-.gnOrdCircleIco.ride { background: #ebf3ff; }
-.gnOrdCircleIco.food { background: #fff1f2; }
+
+.gnOrdCircleIco.ride { background: #ebf3ff; color: #0052cc; }
+.gnOrdCircleIco.food { background: #fff7ed; color: #ea580c; }
+.gnOrdCircleIco.gift { background: #fdf2f8; color: #db2777; }
+.gnOrdCircleIco.hotel { background: #ecfeff; color: #0284c7; }
+.gnOrdCircleIco.dine { background: #fef3c7; color: #d97706; }
 
 .gnOrdStatusPill {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
-  padding: 5px 12px;
+  padding: 5px 11px;
   border-radius: 999px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
+
+/* Grab A -> B Timeline Box */
+.gnActTimeline {
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  border-radius: 14px;
+  padding: 11px 13px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gnActPointRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 1.38;
+}
+
+.gnActDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.gnActDot.from {
+  background: #0052cc;
+  box-shadow: 0 0 0 3px #dbeafe;
+}
+
+.gnActDot.to {
+  background: #e11d48;
+  box-shadow: 0 0 0 3px #ffe4e6;
+}
+
 .gnOrdRouteBox {
   background: #f8fafc;
-  border-radius: 12px;
+  border: 1px solid #f1f5f9;
+  border-radius: 14px;
   padding: 11px 13px;
-  font-size: 13.5px;
-  color: #1f2937;
+  font-size: 13px;
+  color: #1e293b;
   margin-bottom: 12px;
-  line-height: 1.5;
+  line-height: 1.48;
 }
+
+/* Live Progress Strip inside Active Cards */
+.gnActLiveStrip {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #ebf3ff;
+  border: 1px solid #bfdbfe;
+}
+
+.gnActLiveTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #072a5e;
+  margin-bottom: 6px;
+}
+
+.gnActLiveBarTrack {
+  height: 7px;
+  border-radius: 999px;
+  background: #dbeafe;
+  overflow: hidden;
+}
+
+.gnActLiveBarFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0052cc 0%, #0ea5e9 100%);
+  transition: width 0.45s ease;
+}
+
+.gnActDriverChip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(147, 197, 253, 0.55);
+  font-size: 12.5px;
+  color: #0f172a;
+}
+
+.gnActDriverAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #0052cc;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
 .gnOrdFoot {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  padding-top: 10px;
-  border-top: 1px dashed #e5e7eb;
+  padding-top: 11px;
+  border-top: 1px dashed #e2e8f0;
 }
 
-/* Nút "Xem tiến độ của tài xế đang đến" */
 .gnTrackDriverBtn {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  background: linear-gradient(135deg, #0052cc 0%, #0041a8 100%);
+  gap: 6px;
+  background: #0052cc;
   color: #ffffff;
-  border: none;
+  border: 0;
   border-radius: 12px;
-  padding: 9px 15px;
-  font-size: 13px;
-  font-weight: 700;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 82, 204, 0.25);
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 82, 204, 0.24);
+  transition: background 0.15s ease, transform 0.14s ease;
 }
+
 .gnTrackDriverBtn:hover {
-  transform: translateY(-1.5px) scale(1.02);
-  box-shadow: 0 9px 20px rgba(0, 82, 204, 0.34);
+  background: #0041a8;
+  transform: translateY(-1px);
 }
-.gnTrackDriverBtn:active {
-  transform: scale(0.96);
+
+.gnChatDriverBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ebf3ff;
+  color: #0052cc;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 8px 13px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gnChatDriverBtn:hover {
+  background: #dbeafe;
 }
 
 /* Modal Pop-up theo dõi tài xế trực tiếp */
 .gnTrackModalOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.58);
+  background: rgba(15, 23, 42, 0.6);
   backdrop-filter: blur(4px);
-  z-index: 99999;
+  z-index: 10050;
   display: grid;
   place-items: center;
-  padding: 16px;
-  animation: gnFadeIn 0.2s ease;
+  padding: 14px;
+  animation: gnFadeIn 0.18s ease;
 }
+
 .gnTrackModalCard {
   width: 100%;
-  max-width: 460px;
+  max-width: 490px;
+  max-height: 92vh;
+  overflow-y: auto;
   background: #ffffff;
   border-radius: 24px;
-  padding: 20px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
-  animation: gnPopUpScale 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+  animation: gnPopUpScale 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
-@keyframes gnFadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes gnPopUpScale { from { opacity: 0; transform: scale(0.92) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+#gnTrackLeafletMap {
+  width: 100%;
+  height: 220px;
+  border-radius: 16px;
+  border: 1px solid #cbd5e1;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.gnStepPillsRow {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-bottom: 6px;
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.gnStepPillsRow span.is-on {
+  color: #0052cc;
+}
+
+@keyframes gnFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gnPopUpScale {
+  from { opacity: 0; transform: scale(0.94) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}

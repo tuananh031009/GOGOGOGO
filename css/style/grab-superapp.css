@@ -209,34 +209,57 @@ body.gx header.top .loginBtn .lbl {
     display: none !important;
   }
   body.gx header.top .bar {
-    gap: 8px !important;
-    padding: 8px 12px !important;
-    min-height: 58px !important;
+    gap: 10px !important;
+    padding: 10px 14px !important;
+    min-height: 60px !important;
   }
   body.gx header.top .bar > button.gnTopScanBtn {
     display: grid !important;
     order: 1 !important;
+    width: 40px !important;
+    height: 40px !important;
   }
   body.gx header.top .bar > .search {
     display: flex !important;
     order: 2 !important;
-    height: 42px !important;
+    height: 40px !important;
+    padding: 0 12px !important;
   }
   body.gx header.top .bar > button.gnXuTopBtn {
-    display: inline-flex !important;
+    display: grid !important;
+    place-items: center !important;
     order: 3 !important;
-    padding: 0 8px 0 5px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    border: 2px solid rgba(255, 255, 255, 0.32) !important;
+    background: linear-gradient(145deg, #fde047, #f59e0b) !important;
+    box-shadow: 0 3px 10px rgba(7, 42, 94, 0.24) !important;
+  }
+  body.gx header.top .bar > button.gnXuTopBtn .gnXuCoin {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    box-shadow: none;
+    color: #ffffff;
+    font-size: 17px;
+    text-shadow: 0 1px 2px rgba(146, 64, 14, 0.35);
+  }
+  body.gx header.top .bar > button.gnXuTopBtn #gnXuTopVal {
+    display: none !important;
   }
   body.gx header.top .bar > button.loginBtn,
   body.gx header.top .bar > button.loginBtn:not(.isUser) {
     display: grid !important;
     place-items: center !important;
-    width: 40px !important;
-    min-width: 40px !important;
-    height: 40px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
     padding: 0 !important;
     border-radius: 999px !important;
     background: #dbeafe !important;
+    border: 2px solid rgba(255, 255, 255, 0.72) !important;
     color: #0052cc !important;
     order: 4 !important;
   }
@@ -247,38 +270,14 @@ body.gx header.top .loginBtn .lbl {
   body.gx .gFab {
     display: none !important;
   }
-  body.gx .gnLocSubBar {
-    display: flex;
-  }
   /* Mobile Grab layout keeps hero below the super-app fold / compact */
   body.gx #food #hero {
     display: none !important;
   }
 }
 
-/* Sub-location strip on mobile right under search header */
 .gnLocSubBar {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px 14px 2px;
-  background: #ffffff;
-  font-size: 12.5px;
-  color: #475569;
-}
-
-.gnLocSubBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: none;
-  border: 0;
-  padding: 4px 0;
-  font: inherit;
-  font-weight: 700;
-  color: #0f172a;
-  cursor: pointer;
+  display: none !important;
 }
 
 /* ---------- 2. Quick Grid 2 hàng vuốt ngang giống Grab ---------- */
@@ -372,12 +371,12 @@ body.gx #quick .qk {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  gap: 6px;
+  gap: 7px;
   background: none !important;
   border: 0 !important;
   box-shadow: none !important;
   padding: 4px 2px !important;
-  min-height: 82px;
+  min-height: 92px;
   cursor: pointer;
   opacity: 1 !important;
   transform: none !important;
@@ -386,9 +385,9 @@ body.gx #quick .qk {
 }
 
 body.gx #quick .qk .qIcon {
-  width: 58px;
-  height: 58px;
-  border-radius: 20px;
+  width: 66px;
+  height: 66px;
+  border-radius: 22px;
   background: linear-gradient(155deg, #f3f8ff 0%, #e0edff 100%);
   border: 1px solid #d4e6ff;
   display: grid;
@@ -407,8 +406,8 @@ body.gx #quick .qk:active .qIcon {
 }
 
 body.gx #quick .qk .qIcon svg {
-  width: 38px;
-  height: 38px;
+  width: 46px;
+  height: 46px;
   display: block;
 }
 
@@ -418,7 +417,7 @@ body.gx #quick .qk .qLbl {
   line-height: 1.25;
   color: #0f172a;
   text-align: center;
-  max-width: 78px;
+  max-width: 82px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -884,9 +883,9 @@ body.gx .gTab button.active svg {
 }
 
 .gnSheetItem .qIcon {
-  width: 58px;
-  height: 58px;
-  border-radius: 20px;
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
   background: linear-gradient(155deg, #f3f8ff 0%, #e0edff 100%);
   border: 1px solid #d4e6ff;
   display: grid;
@@ -896,8 +895,8 @@ body.gx .gTab button.active svg {
 }
 
 .gnSheetItem .qIcon svg {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   display: block;
 }
 

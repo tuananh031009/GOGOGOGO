@@ -9,12 +9,25 @@
   const money = (n) => Number(n || 0).toLocaleString('vi-VN') + 'đ';
 
   let bridge = {
-    getState: () => ({ dineBookings: [], gifts: [], favVenues: [], favMall: [], favGifts: [], favHotels: [], checkins: [] }),
+    getState: () => ({ dineBookings: [], gifts: [], hotelBookings: [], favVenues: [], favMall: [], favGifts: [], favHotels: [], checkins: [] }),
     saveState: () => {},
     addGoxu: () => {},
     appendOrder: () => {},
     getAddress: () => document.getElementById('locText')?.textContent || 'Quận 1, TP.HCM',
     getCustomerName: () => 'Bạn thân',
+    getContact: () => {
+      try {
+        const c = JSON.parse(localStorage.getItem('gonow_contact') || '{}');
+        const u = JSON.parse(localStorage.getItem('gonow_user') || '{}');
+        return {
+          name: c.name || u.name || 'Bạn thân',
+          phone: c.phone || u.phone || '0909123456',
+          addr: c.addr || document.getElementById('locText')?.textContent || 'Quận 1, TP.HCM'
+        };
+      } catch {
+        return { name: 'Bạn thân', phone: '0909123456', addr: 'Quận 1, TP.HCM' };
+      }
+    },
     closeOverlay: () => {
       const ov = document.getElementById('gnSvcOverlay');
       if (ov) {
@@ -372,7 +385,13 @@
     clock: `<span class="gnUiSvg" style="color:#0052cc;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>`,
     instagram: `<span class="gnUiSvg" style="color:#e11d48;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></span>`,
     facebook: `<span class="gnUiSvg" style="color:#0052cc;"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.4V21h3.1z"/></svg></span>`,
-    checkPin: `<span class="gnUiSvg" style="color:#0052cc;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg></span>`
+    checkPin: `<span class="gnUiSvg" style="color:#0052cc;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg></span>`,
+    shield: `<span class="gnUiSvg" style="color:#0052cc;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>`,
+    truck: `<span class="gnUiSvg" style="color:#0052cc;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="10" rx="2"/><path d="M15 9h4l3 3v4h-7V9z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>`,
+    wifi: `<span class="gnUiSvg" style="color:#0052cc;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 12.5a10 10 0 0114 0M8.5 16a5.5 5.5 0 017 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></svg></span>`,
+    pool: `<span class="gnUiSvg" style="color:#0284c7;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M3 16c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M3 20c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M8 12V6a2 2 0 014 0M15 12V6a2 2 0 014 0"/></svg></span>`,
+    bed: `<span class="gnUiSvg" style="color:#0052cc;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19V7m0 8h18v4M7 11h4a2 2 0 012 2v2H7v-4z"/><circle cx="6.5" cy="9.5" r="1.5"/></svg></span>`,
+    gps: `<span class="gnUiSvg" style="color:#0052cc;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>`
   };
 
   function imgBox(url, alt, extraCls = '', fallbackKey = 'dineFallback', innerHtml = '') {
@@ -893,32 +912,111 @@
     {
       id: 'ms1', mode: 'mall', brand: 'lotte', shop: 'Lotte Mart Chính Hãng', name: 'Sữa bột Ensure Gold HMB Hương Vani 850g',
       price: 789000, oldPrice: 920000, eta: '35 phút', dist: '2.1 km', ship: 'Bao ship đến 16K', kicker: 'KHUYẾN MẠI · MALL',
-      img: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=700&q=80'
+      rating: '4.9', sold: '1.8k đã bán',
+      img: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=700&q=80',
+      gallery: [
+        'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1528750997573-59b89d56f4f7?auto=format&fit=crop&w=800&q=80'
+      ],
+      variants: ['Hương Vani 850g', 'Ít ngọt 850g', 'Hương Lúa Mạch 850g'],
+      desc: 'Dinh dưỡng đầy đủ và cân đối với phức hợp HMB kết hợp Protein chất lượng cao giúp tăng cường sức khỏe cơ bắp và hệ miễn dịch.',
+      specs: [
+        ['Thương hiệu', 'Abbott Hoa Kỳ'],
+        ['Trọng lượng', '850g / lon thiếc'],
+        ['Xuất xứ', 'Singapore (Chính hãng)'],
+        ['Hạn sử dụng', '24 tháng kể từ NSX']
+      ]
     },
     {
       id: 'ms2', mode: 'mart', brand: 'kingfood', shop: 'Tạp Hóa & Mart Chuẩn GoNow', name: 'Táo Envy New Zealand Size Lớn (Túi 1kg)',
       price: 98000, oldPrice: 125000, eta: '30 phút', dist: '1.8 km', ship: 'Bao ship đến 16K', kicker: 'KHUYẾN MẠI · TƯƠI',
-      img: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=700&q=80'
+      rating: '4.8', sold: '2.4k đã bán',
+      img: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=700&q=80',
+      gallery: [
+        'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?auto=format&fit=crop&w=800&q=80'
+      ],
+      variants: ['Túi 1kg (4-5 trái)', 'Hộp quà 2kg', 'Combo 3kg tiết kiệm'],
+      desc: 'Táo Envy nhập khẩu trực tiếp New Zealand, giòn rụm, vị ngọt thanh tự nhiên, bảo quản kho lạnh tiêu chuẩn 0–4°C đến tay bạn.',
+      specs: [
+        ['Xuất xứ', 'New Zealand'],
+        ['Quy cách', '1kg (Size 70-80)'],
+        ['Bảo quản', 'Ngăn mát tủ lạnh'],
+        ['Cam kết', 'Đổi trả miễn phí nếu dập']
+      ]
     },
     {
       id: 'ms3', mode: 'mall', brand: 'guardian', shop: 'Guardian Official Beauty', name: 'Combo Chống Nắng & Tẩy Trang La Roche-Posay',
       price: 485000, oldPrice: 640000, eta: '40 phút', dist: '3.2 km', ship: 'Freeship Mall 0đ', kicker: 'MỸ PHẨM -40%',
-      img: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80'
+      rating: '5.0', sold: '960 đã bán',
+      img: 'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80',
+      gallery: [
+        'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=80'
+      ],
+      variants: ['Da dầu & Nhạy cảm', 'Da khô & Hỗn hợp'],
+      desc: 'Bộ đôi bảo vệ và làm sạch sâu chuẩn dược mỹ phẩm Pháp. Kiềm dầu 12h, không gây bít tắc lỗ chân lông, tem phụ tiếng Việt chính hãng.',
+      specs: [
+        ['Thương hiệu', 'La Roche-Posay (Pháp)'],
+        ['Dung tích', 'Kem 50ml + Tẩy trang 200ml'],
+        ['Loại da', 'Mọi loại da, da nhạy cảm'],
+        ['Chứng nhận', '100% Chính hãng Mall']
+      ]
     },
     {
       id: 'ms4', mode: 'mart', brand: 'go', shop: 'Siêu Thị GO! Thực Phẩm', name: 'Thùng 24 Lon Nước Ngọt & Đồ Uống Gia Đình',
       price: 215000, oldPrice: 260000, eta: '35 phút', dist: '2.8 km', ship: 'Bao ship đến 16K', kicker: 'GIẢM 16.000Đ',
-      img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=700&q=80'
+      rating: '4.9', sold: '3.1k đã bán',
+      img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=700&q=80',
+      gallery: [
+        'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=800&q=80'
+      ],
+      variants: ['Nguyên bản 24 lon', 'Ít đường Zero 24 lon'],
+      desc: 'Thùng 24 lon 320ml tiện lợi cho tiệc gia đình, giao tận cửa chung cư không phụ thu hàng cồng kềnh.',
+      specs: [
+        ['Quy cách', '24 lon × 320ml'],
+        ['Thương hiệu', 'Siêu thị GO! Phân phối'],
+        ['Giao hàng', 'Hỗ trợ bưng tận cửa'],
+        ['Hạn sử dụng', '12 tháng']
+      ]
     },
     {
       id: 'ms5', mode: 'mart', brand: 'kingfood', shop: 'Kingfoodmart Thịt Cá Mát', name: 'Phi Lê Cá Hồi Na Uy Sashimi Fresh (250g)',
       price: 145000, oldPrice: 179000, eta: '25 phút', dist: '1.4 km', ship: 'Giao lạnh 0-4°C', kicker: 'ĐI CHỢ SIÊU TỐC',
-      img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80'
+      rating: '4.9', sold: '1.5k đã bán',
+      img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80',
+      gallery: [
+        'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1534604973900-c43ab4c7e0ab?auto=format&fit=crop&w=800&q=80'
+      ],
+      variants: ['Thân cá hồi 250g', 'Bụng cá hồi béo 250g'],
+      desc: 'Cá hồi tươi bay thẳng từ Na Uy mỗi ngày, thớ thịt cam đẹp giàu Omega-3, đóng khay hút chân không kèm gói đá gel giữ lạnh.',
+      specs: [
+        ['Xuất xứ', 'Na Uy (Air-flown)'],
+        ['Trọng lượng', '250g ± 10g'],
+        ['Sử dụng', 'Sashimi, áp chảo, nấu cháo'],
+        ['Nhiệt độ giao', 'Túi giữ nhiệt 0 - 4°C']
+      ]
     },
     {
       id: 'ms6', mode: 'conv', brand: '711', shop: '7-Eleven & Miniso Chính Hãng', name: 'Tai Nghe Bluetooth Urban Pro Chống Ồn ANC',
       price: 490000, oldPrice: 690000, eta: '30 phút', dist: '1.9 km', ship: 'Freeship Mall', kicker: 'MALL CHÍNH HÃNG',
-      img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80'
+      rating: '4.8', sold: '720 đã bán',
+      img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80',
+      gallery: [
+        'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=80'
+      ],
+      variants: ['Đen Matte', 'Xanh Navy GoNow', 'Trắng Bạc'],
+      desc: 'Tai nghe chụp tai Bluetooth 5.3 pin 36 giờ, đệm tai êm ái chống ồn chủ động, bảo hành đổi mới 12 tháng chính hãng.',
+      specs: [
+        ['Kết nối', 'Bluetooth 5.3 / Jack 3.5mm'],
+        ['Pin sử dụng', 'Lên đến 36 giờ'],
+        ['Sạc nhanh', 'USB-C 10p nghe 4h'],
+        ['Bảo hành', '12 tháng chính hãng']
+      ]
     }
   ];
 
@@ -949,28 +1047,134 @@
   const HOTEL_ITEMS = [
     {
       id: 'ht1', city: 'TP.HCM', area: 'Quận 1 · Trung tâm', name: 'Fusion Suites Saigon Boutique Hotel',
+      addr: '3-5 Sương Nguyệt Ánh, Phường Bến Thành, Quận 1, TP.HCM',
+      lat: 10.7725, lng: 106.6908, checkIn: '14:00', checkOut: '12:00',
       price: 1450000, oldPrice: 1890000, rating: '4.8', reviews: 420, badge: 'Giảm 23%',
       tags: ['Ăn sáng miễn phí', 'Spa & Sauna', 'Hủy miễn phí'],
-      img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80'
+      img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
+      gallery: [
+        'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80'
+      ],
+      amenities: [
+        { svg: 'wifi', label: 'Wi-Fi tốc độ cao' },
+        { svg: 'utensils', label: 'Buffet sáng miễn phí' },
+        { svg: 'pool', label: 'Hồ bơi & Sauna' },
+        { svg: 'scooter', label: 'Đặt GoCar ưu đãi' },
+        { svg: 'shield', label: 'Hủy phòng miễn phí' },
+        { svg: 'clock', label: 'Lễ tân 24/7' }
+      ],
+      rooms: [
+        { name: 'Suite Studio Hiện Đại', desc: '32m² · Giường King · Cửa sổ công viên', delta: 0 },
+        { name: 'Corner Suite Toàn Cảnh', desc: '45m² · Giường King · Bồn tắm đứng & Nằm', delta: 450000 },
+        { name: 'Family 2 Bedroom Suite', desc: '68m² · 2 Giường lớn · Bếp nhỏ riêng', delta: 950000 }
+      ],
+      reviewsList: [
+        { user: 'Ngọc Minh', stars: 5, time: '3 ngày trước', text: 'Ngay trung tâm Quận 1, phòng sạch đẹp và tặng suất massage chân siêu thư giãn.' },
+        { user: 'Hoài An', stars: 5, time: '1 tuần trước', text: 'Nhân viên hỗ trợ nhận phòng nhanh, bữa sáng nhiều món ngon.' }
+      ]
     },
     {
       id: 'ht2', city: 'Đà Lạt', area: 'Hồ Tuyền Lâm · Rừng thông', name: 'Terracotta Hotel & Resort Dalat',
+      addr: 'Phân khu chức năng 7.9, KDL Hồ Tuyền Lâm, Đà Lạt',
+      lat: 11.9024, lng: 108.4368, checkIn: '14:00', checkOut: '12:00',
       price: 1290000, oldPrice: 1650000, rating: '4.7', reviews: 680, badge: 'Deal Cuối Tuần',
       tags: ['View hồ & rừng thông', 'Hồ bơi nước ấm', 'Buffet sáng'],
-      img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80'
+      img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',
+      gallery: [
+        'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80'
+      ],
+      amenities: [
+        { svg: 'wifi', label: 'Wi-Fi toàn khu' },
+        { svg: 'pool', label: 'Hồ bơi nước ấm' },
+        { svg: 'utensils', label: 'Buffet sáng 4 sao' },
+        { svg: 'pin', label: 'Sát Hồ Tuyền Lâm' },
+        { svg: 'shield', label: 'Hủy linh hoạt' },
+        { svg: 'clock', label: 'Xe điện nội khu' }
+      ],
+      rooms: [
+        { name: 'Standard Hướng Vườn Thông', desc: '35m² · 1 Giường Đôi hoặc 2 Đơn · Ban công', delta: 0 },
+        { name: 'Deluxe Hướng Hồ Tuyền Lâm', desc: '40m² · Giường King · Ban công săn mây', delta: 380000 },
+        { name: 'Villa Rừng Thông 2 Phòng', desc: '90m² · Biệt thự riêng · Phòng khách ấm áp', delta: 1200000 }
+      ],
+      reviewsList: [
+        { user: 'Khánh Vy', stars: 5, time: '5 ngày trước', text: 'Sáng mở cửa ra là rừng thông và sương mù siêu chill, hồ bơi ấm không sợ lạnh.' },
+        { user: 'Quang Huy', stars: 4, time: '2 tuần trước', text: 'Khuôn viên rộng đẹp hợp đi gia đình, có xe đưa vào chợ đêm.' }
+      ]
     },
     {
       id: 'ht3', city: 'Phú Quốc', area: 'Bãi Dài · Mặt biển', name: 'Salinda Resort Phu Quoc Island',
+      addr: 'Ấp Cửa Lấp, Xã Dương Tơ, TP. Phú Quốc',
+      lat: 10.1846, lng: 103.9669, checkIn: '14:00', checkOut: '12:00',
       price: 2350000, oldPrice: 2950000, rating: '4.9', reviews: 890, badge: '-20% +30 GoXu',
       tags: ['Bãi biển riêng', 'Đón sân bay GoCar', 'Hồ bơi muối'],
-      img: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80'
+      img: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80',
+      gallery: [
+        'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80'
+      ],
+      amenities: [
+        { svg: 'pool', label: 'Hồ bơi lọc muối' },
+        { svg: 'utensils', label: 'Buffet Champagne' },
+        { svg: 'scooter', label: 'Đón sân bay miễn phí' },
+        { svg: 'wifi', label: 'Wi-Fi tốc độ cao' },
+        { svg: 'shield', label: 'Bãi biển riêng tư' },
+        { svg: 'clock', label: 'Check-in chào mừng' }
+      ],
+      rooms: [
+        { name: 'Deluxe Garden View', desc: '43m² · Ban công vườn nhiệt đới · Bồn tắm', delta: 0 },
+        { name: 'Deluxe Sea View Sunset', desc: '45m² · Hướng biển đón hoàng hôn', delta: 650000 },
+        { name: 'Garden Villa Hồ Bơi Riêng', desc: '100m² · Biệt thự riêng sát biển', delta: 1850000 }
+      ],
+      reviewsList: [
+        { user: 'Phương Thảo', stars: 5, time: '4 ngày trước', text: 'Dịch vụ 5 sao đỉnh cao, đón sân bay đúng giờ, buffet sáng có vang sủi cực thích.' }
+      ]
     },
     {
       id: 'ht4', city: 'Đà Nẵng', area: 'Biển Mỹ Khê', name: 'À La Carte Da Nang Beach Hotel',
+      addr: '200 Võ Nguyên Giáp, Phước Mỹ, Sơn Trà, Đà Nẵng',
+      lat: 16.0663, lng: 108.2454, checkIn: '14:00', checkOut: '11:30',
       price: 1580000, oldPrice: 1980000, rating: '4.8', reviews: 540, badge: 'Hồ bơi vô cực',
       tags: ['Tầng thượng nhìn biển', 'Gần cầu Rồng', 'Buffet sáng'],
-      img: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80'
+      img: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=80',
+      gallery: [
+        'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80',
+        'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=900&q=80'
+      ],
+      amenities: [
+        { svg: 'pool', label: 'Hồ bơi vô cực tầng 24' },
+        { svg: 'utensils', label: 'Buffet sáng Mỹ Khê' },
+        { svg: 'wifi', label: 'Wi-Fi băng thông rộng' },
+        { svg: 'pin', label: 'Qua đường là biển' },
+        { svg: 'shield', label: 'Hủy miễn phí 24h' },
+        { svg: 'clock', label: 'Rooftop Bar' }
+      ],
+      rooms: [
+        { name: 'Light Studio View Thành Phố', desc: '44m² · Bếp nhỏ · Cửa kính lớn', delta: 0 },
+        { name: 'Delight Ocean Suite', desc: '62m² · Trực diện biển Mỹ Khê', delta: 520000 },
+        { name: 'Highlight 2-Bedroom Ocean', desc: '114m² · 2 Phòng ngủ · Toàn cảnh vịnh', delta: 1350000 }
+      ],
+      reviewsList: [
+        { user: 'Đình Trung', stars: 5, time: '6 ngày trước', text: 'Hồ bơi tầng thượng nhìn thẳng ra biển Mỹ Khê cực kỳ đẹp, đi bộ 1 phút ra bãi tắm.' }
+      ]
     }
+  ];
+
+  const GIFT_HCMC_PRESETS = [
+    { label: 'Bitexco Q.1', addr: '2 Hải Triều, Bến Nghé, Quận 1, TP.HCM', lat: 10.7717, lng: 106.7044 },
+    { label: 'Landmark 81', addr: '720A Điện Biên Phủ, Vinhomes Central Park, Bình Thạnh', lat: 10.7950, lng: 106.7218 },
+    { label: 'Vạn Hạnh Mall Q.10', addr: '11 Sư Vạn Hạnh, Phường 12, Quận 10, TP.HCM', lat: 10.7707, lng: 106.6699 },
+    { label: 'Crescent Mall Q.7', addr: '101 Tôn Dật Tiên, Tân Phú, Quận 7, TP.HCM', lat: 10.7289, lng: 106.7186 },
+    { label: 'Nhà Thờ Đức Bà', addr: '01 Công xã Paris, Bến Nghé, Quận 1, TP.HCM', lat: 10.7798, lng: 106.6990 }
   ];
 
   // ---------- 4. Internal Navigation Stack & View States ----------
@@ -979,9 +1183,18 @@
   let flashSeconds = 3 * 3600 + 58 * 60 + 53;
 
   let dineState = { query: '', chip: 'all', collection: '', onlyFav: false };
-  let mallState = { query: '', topCat: 'all', brand: '', onlyFav: false, bag: {} };
-  let giftState = { query: '', cat: 'Tất cả', onlyFav: false, selectedId: null, amount: 100000, to: '', msg: 'Chúc bạn một ngày thật tuyệt vời cùng GoNow!' };
-  let hotelState = { query: '', city: 'Tất cả', nights: 2, onlyFav: false, bookingId: null };
+  let mallState = { query: '', topCat: 'all', brand: '', onlyFav: false, bag: {}, detailSkuId: null, detailVariantIdx: 0, detailQty: 1, detailImgIdx: 0 };
+  let giftState = {
+    query: '',
+    cat: 'Tất cả',
+    onlyFav: false,
+    selectedId: null,
+    amount: 100000,
+    to: '',
+    msg: 'Chúc bạn một ngày thật tuyệt vời cùng GoNow!',
+    delivery: { addr: '', lat: 10.7769, lng: 106.7009, phone: '', timing: 'Giao ngay (30 - 45 phút)', note: '' }
+  };
+  let hotelState = { query: '', city: 'Tất cả', nights: 2, onlyFav: false, detailId: null, selectedRoomIdx: 0, checkInDay: 'Hôm nay', guests: '2 người lớn' };
   let detailState = { venueId: 'v_dookki', branchIdx: 0, selectedVoucherIdx: 0, activeTab: 'voucher', showTerms: false, showReserveDrawer: false, showAllReviews: false };
   let detailMapInstance = null;
 
@@ -1022,11 +1235,11 @@
     } else if (serviceId === 'gift') {
       viewStack = [{ type: 'gift_hub' }];
       giftState.onlyFav = false;
-      giftState.selectedId = null;
+      giftState.selectedId = GIFT_ITEMS[0].id;
     } else if (serviceId === 'hotel') {
       viewStack = [{ type: 'hotel_hub' }];
       hotelState.onlyFav = false;
-      hotelState.bookingId = null;
+      hotelState.detailId = null;
     }
     renderCurrent();
   }
@@ -1068,12 +1281,21 @@
     } else if (top.type === 'mall_hub') {
       clearInterval(flashTickInterval);
       renderMallHub(body);
+    } else if (top.type === 'mall_detail') {
+      clearInterval(flashTickInterval);
+      renderMallDetail(body, top.skuId);
     } else if (top.type === 'gift_hub') {
       clearInterval(flashTickInterval);
       renderGiftHub(body);
+    } else if (top.type === 'gift_delivery') {
+      clearInterval(flashTickInterval);
+      renderGiftDelivery(body);
     } else if (top.type === 'hotel_hub') {
       clearInterval(flashTickInterval);
       renderHotelHub(body);
+    } else if (top.type === 'hotel_detail') {
+      clearInterval(flashTickInterval);
+      renderHotelDetail(body, top.hotelId);
     }
   }
 
@@ -1584,57 +1806,150 @@
   }
 
   function openBookingSheet(v, br, chosenV) {
-    let slotTime = '19:00';
-    let guests = 4;
+    const ct = bridge.getContact ? bridge.getContact() : { name: bridge.getCustomerName(), phone: '0909123456' };
+    const timeOptions = [
+      '10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30',
+      '17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30'
+    ];
+    const dateOptions = ['Hôm nay', 'Ngày mai', 'Thứ 7 tuần này', 'Chủ nhật tuần này', 'Thứ 2 tuần tới'];
+    const guestOptions = [1, 2, 3, 4, 5, 6, 8, 10, 12];
+    const quickNotes = ['Bàn yên tĩnh', 'Có ghế trẻ em', 'Gần cửa sổ', 'Trang trí sinh nhật', 'Không ăn cay'];
+
     const sheet = document.createElement('div');
     sheet.className = 'gnSvcOverlay';
     sheet.style.zIndex = '10055';
     sheet.innerHTML = `
-      <div class="gnSvcShell" style="max-width:480px;height:auto;max-height:88vh;border-radius:22px;padding:18px;background:#fff;">
+      <div class="gnSvcShell" style="max-width:500px;height:auto;max-height:92vh;border-radius:22px;padding:18px;background:#fff;overflow-y:auto;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <h3 style="margin:0;font-size:17px;font-weight:800;">Đặt bàn & Áp dụng ưu đãi</h3>
-          <button type="button" class="gnHubClearBtn" id="gnCloseBookSheet">✕</button>
+          <h3 style="margin:0;font-size:17.5px;font-weight:800;color:#0f172a;">Đặt bàn & Áp dụng ưu đãi</h3>
+          <button type="button" class="gnHubClearBtn" id="gnCloseBookSheet" aria-label="Đóng">✕</button>
         </div>
-        <div style="font-size:13.5px;font-weight:800;color:#0f172a;">${esc(v.name)} (${esc(br.label)})</div>
-        <div style="font-size:12.5px;color:#0052cc;font-weight:700;margin:2px 0 12px;">Voucher: ${esc(chosenV ? chosenV.title : v.promoBar)}</div>
-        <div style="font-size:12.5px;font-weight:700;color:#334155;margin-bottom:6px;">Chọn khung giờ</div>
-        <div class="gnChipRow" id="gnBkTimeRow">
-          ${['17:30', '18:30', '19:00', '20:00', '20:30'].map((t) => `<button type="button" class="gnChipBtn ${t === slotTime ? 'active' : ''}" data-tm="${t}">${t}</button>`).join('')}
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px;margin-bottom:12px;">
+          <div style="font-size:14px;font-weight:800;color:#0f172a;">${esc(v.name)} (${esc(br.label)})</div>
+          <div style="font-size:12px;color:#475569;margin-top:2px;">${esc(br.addr)}</div>
+          <div style="font-size:12.5px;color:#0052cc;font-weight:700;margin-top:4px;">Ưu đãi: ${esc(chosenV ? chosenV.title : v.promoBar)}</div>
         </div>
-        <div style="font-size:12.5px;font-weight:700;color:#334155;margin-bottom:6px;">Số người lớn</div>
-        <div class="gnChipRow" id="gnBkGuestRow">
-          ${[2, 4, 6, 8].map((g) => `<button type="button" class="gnChipBtn ${g === guests ? 'active' : ''}" data-gs="${g}">${g} khách</button>`).join('')}
-        </div>
-        <button type="button" class="gnBtnPrimary" style="width:100%;margin-top:8px;" id="gnBkConfirmBtn">Xác nhận đặt bàn & Lưu voucher (+10 GoXu)</button>
+
+        <form id="gnBkForm">
+          <div class="gnBookFormGrid">
+            <label class="gnField">
+              Ngày đến *
+              <select id="gnBkDateSel" required>
+                ${dateOptions.map((d) => `<option value="${esc(d)}">${esc(d)}</option>`).join('')}
+              </select>
+            </label>
+            <label class="gnField">
+              Giờ đến nhà hàng *
+              <select id="gnBkTimeSel" required>
+                ${timeOptions.map((t) => `<option value="${t}" ${t === '19:00' ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+
+          <label class="gnField">
+            Số lượng khách *
+            <select id="gnBkGuestSel" required>
+              ${guestOptions.map((g) => `<option value="${g}" ${g === 4 ? 'selected' : ''}>${g} người${g >= 10 ? ' (Nhóm lớn)' : ''}</option>`).join('')}
+            </select>
+          </label>
+
+          <div class="gnBookFormGrid">
+            <label class="gnField">
+              Tên người đặt *
+              <input id="gnBkNameIn" type="text" required placeholder="VD: Nguyễn Minh Anh" value="${esc(ct.name || '')}">
+            </label>
+            <label class="gnField">
+              Số điện thoại *
+              <input id="gnBkPhoneIn" type="tel" required placeholder="09xxxxxxxx" value="${esc(ct.phone || '')}">
+            </label>
+          </div>
+
+          <label class="gnField" style="margin-bottom:6px;">
+            Ghi chú cho nhà hàng
+            <textarea id="gnBkNoteIn" rows="2" placeholder="VD: Bàn góc yên tĩnh, dị ứng hải sản, cần ghế em bé..." style="min-height:66px;resize:vertical;"></textarea>
+          </label>
+
+          <div class="gnNoteChips" id="gnBkNoteChips">
+            ${quickNotes.map((nt) => `<button type="button" class="gnNoteChip" data-bk-note="${esc(nt)}">+ ${esc(nt)}</button>`).join('')}
+          </div>
+
+          <button type="submit" class="gnBtnPrimary" style="width:100%;">Xác nhận đặt bàn & Lưu voucher (+10 GoXu)</button>
+        </form>
       </div>`;
     document.body.appendChild(sheet);
 
-    sheet.querySelectorAll('[data-tm]').forEach((b) => {
-      b.addEventListener('click', () => {
-        slotTime = b.dataset.tm;
-        sheet.querySelectorAll('[data-tm]').forEach((x) => x.classList.toggle('active', x === b));
+    const noteEl = sheet.querySelector('#gnBkNoteIn');
+    sheet.querySelectorAll('[data-bk-note]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const txt = chip.dataset.bkNote;
+        chip.classList.toggle('is-on');
+        const cur = noteEl.value.trim();
+        if (chip.classList.contains('is-on')) {
+          noteEl.value = cur ? `${cur}, ${txt}` : txt;
+        } else {
+          noteEl.value = cur.split(',').map((s) => s.trim()).filter((s) => s && s !== txt).join(', ');
+        }
       });
     });
-    sheet.querySelectorAll('[data-gs]').forEach((b) => {
-      b.addEventListener('click', () => {
-        guests = Number(b.dataset.gs || 4);
-        sheet.querySelectorAll('[data-gs]').forEach((x) => x.classList.toggle('active', x === b));
-      });
-    });
+
     sheet.querySelector('#gnCloseBookSheet')?.addEventListener('click', () => sheet.remove());
-    sheet.querySelector('#gnBkConfirmBtn')?.addEventListener('click', () => {
+    sheet.querySelector('#gnBkForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bkDate = sheet.querySelector('#gnBkDateSel')?.value || 'Hôm nay';
+      const bkTime = sheet.querySelector('#gnBkTimeSel')?.value || '19:00';
+      const bkGuests = Number(sheet.querySelector('#gnBkGuestSel')?.value || 4);
+      const bkName = sheet.querySelector('#gnBkNameIn')?.value.trim();
+      const bkPhone = sheet.querySelector('#gnBkPhoneIn')?.value.trim().replace(/\s+/g, '');
+      const bkNote = noteEl?.value.trim() || '';
+
+      if (!bkName) {
+        bridge.toast('Vui lòng nhập tên người đặt bàn.');
+        return;
+      }
+      if (!/^0\d{9}$/.test(bkPhone)) {
+        bridge.toast('Số điện thoại phải gồm 10 chữ số bắt đầu bằng 0.');
+        return;
+      }
+
       const code = 'DINE' + Math.floor(1000 + Math.random() * 9000);
       const st = bridge.getState();
       if (!Array.isArray(st.dineBookings)) st.dineBookings = [];
       st.dineBookings.unshift({
         name: `${v.name} · ${br.label}`,
-        time: `${slotTime} Hôm nay`,
-        guests,
+        date: bkDate,
+        time: `${bkTime} · ${bkDate}`,
+        guests: bkGuests,
+        bookerName: bkName,
+        bookerPhone: bkPhone,
+        note: bkNote,
         voucher: chosenV ? chosenV.title : v.promoBar,
         code
       });
+
+      bridge.appendOrder({
+        id: code,
+        type: 'food',
+        serviceTag: 'dineout',
+        storeName: `${v.name} · ${br.label}`,
+        detail: [
+          `Đặt bàn ${bkGuests} khách · ${bkTime} (${bkDate})`,
+          `Người đặt: ${bkName} (${bkPhone})${bkNote ? ` · Ghi chú: ${bkNote}` : ''}`
+        ],
+        address: br.addr,
+        phone: bkPhone,
+        subtotal: 0,
+        ship: 0,
+        discount: 0,
+        total: 0,
+        pay: 'Áp dụng voucher tại nhà hàng',
+        status: 1,
+        cancelled: false,
+        createdAt: new Date().toLocaleString('vi-VN'),
+        ts: Date.now()
+      });
+
       bridge.addGoxu(10, `Đặt bàn ${v.name}`);
-      bridge.toast(`Đặt bàn thành công lúc ${slotTime} · Mã ${code} (+10 GoXu)!`);
+      bridge.toast(`Đặt bàn thành công lúc ${bkTime} (${bkDate}) · Mã ${code} (+10 GoXu)!`);
       sheet.remove();
     });
   }
@@ -1656,8 +1971,10 @@
             <div style="padding:10px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;gap:8px;">
               <div>
                 <b style="font-size:14px;">${esc(b.name)}</b>
-                <div style="font-size:12px;color:#64748b;">${esc(b.time)} · ${b.guests} khách</div>
-                ${b.voucher ? `<div style="font-size:12px;color:#ea580c;font-weight:700;">${esc(b.voucher)}</div>` : ''}
+                <div style="font-size:12px;color:#475569;margin-top:2px;">${esc(b.time)} · ${b.guests} khách</div>
+                ${b.bookerName ? `<div style="font-size:12px;color:#334155;">Khách: <b>${esc(b.bookerName)}</b> · ${esc(b.bookerPhone || '')}</div>` : ''}
+                ${b.note ? `<div style="font-size:11.5px;color:#64748b;font-style:italic;">Ghi chú: ${esc(b.note)}</div>` : ''}
+                ${b.voucher ? `<div style="font-size:12px;color:#ea580c;font-weight:700;margin-top:2px;">${esc(b.voucher)}</div>` : ''}
               </div>
               <b style="color:#0052cc;font-size:13px;">${esc(b.code)}</b>
             </div>`).join('') : '<div style="text-align:center;color:#64748b;padding:24px 0;">Bạn chưa giữ bàn nào. Chọn nhà hàng để đặt ngay!</div>'}
@@ -1705,7 +2022,7 @@
       const qty = mallState.bag[it.id] || 0;
       return `
         <article class="gnMallSkuCard">
-          <div>
+          <div data-open-mall-detail="${esc(it.id)}" style="cursor:pointer;">
             <div class="gnMallSkuPhoto">
               ${imgBox(it.img, it.name, 'h-100', 'mallBag', `<span class="gnMallShipBadge">${esc(it.ship)}</span>`)}
             </div>
@@ -1716,7 +2033,7 @@
             </div>
           </div>
           <div style="padding:8px 10px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px;">
-            <div style="font-variant-numeric:tabular-nums;">
+            <div style="font-variant-numeric:tabular-nums;cursor:pointer;" data-open-mall-detail="${esc(it.id)}">
               <b style="font-size:14.5px;color:#0052cc;">${money(it.price)}</b>
               <s style="display:block;font-size:11px;color:#94a3b8;">${money(it.oldPrice)}</s>
             </div>
@@ -1729,6 +2046,172 @@
           </div>
         </article>`;
     }).join('');
+  }
+
+  function renderMallDetail(container, skuId) {
+    const it = MALL_SKUS.find((x) => x.id === skuId) || MALL_SKUS[0];
+    const gallery = Array.isArray(it.gallery) && it.gallery.length ? it.gallery : [it.img];
+    const activeImg = gallery[mallState.detailImgIdx] || gallery[0];
+    const variants = Array.isArray(it.variants) && it.variants.length ? it.variants : ['Tiêu chuẩn'];
+    const chosenVar = variants[mallState.detailVariantIdx] || variants[0];
+    const discountPct = it.oldPrice > it.price ? Math.round((1 - it.price / it.oldPrice) * 100) : 0;
+    const st = bridge.getState();
+    const isFav = Array.isArray(st.favMall) && st.favMall.includes(it.id);
+    const related = MALL_SKUS.filter((x) => x.id !== it.id).slice(0, 4);
+    const bagTotalQty = Object.values(mallState.bag).reduce((s, q) => s + (q > 0 ? q : 0), 0);
+
+    container.innerHTML = `
+      <div class="gnHubScreen">
+        <div class="gnSubTopBar">
+          <button type="button" class="gnSubBackBtn" data-hub-back="1" aria-label="Quay lại">${SVG_BACK}</button>
+          <h2>Chi tiết sản phẩm</h2>
+          <button type="button" class="gnSubBackBtn" id="gnPdpGoCart" style="position:relative;" aria-label="Đơn hàng">
+            ${SVG_ORDERS}
+            ${bagTotalQty ? `<span class="gnMiniBadge" style="position:absolute;top:2px;right:2px;min-width:17px;height:17px;border-radius:999px;background:#0052cc;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;">${bagTotalQty}</span>` : ''}
+          </button>
+        </div>
+
+        <div class="gnHubScroll">
+          <div class="gnPdpHero">
+            ${imgBox(activeImg, it.name, 'h-100', 'mallBag', `<span class="gnMallShipBadge" style="left:14px;bottom:12px;font-size:12px;padding:4px 10px;">${esc(it.ship)}</span>`)}
+            <div style="position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:4;">
+              <button type="button" class="gnHubCircleBtn ${isFav ? 'is-active' : ''}" id="gnPdpFavBtn" style="background:rgba(15,23,42,0.45);" aria-label="Lưu sản phẩm">${SVG_HEART(isFav)}</button>
+              <button type="button" class="gnHubCircleBtn" id="gnPdpShareBtn" style="background:rgba(15,23,42,0.45);" aria-label="Chia sẻ">${SVG_SHARE}</button>
+            </div>
+          </div>
+
+          ${gallery.length > 1 ? `
+            <div class="gnPdpThumbs">
+              ${gallery.map((gUrl, idx) => `
+                <button type="button" class="gnPdpThumbBtn ${idx === mallState.detailImgIdx ? 'is-active' : ''}" data-pdp-img="${idx}">
+                  ${imgBox(gUrl, it.name, 'h-100', 'mallBag')}
+                </button>`).join('')}
+            </div>` : ''}
+
+          <div class="gnPdpSection">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="gnMallKicker" style="background:#fff7ed;padding:3px 8px;border-radius:6px;">${esc(it.kicker)}</span>
+              <span style="font-size:12.5px;font-weight:700;color:#475569;"><span style="color:#eab308;">★</span> ${esc(it.rating || '4.9')} · ${esc(it.sold || '1k+ đã bán')}</span>
+            </div>
+            <h1 style="margin:8px 0 4px;font-size:18px;font-weight:900;color:#0f172a;line-height:1.3;">${esc(it.name)}</h1>
+            <div class="gnPdpPriceRow">
+              <span class="gnPdpPriceNow">${money(it.price)}</span>
+              ${it.oldPrice > it.price ? `<span class="gnPdpPriceOld">${money(it.oldPrice)}</span>` : ''}
+              ${discountPct ? `<span class="gnPdpOffTag">-${discountPct}%</span>` : ''}
+            </div>
+            <div style="font-size:12.5px;color:#0052cc;font-weight:700;display:flex;align-items:center;gap:6px;margin-top:4px;">
+              ${UI_SVGS.verified} <span>${esc(it.shop)} · Giao nhanh ${esc(it.eta)} (${esc(it.dist)})</span>
+            </div>
+          </div>
+
+          <div class="gnPdpSection">
+            <div style="font-size:13.5px;font-weight:800;color:#0f172a;">Chọn phân loại</div>
+            <div class="gnPdpVariantRow">
+              ${variants.map((vr, i) => `
+                <button type="button" class="gnPdpVariantChip ${i === mallState.detailVariantIdx ? 'is-active' : ''}" data-pdp-var="${i}">${esc(vr)}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="gnPdpSection">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#1e293b;">
+                ${UI_SVGS.truck}
+                <div><b>Giao nhanh ${esc(it.eta)}</b> tới <span style="color:#0052cc;font-weight:700;">${esc(bridge.getAddress())}</span></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#1e293b;">
+                ${UI_SVGS.shield}
+                <div><b>GoMall Chính Hãng</b> · Đền gấp đôi nếu phát hiện hàng giả, đổi trả trong 7 ngày.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gnPdpSection">
+            <h3 style="margin:0 0 8px;font-size:15px;font-weight:800;color:#0f172a;">Mô tả & Thông tin chi tiết</h3>
+            <p style="margin:0 0 10px;font-size:13.5px;line-height:1.5;color:#334155;">${esc(it.desc || '')}</p>
+            ${Array.isArray(it.specs) ? it.specs.map(([k, v]) => `
+              <div class="gnPdpSpecRow">
+                <span style="color:#64748b;font-weight:600;">${esc(k)}</span>
+                <b style="color:#0f172a;">${esc(v)}</b>
+              </div>`).join('') : ''}
+          </div>
+
+          <div class="gnPdpSection" style="border-bottom:0;">
+            <h3 style="margin:0 0 10px;font-size:15px;font-weight:800;color:#0f172a;">Sản phẩm tương tự tại GoMall</h3>
+            <div class="gnMallProdGrid">
+              ${related.map((r) => `
+                <article class="gnMallSkuCard" data-open-mall-detail="${esc(r.id)}" style="cursor:pointer;">
+                  <div class="gnMallSkuPhoto" style="height:112px;">
+                    ${imgBox(r.img, r.name, 'h-100', 'mallBag', `<span class="gnMallShipBadge">${esc(r.ship)}</span>`)}
+                  </div>
+                  <div style="padding:8px 10px;">
+                    <div style="font-size:12.5px;font-weight:800;color:#0f172a;line-height:1.25;">${esc(r.name)}</div>
+                    <b style="display:block;margin-top:4px;font-size:13.5px;color:#0052cc;font-variant-numeric:tabular-nums;">${money(r.price)}</b>
+                  </div>
+                </article>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="gnPdpDualFoot">
+          <div class="gnPdpQtyBox">
+            <button type="button" data-pdp-qty="-1" aria-label="Giảm">−</button>
+            <b>${mallState.detailQty}</b>
+            <button type="button" data-pdp-qty="1" aria-label="Tăng">+</button>
+          </div>
+          <button type="button" class="gnBtnSoft" id="gnPdpAddBagBtn" style="flex:1;min-height:46px;border-color:#0052cc;color:#0052cc;">Thêm vào giỏ</button>
+          <button type="button" class="gnBtnPrimary" id="gnPdpBuyNowBtn" style="flex:1.15;min-height:46px;">Mua ngay · ${money(it.price * mallState.detailQty)}</button>
+        </div>
+      </div>`;
+
+    document.getElementById('gnPdpFavBtn')?.addEventListener('click', () => {
+      const s2 = bridge.getState();
+      if (!Array.isArray(s2.favMall)) s2.favMall = [];
+      const i = s2.favMall.indexOf(it.id);
+      if (i >= 0) s2.favMall.splice(i, 1);
+      else s2.favMall.push(it.id);
+      bridge.saveState();
+      renderCurrent();
+    });
+    document.getElementById('gnPdpShareBtn')?.addEventListener('click', () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(`${it.name} - ${money(it.price)} tại ${it.shop}`).catch(() => {});
+      bridge.toast(`Đã sao chép liên kết ${it.name}!`);
+    });
+    document.getElementById('gnPdpGoCart')?.addEventListener('click', () => {
+      popScreen();
+    });
+    document.getElementById('gnPdpAddBagBtn')?.addEventListener('click', () => {
+      mallState.bag[it.id] = (mallState.bag[it.id] || 0) + mallState.detailQty;
+      bridge.toast(`Đã thêm ${mallState.detailQty} × ${it.name} (${chosenVar}) vào giỏ GoMall!`);
+      renderCurrent();
+    });
+    document.getElementById('gnPdpBuyNowBtn')?.addEventListener('click', () => {
+      const ct = bridge.getContact ? bridge.getContact() : { addr: bridge.getAddress(), phone: '0909123456' };
+      const qty = mallState.detailQty;
+      const total = it.price * qty;
+      const orderId = 'GM' + Date.now().toString().slice(-5);
+      bridge.appendOrder({
+        id: orderId,
+        type: 'food',
+        storeName: it.shop,
+        detail: [`${it.name} (${chosenVar}) × ${qty}`],
+        items: [{ id: it.id, name: `${it.name} (${chosenVar})`, qty, price: it.price }],
+        subtotal: total,
+        ship: 0,
+        discount: 0,
+        total,
+        pay: 'Ví GoPay / Tiền mặt',
+        status: 1,
+        cancelled: false,
+        createdAt: new Date().toLocaleString('vi-VN'),
+        ts: Date.now(),
+        address: ct.addr || bridge.getAddress(),
+        phone: ct.phone || ''
+      });
+      bridge.addGoxu(15, `Mua ngay ${it.name} #${orderId}`);
+      bridge.toast(`Đã đặt đơn #${orderId} · Giao nhanh ${it.eta} (+15 GoXu)!`);
+      bridge.closeOverlay();
+      bridge.openCartOrOrders('orders');
+    });
   }
 
   function renderMallHub(container) {
@@ -1874,7 +2357,7 @@
     });
   }
 
-  // ---------- 10. Screen 5: Quà tặng (Grab-Style E-Gift Hub) ----------
+  // ---------- 10. Screen 5: Quà tặng (2 Bước: Bước 1 Lựa quà -> Bước 2 Chọn vị trí giao hàng) ----------
   function renderGiftCardsHtml() {
     const st = bridge.getState();
     const favs = st.favGifts || [];
@@ -1886,17 +2369,18 @@
       return true;
     });
     if (!filtered.length) {
-      return `<div class="gnSecCard" style="grid-column:1/-1;text-align:center;color:#64748b;">Không tìm thấy thẻ quà tặng phù hợp.</div>`;
+      return `<div class="gnSecCard" style="grid-column:1/-1;text-align:center;color:#64748b;">Không tìm thấy hộp quà tặng phù hợp.</div>`;
     }
     return filtered.map((g) => {
       const isFav = favs.includes(g.id);
+      const isSel = giftState.selectedId === g.id;
       return `
-        <article class="gnVenueCard">
+        <article class="gnVenueCard" style="${isSel ? 'border:2px solid #0052cc;box-shadow:0 8px 20px rgba(0,82,204,0.16);' : ''}">
           <div class="gnVenueMedia" data-pick-gift="${esc(g.id)}">
             ${imgBox(g.img, g.name, 'h-100', 'giftFallback', `
               <span class="gnVenueBookingBadge">${esc(g.badge)}</span>
               <button type="button" class="gnVenueHeartBtn ${isFav ? 'is-fav' : ''}" data-fav-gift="${esc(g.id)}" aria-label="Lưu quà tặng">${SVG_HEART(isFav)}</button>
-              <div class="gnVenueOrangeBar">${money(g.amount)} · Tặng ngay</div>`)}
+              <div class="gnVenueOrangeBar">${money(g.amount)} · ${isSel ? 'Đang chọn ✓' : 'Chạm để chọn'}</div>`)}
           </div>
           <div class="gnVenueInfo" data-pick-gift="${esc(g.id)}">
             <div style="font-size:11.5px;font-weight:700;color:#0052cc;">${esc(g.brand)} · ${esc(g.cat)}</div>
@@ -1910,6 +2394,7 @@
   function renderGiftHub(container) {
     const cats = ['Tất cả', 'Sinh nhật', 'Cảm ơn', 'Mời cà phê', 'Trải nghiệm'];
     const activeGift = GIFT_ITEMS.find((g) => g.id === giftState.selectedId) || GIFT_ITEMS[0];
+    giftState.selectedId = activeGift.id;
 
     container.innerHTML = `
       <div class="gnHubScreen">
@@ -1918,23 +2403,23 @@
             <div class="gnHubNavRow">
               <button type="button" class="gnHubCircleBtn" data-hub-back="1" aria-label="Quay lại">${SVG_BACK}</button>
               <button type="button" class="gnHubLocWrap" data-act="location">
-                <span class="gnHubLocKicker">QUÀ TẶNG E-GIFT TẠI</span>
+                <span class="gnHubLocKicker">GỬI QUÀ TẶNG · BƯỚC 1/2</span>
                 <span class="gnHubLocMain">${esc(bridge.getAddress())} <span>⌄</span></span>
               </button>
               <button type="button" class="gnHubCircleBtn ${giftState.onlyFav ? 'is-active' : ''}" id="gnGiftFavToggle" aria-label="Yêu thích">${SVG_HEART(giftState.onlyFav)}</button>
             </div>
             <div class="gnHubSearchPill">
               ${SVG_SEARCH}
-              <input id="gnGiftSearchIn" type="search" value="${esc(giftState.query)}" placeholder="Tìm thẻ quà cà phê, ẩm thực, spa..." autocomplete="off">
+              <input id="gnGiftSearchIn" type="search" value="${esc(giftState.query)}" placeholder="Tìm hộp quà cà phê, ẩm thực, spa..." autocomplete="off">
             </div>
             <div class="gnHubCampaignHero">
               <div class="gnHubCampaignCopy">
                 <h3>TRAO QUÀ TỨC THÌ</h3>
-                <p>Tặng bạn bè mã E-Gift & Hoàn ngay 10% GoXu</p>
+                <p>Lựa quà & lời chúc → Chọn điểm giao quà tận tay</p>
               </div>
               <div class="gnHubCampaignSticker" style="width:108px;height:74px;flex-direction:row;gap:6px;padding:6px 8px;">
                 ${HUB_SVGS.giftFallback}
-                <div style="text-align:left;"><small>E-GIFT</small><b style="display:block;">-17%</b></div>
+                <div style="text-align:left;"><small>GOGIFT</small><b style="display:block;">-17%</b></div>
               </div>
             </div>
           </div>
@@ -1947,21 +2432,21 @@
               }).join('')}
             </div>
 
-            <div class="gnDividerHead"><span>Bộ sưu tập Quà tặng</span></div>
+            <div class="gnDividerHead"><span>Bước 1 · Chọn món quà muốn tặng</span></div>
             <div class="gnVenueFeed" id="gnGiftFeed">
               ${renderGiftCardsHtml()}
             </div>
 
-            <div class="gnDividerHead"><span>Gửi thẻ E-Gift: ${esc(activeGift.brand)}</span></div>
-            <div class="gnSecCard" id="gnGiftComposerCard">
+            <div class="gnDividerHead"><span>Quà đang chọn: ${esc(activeGift.brand)}</span></div>
+            <div class="gnSecCard" id="gnGiftComposerCard" style="border-color:#0052cc;">
               <form id="gnGiftSubmitForm">
-                <label class="gnField">Tên người nhận<input id="gnGiftToIn" required placeholder="VD: Minh Anh" value="${esc(giftState.to)}"></label>
-                <div style="font-size:12.5px;font-weight:700;color:#334155;margin-bottom:6px;">Chọn mệnh giá thẻ</div>
+                <label class="gnField">Tên người nhận quà *<input id="gnGiftToIn" required placeholder="VD: Minh Anh" value="${esc(giftState.to)}"></label>
+                <div style="font-size:12.5px;font-weight:700;color:#334155;margin-bottom:6px;">Chọn gói giá trị quà</div>
                 <div class="gnChipRow">
                   ${[50000, 100000, 200000, 500000].map((amt) => `<button type="button" class="gnChipBtn ${giftState.amount === amt ? 'active' : ''}" data-gift-amt-pick="${amt}">${money(amt)}</button>`).join('')}
                 </div>
-                <label class="gnField">Lời chúc gửi kèm<input id="gnGiftMsgIn" value="${esc(giftState.msg)}"></label>
-                <button type="submit" class="gnBtnPrimary" style="width:100%;">Gửi E-Gift ngay (${money(giftState.amount)})</button>
+                <label class="gnField">Lời chúc gửi kèm trên thiệp<input id="gnGiftMsgIn" value="${esc(giftState.msg)}"></label>
+                <button type="submit" class="gnBtnPrimary" style="width:100%;">Xác nhận lựa quà · Chọn nơi giao →</button>
               </form>
             </div>
           </div>
@@ -1981,19 +2466,286 @@
       e.preventDefault();
       const to = document.getElementById('gnGiftToIn')?.value.trim();
       const msg = document.getElementById('gnGiftMsgIn')?.value.trim() || '';
-      if (!to) return;
-      const code = 'GIFT' + Math.floor(1000 + Math.random() * 9000);
-      const s2 = bridge.getState();
-      if (!Array.isArray(s2.gifts)) s2.gifts = [];
-      s2.gifts.unshift({ occasion: activeGift.cat, to, amount: giftState.amount, msg, code, time: new Date().toLocaleString('vi-VN') });
-      bridge.addGoxu(10, `Gửi E-Gift ${code} tới ${to}`);
-      bridge.toast(`Đã gửi thẻ ${code} tới ${to} (+10 GoXu)!`);
-      giftState.to = '';
-      renderCurrent();
+      if (!to) {
+        bridge.toast('Vui lòng nhập tên người nhận quà.');
+        return;
+      }
+      giftState.to = to;
+      giftState.msg = msg;
+      const ct = bridge.getContact ? bridge.getContact() : { phone: '0909123456', addr: bridge.getAddress() };
+      if (!giftState.delivery.addr) giftState.delivery.addr = ct.addr || GIFT_HCMC_PRESETS[0].addr;
+      if (!giftState.delivery.phone) giftState.delivery.phone = ct.phone || '';
+      pushScreen({ type: 'gift_delivery' });
     });
   }
 
-  // ---------- 11. Screen 6: Khách sạn (Grab-Style GoStay Hub) ----------
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    const rad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * rad;
+    const dLng = (lng2 - lng1) * rad;
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) ** 2;
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function renderGiftDelivery(container) {
+    const activeGift = GIFT_ITEMS.find((g) => g.id === giftState.selectedId) || GIFT_ITEMS[0];
+    const pickupPt = { name: 'GoGift Central Hub · 72 Lê Thánh Tôn, Q.1', lat: 10.7769, lng: 106.7029 };
+    const d = giftState.delivery;
+    const distKm = Math.max(1.2, haversineKm(pickupPt.lat, pickupPt.lng, d.lat, d.lng));
+    const etaMins = Math.round(14 + distKm * 4.5);
+    const shipFee = giftState.amount >= 200000 ? 0 : 15000;
+    const grandTotal = giftState.amount + shipFee;
+
+    container.innerHTML = `
+      <div class="gnHubScreen">
+        <div class="gnSubTopBar">
+          <button type="button" class="gnSubBackBtn" data-hub-back="1" aria-label="Quay lại">${SVG_BACK}</button>
+          <h2>Chọn vị trí giao quà</h2>
+          <span style="font-size:12px;font-weight:800;color:#0052cc;">Bước 2/2</span>
+        </div>
+
+        <div class="gnGiftStepBar">
+          <span class="gnGiftStepPill">1. Chọn quà & thiệp ✓</span>
+          <span>→</span>
+          <span class="gnGiftStepPill is-now">2. Vị trí giao hàng</span>
+        </div>
+
+        <div class="gnHubScroll" style="padding:14px 16px 28px;">
+          <div class="gnSecCard" style="display:flex;gap:12px;align-items:center;padding:12px;">
+            <div style="width:68px;height:68px;border-radius:12px;overflow:hidden;flex:none;">
+              ${imgBox(activeGift.img, activeGift.name, 'h-100', 'giftFallback')}
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:11.5px;font-weight:800;color:#0052cc;">${esc(activeGift.brand)}</div>
+              <div style="font-size:14px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(activeGift.name)}</div>
+              <div style="font-size:12px;color:#475569;margin-top:2px;">Tặng <b>${esc(giftState.to)}</b> · Giá trị <b style="color:#0052cc;">${money(giftState.amount)}</b></div>
+            </div>
+            <button type="button" class="gnBtnSoft" data-hub-back="1" style="min-height:34px;padding:0 10px;font-size:12px;">Đổi quà</button>
+          </div>
+
+          <div class="gnSecCard">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <div style="font-size:13.5px;font-weight:800;color:#0f172a;">Điểm lấy & Giao quà</div>
+              <span style="font-size:12px;font-weight:700;color:#0052cc;">~${distKm.toFixed(1)} km · ${etaMins} phút</span>
+            </div>
+
+            <div style="font-size:12.5px;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:9px 11px;margin-bottom:10px;display:flex;align-items:center;gap:8px;">
+              <span style="width:10px;height:10px;border-radius:999px;background:#0052cc;flex:none;"></span>
+              <span>Điểm gói quà: <b>${esc(pickupPt.name)}</b></span>
+            </div>
+
+            <label class="gnField" style="margin-bottom:8px;">
+              Địa chỉ giao đến tay người nhận *
+              <div style="display:flex;gap:8px;">
+                <input id="gnGiftAddrIn" type="text" required placeholder="Số nhà, tên đường, phường, quận..." value="${esc(d.addr)}" style="flex:1;">
+                <button type="button" class="gnBtnSoft" id="gnGiftGpsBtn" style="flex:none;padding:0 12px;border-color:#bfdbfe;background:#eff6ff;color:#0052cc;">
+                  ${UI_SVGS.gps} <span>Định vị</span>
+                </button>
+              </div>
+            </label>
+
+            <div class="gnGiftPresetRow">
+              ${GIFT_HCMC_PRESETS.map((p, idx) => `
+                <button type="button" class="gnGiftPresetChip ${d.addr === p.addr ? 'is-active' : ''}" data-gift-preset="${idx}">
+                  ${UI_SVGS.pin} <span>${esc(p.label)}</span>
+                </button>`).join('')}
+            </div>
+
+            <div id="gnGiftMap" class="gnGiftMapBox"></div>
+            <div style="font-size:11.5px;color:#64748b;margin:-4px 0 12px;">Chạm lên bản đồ hoặc kéo ghim đỏ để chọn đúng vị trí giao quà.</div>
+
+            <form id="gnGiftDeliveryForm">
+              <div class="gnBookFormGrid">
+                <label class="gnField">
+                  SĐT người nhận *
+                  <input id="gnGiftPhoneIn" type="tel" required placeholder="09xxxxxxxx" value="${esc(d.phone)}">
+                </label>
+                <label class="gnField">
+                  Thời gian giao quà
+                  <select id="gnGiftTimingSel">
+                    ${['Giao ngay (30 - 45 phút)', 'Hẹn giao trong 2 giờ', 'Hẹn giao chiều 17:00 - 18:00', 'Hẹn giao sáng mai 09:00'].map((tm) => `<option value="${esc(tm)}" ${d.timing === tm ? 'selected' : ''}>${esc(tm)}</option>`).join('')}
+                  </select>
+                </label>
+              </div>
+              <label class="gnField">
+                Ghi chú cho tài xế giao quà
+                <input id="gnGiftNoteIn" placeholder="VD: Gọi trước khi tới 5 phút, gửi tại sảnh lễ tân..." value="${esc(d.note)}">
+              </label>
+
+              <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-bottom:12px;font-size:13px;">
+                <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                  <span style="color:#475569;">Giá trị hộp quà</span>
+                  <b style="font-variant-numeric:tabular-nums;">${money(giftState.amount)}</b>
+                </div>
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                  <span style="color:#475569;">Phí giao nhanh GoExpress</span>
+                  <b style="color:${shipFee === 0 ? '#15803d' : '#0f172a'};">${shipFee === 0 ? 'Miễn phí' : money(shipFee)}</b>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px solid #e2e8f0;font-size:15px;">
+                  <b>Tổng thanh toán</b>
+                  <strong style="color:#0052cc;font-variant-numeric:tabular-nums;">${money(grandTotal)}</strong>
+                </div>
+              </div>
+
+              <button type="submit" class="gnBtnPrimary" style="width:100%;min-height:48px;">Xác nhận giao quà · ${money(grandTotal)} (+15 GoXu)</button>
+            </form>
+          </div>
+        </div>
+      </div>`;
+
+    // Interactive Leaflet Map for Gift Dropoff
+    if (typeof L !== 'undefined' && L.map) {
+      setTimeout(() => {
+        const mapEl = document.getElementById('gnGiftMap');
+        if (!mapEl) return;
+        detailMapInstance = L.map(mapEl, { zoomControl: true, attributionControl: false });
+        if (typeof window.gnAttachMapTiles === 'function') {
+          window.gnAttachMapTiles(detailMapInstance, { maxZoom: 19 });
+        } else {
+          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19 }).addTo(detailMapInstance);
+        }
+        const mkPin = (bg, lbl) => L.divIcon({
+          className: '',
+          html: `<div style="width:26px;height:26px;border-radius:999px;background:${bg};color:#fff;border:2.5px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.3);display:grid;place-items:center;font-size:11px;font-weight:900;">${lbl}</div>`,
+          iconSize: [26, 26],
+          iconAnchor: [13, 13]
+        });
+        L.marker([pickupPt.lat, pickupPt.lng], { icon: mkPin('#0052cc', 'Q') }).addTo(detailMapInstance).bindPopup(esc(pickupPt.name));
+        const dropMarker = L.marker([d.lat, d.lng], { icon: mkPin('#e11d48', 'N'), draggable: true }).addTo(detailMapInstance);
+        const routeLine = L.polyline([[pickupPt.lat, pickupPt.lng], [d.lat, d.lng]], { color: '#0052cc', weight: 4, dashArray: '6 6' }).addTo(detailMapInstance);
+        detailMapInstance.fitBounds(L.latLngBounds([[pickupPt.lat, pickupPt.lng], [d.lat, d.lng]]), { padding: [36, 36] });
+
+        const syncPin = (lat, lng, autoLabel) => {
+          giftState.delivery.lat = Number(lat.toFixed(5));
+          giftState.delivery.lng = Number(lng.toFixed(5));
+          dropMarker.setLatLng([lat, lng]);
+          routeLine.setLatLngs([[pickupPt.lat, pickupPt.lng], [lat, lng]]);
+          if (autoLabel) {
+            const addrEl = document.getElementById('gnGiftAddrIn');
+            if (addrEl) {
+              addrEl.value = autoLabel;
+              giftState.delivery.addr = autoLabel;
+            }
+          }
+        };
+        dropMarker.on('dragend', () => {
+          const p = dropMarker.getLatLng();
+          syncPin(p.lat, p.lng, `Vị trí đã ghim (${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}), TP.HCM`);
+        });
+        detailMapInstance.on('click', (ev) => {
+          syncPin(ev.latlng.lat, ev.latlng.lng, `Điểm giao (${ev.latlng.lat.toFixed(4)}, ${ev.latlng.lng.toFixed(4)}), TP.HCM`);
+        });
+      }, 60);
+    }
+
+    document.getElementById('gnGiftAddrIn')?.addEventListener('input', (e) => {
+      giftState.delivery.addr = e.target.value;
+    });
+    document.getElementById('gnGiftPhoneIn')?.addEventListener('input', (e) => {
+      giftState.delivery.phone = e.target.value;
+    });
+    document.getElementById('gnGiftTimingSel')?.addEventListener('change', (e) => {
+      giftState.delivery.timing = e.target.value;
+    });
+    document.getElementById('gnGiftNoteIn')?.addEventListener('input', (e) => {
+      giftState.delivery.note = e.target.value;
+    });
+
+    document.getElementById('gnGiftGpsBtn')?.addEventListener('click', () => {
+      const btn = document.getElementById('gnGiftGpsBtn');
+      if (btn) btn.disabled = true;
+      const fallbackLoc = () => {
+        giftState.delivery.lat = 10.7758;
+        giftState.delivery.lng = 106.7004;
+        giftState.delivery.addr = bridge.getAddress() || 'Quận 1, TP.HCM';
+        if (btn) btn.disabled = false;
+        bridge.toast('Đã lấy vị trí hiện tại của bạn!');
+        renderCurrent();
+      };
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            giftState.delivery.lat = pos.coords.latitude;
+            giftState.delivery.lng = pos.coords.longitude;
+            giftState.delivery.addr = `Vị trí GPS (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
+            if (btn) btn.disabled = false;
+            bridge.toast('Đã định vị GPS thành công!');
+            renderCurrent();
+          },
+          fallbackLoc,
+          { timeout: 3500 }
+        );
+      } else {
+        fallbackLoc();
+      }
+    });
+
+    document.getElementById('gnGiftDeliveryForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const addr = document.getElementById('gnGiftAddrIn')?.value.trim();
+      const phone = document.getElementById('gnGiftPhoneIn')?.value.trim().replace(/\s+/g, '');
+      const timing = document.getElementById('gnGiftTimingSel')?.value || 'Giao ngay (30 - 45 phút)';
+      const note = document.getElementById('gnGiftNoteIn')?.value.trim() || '';
+      if (!addr) {
+        bridge.toast('Vui lòng nhập hoặc ghim địa chỉ giao quà.');
+        return;
+      }
+      if (!/^0\d{9}$/.test(phone)) {
+        bridge.toast('Số điện thoại người nhận phải gồm 10 chữ số bắt đầu bằng 0.');
+        return;
+      }
+      giftState.delivery = { ...giftState.delivery, addr, phone, timing, note };
+
+      const code = 'GIFT' + Math.floor(1000 + Math.random() * 9000);
+      const s2 = bridge.getState();
+      if (!Array.isArray(s2.gifts)) s2.gifts = [];
+      s2.gifts.unshift({
+        occasion: activeGift.cat,
+        to: giftState.to,
+        phone,
+        addr,
+        amount: giftState.amount,
+        msg: giftState.msg,
+        code,
+        time: new Date().toLocaleString('vi-VN')
+      });
+
+      bridge.appendOrder({
+        id: code,
+        type: 'food',
+        serviceTag: 'gift',
+        storeName: `${activeGift.brand} → ${giftState.to}`,
+        detail: [
+          `${activeGift.name} (${timing})`,
+          `Lời chúc: “${giftState.msg}”${note ? ` · Ghi chú: ${note}` : ''}`
+        ],
+        items: [{ id: activeGift.id, name: `${activeGift.name} → ${giftState.to}`, qty: 1, price: giftState.amount }],
+        from: pickupPt.name,
+        to: addr,
+        fromLoc: { lat: pickupPt.lat, lng: pickupPt.lng },
+        toLoc: { lat: giftState.delivery.lat, lng: giftState.delivery.lng },
+        address: addr,
+        phone,
+        subtotal: giftState.amount,
+        ship: shipFee,
+        discount: 0,
+        total: grandTotal,
+        pay: 'Ví GoPay / Tiền mặt',
+        status: 1,
+        cancelled: false,
+        createdAt: new Date().toLocaleString('vi-VN'),
+        ts: Date.now()
+      });
+
+      bridge.addGoxu(15, `Gửi & giao quà ${code} tới ${giftState.to}`);
+      bridge.toast(`Đã lên đơn giao quà #${code} tới ${giftState.to} (+15 GoXu)!`);
+      giftState.to = '';
+      bridge.closeOverlay();
+      bridge.openCartOrOrders('orders');
+    });
+  }
+
+  // ---------- 11. Screen 6: Khách sạn (Grab-Style GoStay Hub + Chi tiết Đặt phòng) ----------
   function renderHotelCardsHtml() {
     const st = bridge.getState();
     const favs = st.favHotels || [];
@@ -2028,7 +2780,6 @@
 
   function renderHotelHub(container) {
     const cities = ['Tất cả', 'TP.HCM', 'Đà Lạt', 'Phú Quốc', 'Đà Nẵng'];
-    const bookingHotel = HOTEL_ITEMS.find((h) => h.id === hotelState.bookingId);
 
     container.innerHTML = `
       <div class="gnHubScreen">
@@ -2075,18 +2826,6 @@
             <div class="gnVenueFeed" id="gnHotelFeed">
               ${renderHotelCardsHtml()}
             </div>
-
-            ${bookingHotel ? `
-              <div class="gnSecCard" style="margin-top:16px;border-color:#0052cc;">
-                <h3 style="margin:0 0 8px;font-size:15.5px;font-weight:800;">Xác nhận đặt phòng: ${esc(bookingHotel.name)}</h3>
-                <form id="gnHotelBookForm">
-                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                    <label class="gnField">Khách nhận phòng<input id="gnHotelGuestIn" required value="${esc(bridge.getCustomerName())}"></label>
-                    <label class="gnField">Tổng ${hotelState.nights} đêm<input disabled value="${money(bookingHotel.price * hotelState.nights)}"></label>
-                  </div>
-                  <button type="submit" class="gnBtnPrimary" style="width:100%;">Hoàn tất đặt phòng (+30 GoXu)</button>
-                </form>
-              </div>` : ''}
           </div>
         </div>
       </div>`;
@@ -2100,28 +2839,220 @@
       hotelState.onlyFav = !hotelState.onlyFav;
       renderCurrent();
     });
-    document.getElementById('gnHotelBookForm')?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!bookingHotel) return;
-      const guest = document.getElementById('gnHotelGuestIn')?.value.trim() || bridge.getCustomerName();
-      const total = bookingHotel.price * hotelState.nights;
+  }
+
+  function renderHotelDetail(container, hotelId) {
+    const h = HOTEL_ITEMS.find((x) => x.id === hotelId) || HOTEL_ITEMS[0];
+    const st = bridge.getState();
+    const isFav = Array.isArray(st.favHotels) && st.favHotels.includes(h.id);
+    const rooms = Array.isArray(h.rooms) && h.rooms.length ? h.rooms : [{ name: 'Phòng Tiêu Chuẩn', desc: 'Giường King · Bữa sáng', delta: 0 }];
+    const selRoom = rooms[hotelState.selectedRoomIdx] || rooms[0];
+    const nightly = h.price + (selRoom.delta || 0);
+    const total = nightly * hotelState.nights;
+    const gallery = Array.isArray(h.gallery) && h.gallery.length ? h.gallery : [h.img];
+    const ct = bridge.getContact ? bridge.getContact() : { name: bridge.getCustomerName(), phone: '0909123456' };
+
+    container.innerHTML = `
+      <div class="gnHubScreen">
+        <div class="gnHubScroll">
+          <div class="gnVdHero">
+            ${imgBox(gallery[0], h.name, 'h-100', 'hotelFallback')}
+            <div class="gnVdHeroTopBtns">
+              <button type="button" class="gnHubCircleBtn" data-hub-back="1" aria-label="Quay lại">${SVG_BACK}</button>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" class="gnHubCircleBtn ${isFav ? 'is-active' : ''}" data-fav-hotel="${esc(h.id)}" aria-label="Lưu khách sạn">${SVG_HEART(isFav)}</button>
+                <button type="button" class="gnHubCircleBtn" id="gnHtlShareBtn" aria-label="Chia sẻ">${SVG_SHARE}</button>
+              </div>
+            </div>
+            <button type="button" class="gnVdGalleryTrigger" id="gnHtlOpenGallery">Xem ${gallery.length} ảnh khách sạn</button>
+          </div>
+
+          <div class="gnVdSummaryCard">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+              <span style="font-size:12px;font-weight:800;color:#0284c7;">${esc(h.city)} · ${esc(h.area)}</span>
+              <span style="background:#ffedd5;color:#c2410c;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;">${esc(h.badge)}</span>
+            </div>
+            <h1 style="margin:0 0 4px;font-size:20px;font-weight:900;color:#0f172a;line-height:1.25;">${esc(h.name)}</h1>
+            <div style="font-size:13.5px;font-weight:800;color:#0f172a;margin-bottom:4px;">
+              <span style="color:#eab308;">★</span> ${h.rating} · <span style="color:#64748b;font-weight:700;">${h.reviews} đánh giá khách lưu trú</span>
+            </div>
+            <div class="gnHtlPolicyStrip">
+              <div><small>Nhận phòng</small><b>Từ ${esc(h.checkIn || '14:00')}</b></div>
+              <div><small>Trả phòng</small><b>Trước ${esc(h.checkOut || '12:00')}</b></div>
+              <div><small>Chính sách</small><b style="color:#15803d;">Hủy miễn phí</b></div>
+            </div>
+          </div>
+
+          <section class="gnPdpSection">
+            <h3 style="margin:0 0 10px;font-size:15.5px;font-weight:800;color:#0f172a;">Tiện nghi nổi bật</h3>
+            <div class="gnHtlAmenGrid">
+              ${(h.amenities || []).map((am) => `
+                <div class="gnHtlAmenItem">
+                  ${UI_SVGS[am.svg] || UI_SVGS.checkPin}
+                  <span>${esc(am.label)}</span>
+                </div>`).join('')}
+            </div>
+          </section>
+
+          <section class="gnPdpSection">
+            <h3 style="margin:0 0 10px;font-size:15.5px;font-weight:800;color:#0f172a;">Chọn hạng phòng</h3>
+            ${rooms.map((rm, idx) => {
+              const rmPrice = h.price + (rm.delta || 0);
+              return `
+                <button type="button" class="gnHtlRoomCard ${idx === hotelState.selectedRoomIdx ? 'is-selected' : ''}" data-htl-room="${idx}">
+                  <div style="min-width:0;">
+                    <div style="font-size:14.5px;font-weight:800;color:#0f172a;">${esc(rm.name)}</div>
+                    <div style="font-size:12px;color:#475569;margin-top:2px;">${esc(rm.desc)}</div>
+                  </div>
+                  <div style="text-align:right;flex:none;font-variant-numeric:tabular-nums;">
+                    <b style="display:block;font-size:15px;color:#0052cc;">${money(rmPrice)}</b>
+                    <span style="font-size:11px;color:#64748b;">/ đêm</span>
+                  </div>
+                </button>`;
+            }).join('')}
+          </section>
+
+          <section class="gnPdpSection">
+            <h3 style="margin:0 0 10px;font-size:15.5px;font-weight:800;color:#0f172a;">Thông tin nhận phòng</h3>
+            <div class="gnBookFormGrid">
+              <label class="gnField">
+                Ngày nhận phòng
+                <select id="gnHtlCheckInSel">
+                  ${['Hôm nay', 'Ngày mai', 'Thứ 6 tuần này', 'Cuối tuần này', 'Tuần sau'].map((d) => `<option value="${esc(d)}" ${hotelState.checkInDay === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}
+                </select>
+              </label>
+              <label class="gnField">
+                Số khách
+                <select id="gnHtlGuestCntSel">
+                  ${['1 người lớn', '2 người lớn', '2 người lớn, 1 trẻ em', '4 người lớn'].map((g) => `<option value="${esc(g)}" ${hotelState.guests === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}
+                </select>
+              </label>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px 12px;margin-bottom:10px;">
+              <span style="font-size:13px;font-weight:700;color:#334155;">Số đêm lưu trú</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" class="gnBtnSoft" style="min-height:30px;padding:0 10px;" data-hotel-n-step="-1">−</button>
+                <b>${hotelState.nights} đêm</b>
+                <button type="button" class="gnBtnSoft" style="min-height:30px;padding:0 10px;" data-hotel-n-step="1">+</button>
+              </div>
+            </div>
+            <div class="gnBookFormGrid">
+              <label class="gnField">Tên khách nhận phòng *<input id="gnHtlGuestNameIn" required value="${esc(ct.name || '')}"></label>
+              <label class="gnField">Số điện thoại *<input id="gnHtlPhoneIn" type="tel" required placeholder="09xxxxxxxx" value="${esc(ct.phone || '')}"></label>
+            </div>
+            <label class="gnField" style="margin-bottom:0;">
+              Yêu cầu đặc biệt
+              <input id="gnHtlReqIn" placeholder="VD: Phòng tầng cao, không hút thuốc, giường đôi lớn...">
+            </label>
+          </section>
+
+          <section class="gnPdpSection">
+            <h3 style="margin:0 0 10px;font-size:15.5px;font-weight:800;color:#0f172a;">Vị trí khách sạn</h3>
+            <div id="gnHotelDetailMap" class="gnHtlMapBox"></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#334155;">
+              <span style="display:flex;align-items:center;gap:6px;">${UI_SVGS.pin}<span>${esc(h.addr || `${h.area}, ${h.city}`)}</span></span>
+              <button type="button" class="gnBtnSoft" style="min-height:32px;padding:0 10px;font-size:12px;flex:none;" data-copy-addr="${esc(h.addr || h.name)}">Sao chép</button>
+            </div>
+          </section>
+
+          ${Array.isArray(h.reviewsList) && h.reviewsList.length ? `
+            <section class="gnPdpSection" style="border-bottom:0;">
+              <h3 style="margin:0 0 10px;font-size:15.5px;font-weight:800;color:#0f172a;">Đánh giá gần đây</h3>
+              <div class="gnVdRevRail">
+                ${h.reviewsList.map((rv) => `
+                  <div class="gnVdRevCard">
+                    <div style="color:#eab308;font-size:13px;margin-bottom:6px;">${'★'.repeat(rv.stars)}</div>
+                    <div style="font-size:13px;line-height:1.45;color:#1e293b;margin-bottom:8px;">${esc(rv.text)}</div>
+                    <div style="font-size:12px;color:#64748b;font-weight:700;">${esc(rv.user)} · ${esc(rv.time)}</div>
+                  </div>`).join('')}
+              </div>
+            </section>` : ''}
+        </div>
+
+        <div class="gnVdStickyFoot">
+          <div style="min-width:0;">
+            <div style="font-size:11px;font-weight:700;color:#64748b;">${esc(selRoom.name)} · ${hotelState.nights} đêm</div>
+            <div style="font-size:18px;font-weight:900;color:#0052cc;font-variant-numeric:tabular-nums;">${money(total)}</div>
+          </div>
+          <button type="button" class="gnVdApplyBtn" id="gnHtlConfirmBookBtn">Đặt phòng ngay (+30 GoXu)</button>
+        </div>
+      </div>`;
+
+    if (typeof L !== 'undefined' && L.map && h.lat && h.lng) {
+      setTimeout(() => {
+        const box = document.getElementById('gnHotelDetailMap');
+        if (!box) return;
+        detailMapInstance = L.map(box, { zoomControl: false, attributionControl: false }).setView([h.lat, h.lng], 15);
+        if (typeof window.gnAttachMapTiles === 'function') {
+          window.gnAttachMapTiles(detailMapInstance, { maxZoom: 18 });
+        } else {
+          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 18 }).addTo(detailMapInstance);
+        }
+        L.marker([h.lat, h.lng]).addTo(detailMapInstance).bindPopup(`<b>${esc(h.name)}</b><br><small>${esc(h.addr || h.area)}</small>`).openPopup();
+      }, 60);
+    }
+
+    document.getElementById('gnHtlOpenGallery')?.addEventListener('click', () => {
+      openLightbox(gallery.map((gUrl, idx) => ({ img: gUrl, caption: `${h.name} · Ảnh ${idx + 1}` })), 0);
+    });
+    document.getElementById('gnHtlShareBtn')?.addEventListener('click', () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(`${h.name} - ${h.addr || h.city}`).catch(() => {});
+      bridge.toast(`Đã sao chép thông tin ${h.name}!`);
+    });
+    document.getElementById('gnHtlCheckInSel')?.addEventListener('change', (e) => {
+      hotelState.checkInDay = e.target.value;
+    });
+    document.getElementById('gnHtlGuestCntSel')?.addEventListener('change', (e) => {
+      hotelState.guests = e.target.value;
+    });
+    document.getElementById('gnHtlConfirmBookBtn')?.addEventListener('click', () => {
+      const guest = document.getElementById('gnHtlGuestNameIn')?.value.trim();
+      const phone = document.getElementById('gnHtlPhoneIn')?.value.trim().replace(/\s+/g, '');
+      const req = document.getElementById('gnHtlReqIn')?.value.trim() || '';
+      if (!guest) {
+        bridge.toast('Vui lòng nhập tên khách nhận phòng.');
+        return;
+      }
+      if (!/^0\d{9}$/.test(phone)) {
+        bridge.toast('Số điện thoại phải gồm 10 chữ số bắt đầu bằng 0.');
+        return;
+      }
       const id = 'HT' + Date.now().toString().slice(-5);
+      const s2 = bridge.getState();
+      if (!Array.isArray(s2.hotelBookings)) s2.hotelBookings = [];
+      s2.hotelBookings.unshift({
+        id,
+        hotelName: h.name,
+        room: selRoom.name,
+        nights: hotelState.nights,
+        checkInDay: hotelState.checkInDay,
+        guests: hotelState.guests,
+        guestName: guest,
+        phone,
+        total
+      });
       bridge.appendOrder({
         id,
         type: 'food',
-        storeName: `${bookingHotel.name} (${hotelState.nights} đêm)`,
-        detail: [`Khách: ${guest} · ${bookingHotel.city}`],
+        serviceTag: 'hotel',
+        storeName: `${h.name} (${hotelState.nights} đêm)`,
+        detail: [
+          `${selRoom.name} · ${hotelState.guests} · Nhận ${hotelState.checkInDay}`,
+          `Khách: ${guest} (${phone})${req ? ` · Yêu cầu: ${req}` : ''}`
+        ],
+        address: h.addr || `${h.area}, ${h.city}`,
+        phone,
         subtotal: total,
         ship: 0,
         discount: 0,
         total,
-        pay: 'Thanh toán tại khách sạn',
-        status: 0,
+        pay: 'Thanh toán tại khách sạn / Ví GoPay',
+        status: 1,
         cancelled: false,
         createdAt: new Date().toLocaleString('vi-VN'),
         ts: Date.now()
       });
-      bridge.addGoxu(30, `Đặt phòng ${bookingHotel.name}`);
+      bridge.addGoxu(30, `Đặt phòng ${h.name}`);
       bridge.toast(`Đặt phòng ${id} thành công (+30 GoXu)!`);
       bridge.closeOverlay();
       bridge.openCartOrOrders('orders');
@@ -2236,7 +3167,60 @@
     if (copyAddr) {
       const a = copyAddr.dataset.copyAddr;
       if (navigator.clipboard) navigator.clipboard.writeText(a).catch(() => {});
-      bridge.toast('Đã sao chép địa chỉ nhà hàng!');
+      bridge.toast('Đã sao chép địa chỉ!');
+      return;
+    }
+
+    const mallBagBtn = e.target.closest('[data-mall-bag]');
+    if (mallBagBtn) {
+      e.stopPropagation();
+      const id = mallBagBtn.dataset.id;
+      mallState.bag[id] = Math.max(0, (mallState.bag[id] || 0) + Number(mallBagBtn.dataset.mallBag || 0));
+      const g = document.getElementById('gnMallProdGrid');
+      const f = document.getElementById('gnMallFooterSlot');
+      if (g) g.innerHTML = renderMallGridHtml();
+      if (f) {
+        f.innerHTML = renderMallBagFooter();
+        wireMallCheckoutBtn();
+      }
+      return;
+    }
+
+    const openMallDetailBtn = e.target.closest('[data-open-mall-detail]');
+    if (openMallDetailBtn) {
+      const skuId = openMallDetailBtn.dataset.openMallDetail;
+      mallState.detailSkuId = skuId;
+      mallState.detailVariantIdx = 0;
+      mallState.detailQty = 1;
+      mallState.detailImgIdx = 0;
+      const top = viewStack[viewStack.length - 1];
+      if (top && top.type === 'mall_detail') {
+        top.skuId = skuId;
+        renderCurrent();
+      } else {
+        pushScreen({ type: 'mall_detail', skuId });
+      }
+      return;
+    }
+
+    const pdpImgBtn = e.target.closest('[data-pdp-img]');
+    if (pdpImgBtn) {
+      mallState.detailImgIdx = Number(pdpImgBtn.dataset.pdpImg || 0);
+      renderCurrent();
+      return;
+    }
+
+    const pdpVarBtn = e.target.closest('[data-pdp-var]');
+    if (pdpVarBtn) {
+      mallState.detailVariantIdx = Number(pdpVarBtn.dataset.pdpVar || 0);
+      renderCurrent();
+      return;
+    }
+
+    const pdpQtyBtn = e.target.closest('[data-pdp-qty]');
+    if (pdpQtyBtn) {
+      mallState.detailQty = Math.max(1, Math.min(20, mallState.detailQty + Number(pdpQtyBtn.dataset.pdpQty || 0)));
+      renderCurrent();
       return;
     }
 
@@ -2252,20 +3236,6 @@
       const bId = mallBrandBtn.dataset.mallBrand;
       mallState.brand = mallState.brand === bId ? '' : bId;
       renderCurrent();
-      return;
-    }
-
-    const mallBagBtn = e.target.closest('[data-mall-bag]');
-    if (mallBagBtn) {
-      const id = mallBagBtn.dataset.id;
-      mallState.bag[id] = Math.max(0, (mallState.bag[id] || 0) + Number(mallBagBtn.dataset.mallBag || 0));
-      const g = document.getElementById('gnMallProdGrid');
-      const f = document.getElementById('gnMallFooterSlot');
-      if (g) g.innerHTML = renderMallGridHtml();
-      if (f) {
-        f.innerHTML = renderMallBagFooter();
-        wireMallCheckoutBtn();
-      }
       return;
     }
 
@@ -2307,6 +3277,18 @@
       return;
     }
 
+    const giftPresetBtn = e.target.closest('[data-gift-preset]');
+    if (giftPresetBtn) {
+      const pr = GIFT_HCMC_PRESETS[Number(giftPresetBtn.dataset.giftPreset || 0)];
+      if (pr) {
+        giftState.delivery.addr = pr.addr;
+        giftState.delivery.lat = pr.lat;
+        giftState.delivery.lng = pr.lng;
+        renderCurrent();
+      }
+      return;
+    }
+
     const hotelCityBtn = e.target.closest('[data-hotel-city-pick]');
     if (hotelCityBtn) {
       hotelState.city = hotelCityBtn.dataset.hotelCityPick;
@@ -2335,10 +3317,19 @@
       return;
     }
 
+    const htlRoomBtn = e.target.closest('[data-htl-room]');
+    if (htlRoomBtn) {
+      hotelState.selectedRoomIdx = Number(htlRoomBtn.dataset.htlRoom || 0);
+      renderCurrent();
+      return;
+    }
+
     const pickHotelBtn = e.target.closest('[data-pick-hotel]');
     if (pickHotelBtn) {
-      hotelState.bookingId = pickHotelBtn.dataset.pickHotel;
-      renderCurrent();
+      const hId = pickHotelBtn.dataset.pickHotel;
+      hotelState.detailId = hId;
+      hotelState.selectedRoomIdx = 0;
+      pushScreen({ type: 'hotel_detail', hotelId: hId });
     }
   });
 

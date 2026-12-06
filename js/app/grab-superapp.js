@@ -96,7 +96,7 @@
 
   // ---------- 2. Soft 3D Layered SVG Icons (GoNow Blue Palette, No Insurance) ----------
   const ICONS = {
-    food: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    food: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="gn3d_food_bowl" x1="8" y1="20" x2="32" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#60A5FA"/><stop offset="55%" stop-color="#0052CC"/><stop offset="100%" stop-color="#072A5E"/></linearGradient>
         <radialGradient id="gn3d_food_rice" cx="45%" cy="35%" r="65%"><stop offset="0%" stop-color="#FEF9C3"/><stop offset="100%" stop-color="#FDE047"/></radialGradient>
@@ -113,24 +113,47 @@
       <path d="M10.5 22.5c2.2 1.1 5.6 1.6 9.5 1.6s7.3-.5 9.5-1.6" stroke="#BFDBFE" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
     </svg>`,
 
-    bike: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    bike: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id="gn3d_bk_body" x1="10" y1="11" x2="31" y2="27" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#0052CC"/><stop offset="100%" stop-color="#072A5E"/></linearGradient>
+        <linearGradient id="gn3d_bk_cowl" x1="8" y1="12" x2="32" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#60A5FA"/><stop offset="52%" stop-color="#0052CC"/><stop offset="100%" stop-color="#072A5E"/></linearGradient>
+        <linearGradient id="gn3d_bk_shield" x1="23" y1="11" x2="33" y2="26" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#93C5FD"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#072A5E"/></linearGradient>
         <linearGradient id="gn3d_bk_tire" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0F172A"/></linearGradient>
+        <linearGradient id="gn3d_bk_seat" x1="10" y1="14" x2="20" y2="19" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0F172A"/></linearGradient>
       </defs>
-      <ellipse cx="20" cy="34.2" rx="13" ry="2.6" fill="#072A5E" opacity=".15"/>
-      <circle cx="10.5" cy="26.5" r="5" fill="url(#gn3d_bk_tire)"/>
-      <circle cx="10.5" cy="26.5" r="2.3" fill="#CBD5E1"/>
-      <circle cx="29.5" cy="26.5" r="5" fill="url(#gn3d_bk_tire)"/>
-      <circle cx="29.5" cy="26.5" r="2.3" fill="#CBD5E1"/>
-      <path d="M8.5 21.5c1.5-2.5 4.8-3.8 8.2-3.5l5.5.4 3.5-8h3.3l-1.3 4.8c2.4 1.6 3.8 4.4 4.1 7.6H19.5c-2.2 0-4.2 1.2-5.4 3l-5.6-4.3z" fill="url(#gn3d_bk_body)"/>
-      <path d="M13 17.5h8l1.6 2.2H12.5z" fill="#0F172A" opacity=".85"/>
-      <path d="M23.2 11.5h4.2l-1.1 3.6h-2.8z" fill="#DBEAFE"/>
-      <circle cx="30.6" cy="17.2" r="1.5" fill="#FDE047"/>
-      <path d="M14.5 21.5h9.5" stroke="#93C5FD" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="20" cy="34.4" rx="13.5" ry="2.5" fill="#072A5E" opacity=".15"/>
+      <!-- Rear wheel -->
+      <circle cx="10.8" cy="27" r="4.8" fill="url(#gn3d_bk_tire)"/>
+      <circle cx="10.8" cy="27" r="2.2" fill="#E2E8F0"/>
+      <circle cx="10.8" cy="27" r="1" fill="#64748B"/>
+      <!-- Front wheel -->
+      <circle cx="29.4" cy="27" r="4.8" fill="url(#gn3d_bk_tire)"/>
+      <circle cx="29.4" cy="27" r="2.2" fill="#E2E8F0"/>
+      <circle cx="29.4" cy="27" r="1" fill="#64748B"/>
+      <!-- Front fork & mudguard -->
+      <path d="M25.5 22.8c1.4-2.2 4.9-2.2 6.6.4l1.1 1.6h-7.8l.1-2z" fill="#1D4ED8"/>
+      <!-- Exhaust / underbody -->
+      <rect x="9.5" y="25.2" width="13.5" height="2.4" rx="1.2" fill="#475569"/>
+      <!-- Scooter rear body + step-through -->
+      <path d="M7 22.5c0-3 2.5-4.8 6.8-4.8h4.5c1.5 0 2.3 1.4 2.5 3.6h4.2l1.8-9.5h3.5l-1.4 10.6c-.4 2.8-2.3 4.4-5.2 4.4H14.5c-2.8 0-4.2-.9-7.5-4.3z" fill="url(#gn3d_bk_cowl)"/>
+      <!-- Front leg shield sculpt -->
+      <path d="M25.5 13.5c2.2 0 4.2 1.8 4.8 5.2l.8 4.4h-4.6l-1-9.6z" fill="url(#gn3d_bk_shield)"/>
+      <!-- Ergonomic leather saddle -->
+      <path d="M9.8 16.4c.4-1.3 1.8-2.1 3.7-2.1h5.6c1.1 0 1.9.8 1.9 1.9v1.1H9.8v-.9z" fill="url(#gn3d_bk_seat)"/>
+      <!-- Rear grab handle -->
+      <path d="M7.2 16.5h2.8" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Handlebar, mirror & windscreen -->
+      <path d="M25 8.8c1.6-.6 3.5.3 4.2 2l.7 1.8h-4.6L25 8.8z" fill="#DBEAFE" opacity=".92"/>
+      <rect x="23" y="10.2" width="6.2" height="2.6" rx="1.3" fill="#0F172A"/>
+      <path d="M23.8 10.3l-2-2.8" stroke="#334155" stroke-width="1.4" stroke-linecap="round"/>
+      <ellipse cx="21.4" cy="7.2" rx="1.7" ry="1.1" fill="#0F172A"/>
+      <!-- Warm 3D headlight -->
+      <ellipse cx="30.6" cy="14.2" rx="1.9" ry="2.2" fill="#FEF08A" stroke="#F59E0B" stroke-width=".9"/>
+      <circle cx="30.8" cy="13.7" r=".8" fill="#FFFFFF"/>
+      <!-- Side accent stripe -->
+      <path d="M12.5 21.4h6.5" stroke="#BAE6FD" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>
     </svg>`,
 
-    car: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    car: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="gn3d_car_body" x1="7" y1="12" x2="33" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="50%" stop-color="#0052CC"/><stop offset="100%" stop-color="#072A5E"/></linearGradient>
         <linearGradient id="gn3d_car_glass" x1="12" y1="13" x2="28" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#BFDBFE"/></linearGradient>
@@ -146,7 +169,7 @@
       <rect x="15.5" y="24.2" width="9" height="2.2" rx="1.1" fill="#072A5E"/>
     </svg>`,
 
-    express: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    express: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="gn3d_box_front" x1="8" y1="12" x2="32" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FCD34D"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#D97706"/></linearGradient>
         <linearGradient id="gn3d_box_top" x1="8" y1="9" x2="32" y2="17" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#FBBF24"/></linearGradient>
@@ -160,7 +183,7 @@
       <path d="M12.5 26h4.5" stroke="#B45309" stroke-width="1.3" stroke-linecap="round"/>
     </svg>`,
 
-    mart: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    mart: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="gn3d_mart_bsk" x1="8" y1="17" x2="32" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="60%" stop-color="#0052CC"/><stop offset="100%" stop-color="#072A5E"/></linearGradient>
         <linearGradient id="gn3d_mart_pine" x1="20" y1="9" x2="28" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#EA580C"/></linearGradient>
@@ -176,7 +199,7 @@
       <path d="M14 22.5v6M20 22.5v6M26 22.5v6" stroke="#DBEAFE" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
     </svg>`,
 
-    dineout: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    dineout: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="gn3d_dine_dome" x1="11" y1="9" x2="29" y2="23" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDBA74"/><stop offset="50%" stop-color="#F97316"/><stop offset="100%" stop-color="#C2410C"/></linearGradient>
         <linearGradient id="gn3d_dine_plate" x1="8" y1="26" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#E0F2FE"/><stop offset="100%" stop-color="#0052CC"/></linearGradient>
@@ -190,7 +213,7 @@
       <rect x="8.5" y="21.5" width="23" height="2.4" rx="1.2" fill="#FB923C"/>
     </svg>`,
 
-    schedule: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    schedule: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="gn3d_sch_cal" x1="13" y1="8" x2="32" y2="24" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#E2E8F0"/></linearGradient>
         <linearGradient id="gn3d_sch_car" x1="7" y1="18" x2="29" y2="31" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#072A5E"/></linearGradient>
@@ -206,7 +229,7 @@
       <rect x="23.5" y="25.2" width="3" height="1.8" rx=".9" fill="#FEF08A"/>
     </svg>`,
 
-    map: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    map: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="gn3d_map_bg" x1="7" y1="14" x2="33" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#DBEAFE"/><stop offset="100%" stop-color="#93C5FD"/></linearGradient>
         <linearGradient id="gn3d_map_pin" x1="15" y1="6" x2="25" y2="23" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FB7185"/><stop offset="100%" stop-color="#E11D48"/></linearGradient>
@@ -220,7 +243,7 @@
       <circle cx="20" cy="13" r="2.3" fill="#FFFFFF"/>
     </svg>`,
 
-    mall: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    mall: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="gn3d_mall_bag" x1="9" y1="14" x2="31" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DBEAFE"/></linearGradient>
       </defs>
@@ -233,7 +256,7 @@
       <path d="M13 21.5h14" stroke="#93C5FD" stroke-width="1.3" stroke-linecap="round"/>
     </svg>`,
 
-    goxu: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    goxu: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="gn3d_xu_rim" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="55%" stop-color="#FACC15"/><stop offset="100%" stop-color="#D97706"/></radialGradient>
         <linearGradient id="gn3d_xu_in" x1="12" y1="11" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FDE047"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
@@ -245,7 +268,7 @@
       <path d="M13 12.5a9 9 0 017-2.8" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>
     </svg>`,
 
-    gift: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    gift: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="gn3d_gift_box" x1="8" y1="14" x2="32" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="55%" stop-color="#0052CC"/><stop offset="100%" stop-color="#072A5E"/></linearGradient>
         <linearGradient id="gn3d_gift_rib" x1="14" y1="9" x2="26" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
@@ -258,7 +281,7 @@
       <path d="M20 13.5c-3-4-6.5-3.3-6.5-.8s3.8 2.8 6.5.8zm0 0c3-4 6.5-3.3 6.5-.8s-3.8 2.8-6.5.8z" fill="#FACC15" stroke="#D97706" stroke-width=".8"/>
     </svg>`,
 
-    member: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    member: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="gn3d_mem_coin" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#F59E0B"/></radialGradient>
         <linearGradient id="gn3d_mem_arc" x1="8" y1="8" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#072A5E"/></linearGradient>
@@ -272,7 +295,7 @@
       <path d="M20 15l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" fill="#FFFBEB"/>
     </svg>`,
 
-    hotel: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    hotel: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="gn3d_htl_bldg" x1="9" y1="7" x2="29" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DBEAFE"/></linearGradient>
         <linearGradient id="gn3d_htl_side" x1="25" y1="8" x2="32" y2="33" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#072A5E"/></linearGradient>
@@ -290,7 +313,7 @@
       <circle cx="29.3" cy="25" r="1.4" fill="#FACC15"/>
     </svg>`,
 
-    all: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    all: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="gn3d_all_a" x1="8" y1="8" x2="18" y2="18" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#0052CC"/></linearGradient>
         <linearGradient id="gn3d_all_b" x1="21" y1="8" x2="31" y2="18" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#072A5E"/></linearGradient>
@@ -303,7 +326,7 @@
       <path d="M11 11.2h5M24 11.2h5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>
     </svg>`,
 
-    challenges: `<svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+    challenges: `<svg viewBox="0 0 40 40" width="44" height="44" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="gn3d_ch_cup" x1="12" y1="8" x2="28" y2="25" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FEF08A"/><stop offset="55%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/></linearGradient>
       </defs>
@@ -1610,6 +1633,19 @@
             appendOrder: appendOrderRecord,
             getAddress: () => document.getElementById('locText')?.textContent || 'Quận 1, TP.HCM',
             getCustomerName: getCustomerDisplayName,
+            getContact: () => {
+              try {
+                const ct = JSON.parse(localStorage.getItem('gonow_contact') || 'null') || {};
+                const u = JSON.parse(localStorage.getItem('gonow_user') || 'null') || {};
+                return {
+                  name: getCustomerDisplayName(),
+                  phone: ct.phone || u.phone || '0909123456',
+                  addr: ct.addr || document.getElementById('locText')?.textContent || 'Quận 1, TP.HCM'
+                };
+              } catch {
+                return { name: getCustomerDisplayName(), phone: '0909123456', addr: 'Quận 1, TP.HCM' };
+              }
+            },
             closeOverlay: closeServiceOverlay,
             openCartOrOrders: (tab) => {
               if (typeof showTab === 'function') showTab(tab || 'orders');
@@ -1665,6 +1701,21 @@
       document.querySelectorAll('.gTab [data-tab]').forEach((b) => {
         b.classList.toggle('active', b.dataset.tab === tab);
       });
+    };
+    window.openGoNowChatRoom = function (roomId, fallbackTitle) {
+      if (roomId && window.GoNowRealtimeChat) {
+        window.GoNowRealtimeChat.ensureRoom({
+          roomId: String(roomId),
+          type: 'chat',
+          orderId: String(roomId).replace(/^order_/, ''),
+          title: fallbackTitle || `Đơn #${String(roomId).replace(/^order_/, '')}`,
+          subtitle: 'Trò chuyện trực tiếp với tài xế & đối tác',
+          customerName: getCustomerDisplayName(),
+          updatedAt: Date.now()
+        });
+        activeRoomId = String(roomId);
+      }
+      if (typeof window.showTab === 'function') window.showTab('messages');
     };
   }
 
